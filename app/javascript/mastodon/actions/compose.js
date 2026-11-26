@@ -247,7 +247,7 @@ export function submitCompose(successCallback) {
         media_ids: media.map(item => item.get('id')),
         media_attributes,
         sensitive: getState().getIn(['compose', 'sensitive']),
-        visibility: visibility,
+        visibility,
         poll: getState().getIn(['compose', 'poll'], null),
         language: statusId || scheduledId ? getState().getIn(['compose', 'language']) : postingLanguageForLocale(getState().getIn(['meta', 'locale'], 'en')),
         ...(isScheduled ? { scheduled_at: scheduledAt } : {}),

@@ -27,11 +27,11 @@ vi.mock('mastodon/features/custom_homepage/components/footer', () => ({
 }));
 
 vi.mock('@/mastodon/features/navigation_panel', () => ({
-  RedesignNavigationPanel: () => null,
+  NavigationPanel: () => null,
 }));
 
 vi.mock('@/mastodon/features/navigation_panel/mobile_nav', () => ({
-  RedesignMobileNavigation: () => null,
+  MobileNavigation: () => null,
 }));
 
 vi.mock('@/mastodon/features/navigation_panel/components/trends', () => ({
@@ -39,9 +39,6 @@ vi.mock('@/mastodon/features/navigation_panel/components/trends', () => ({
 }));
 
 vi.mock('@/mastodon/features/navigation_panel/footer_links', () => ({
-  NavigationFooterLinks: () => null,
-}));
-vi.mock('@/mastodon/features/discovery_panel/footer_links', () => ({
   FooterLinks: () => null,
 }));
 
@@ -54,12 +51,10 @@ vi.mock('./multi_column_content', () => ({
 describe('ColumnsArea sidebars', () => {
   afterEach(() => {
     document.documentElement.style.removeProperty('--bird-ui-redesign');
-    window.localStorage.removeItem('experiments');
   });
 
-  it('preserves Bird UI search and trends without the retired redesign attribute', () => {
+  it('shows one search and trends sidebar for Bird UI', () => {
     document.documentElement.style.setProperty('--bird-ui-redesign', '1');
-    window.localStorage.setItem('experiments', 'layout-with-search');
 
     render(
       <ColumnsArea singleColumn>
@@ -74,18 +69,14 @@ describe('ColumnsArea sidebars', () => {
     ).toHaveLength(1);
   });
 
-  it('keeps the upstream search experiment available for other themes', () => {
-    window.localStorage.setItem('experiments', 'layout-with-search');
-
+  it('uses the upstream navigation layout for other themes', () => {
     render(
       <ColumnsArea singleColumn>
         <div>Timeline</div>
       </ColumnsArea>,
     );
 
-    expect(
-      screen.getByRole('textbox', { name: 'Search sidebar' }),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(screen.queryByText('Bird UI trends')).not.toBeInTheDocument();
   });
 

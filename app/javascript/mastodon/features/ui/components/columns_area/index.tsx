@@ -1,10 +1,13 @@
+import { useCallback } from 'react';
+
 import classNames from 'classnames';
 
-import { Column } from '@/mastodon/components/column';
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
-import { DiscoveryPanel } from '@/mastodon/features/discovery_panel';
-import { RedesignNavigationPanel } from '@/mastodon/features/navigation_panel';
-import { RedesignMobileNavigation } from '@/mastodon/features/navigation_panel/mobile_nav';
+import { NavigationPanel } from '@/mastodon/features/navigation_panel';
+import { MobileNavigation } from '@/mastodon/features/navigation_panel/mobile_nav';
+import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
+import { useStorageState } from '@/mastodon/hooks/useStorage';
+import { useIdentity } from '@/mastodon/identity_context';
 import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
 import { Footer } from 'mastodon/features/custom_homepage/components/footer';
 
@@ -24,10 +27,23 @@ export const ColumnsArea: React.FC<{
   const isMobile = useBreakpoint('openable');
   const birdUi = isBirdUiEnabled();
 
+  const { accountId, signedIn } = useIdentity();
+  const [savedCollapsed, setIsSidebarCollapsed] = useStorageState<boolean>(
+    `navigation-sidebar-collapsed${singleColumn ? '' : '-multi-column'}`,
+    !singleColumn && !birdUi,
+    { prefix: accountId },
+  );
+  const isSidebarCollapsed = signedIn && savedCollapsed;
+  const toggleIsCollapsed = useCallback(() => {
+    setIsSidebarCollapsed(!isSidebarCollapsed);
+  }, [isSidebarCollapsed, setIsSidebarCollapsed]);
+
+  const multiColScrollSensor = useScrollSensor();
+
   if (minimalShell) {
     return (
       <div ref={ref} className={classNames(classes.root, classes.rootMinimal)}>
-        {isMobile && <RedesignMobileNavigation />}
+        {isMobile && <MobileNavigation />}
         <div className={classes.main}>
           <div>{children}</div>
 
@@ -39,36 +55,45 @@ export const ColumnsArea: React.FC<{
 
   if (singleColumn) {
     return (
-      <div ref={ref} className={classes.root}>
+      <div
+        ref={ref}
+        className={classes.root}
+        data-collapsed={isSidebarCollapsed}
+      >
         <div className={classes.navigationWrapper}>
-          <RedesignNavigationPanel />
+          <NavigationPanel
+            collapsed={isSidebarCollapsed}
+            onToggleCollapsed={toggleIsCollapsed}
+          />
         </div>
-        {isMobile ? <RedesignMobileNavigation /> : <ComposeButton />}
+        {isMobile ? <MobileNavigation /> : <ComposeButton />}
 
         <main className={classes.main}>{children}</main>
 
-        {birdUi ? (
-          <BirdUiSidebar />
-        ) : (
-          <div className={classes.discoveryWrapper}>
-            <DiscoveryPanel />
-          </div>
-        )}
+        {birdUi && <BirdUiSidebar />}
       </div>
     );
   }
 
   return (
-    <main ref={ref} className={multiColClasses.root}>
-      <div className={multiColClasses.navigationWrapper}>
-        <RedesignNavigationPanel multiColumn />
+    <main
+      ref={ref}
+      className={multiColClasses.root}
+      data-collapsed={isSidebarCollapsed}
+    >
+      <div
+        className={multiColClasses.navigationWrapper}
+        data-is-scrolled={!multiColScrollSensor.isInViewport}
+      >
+        <NavigationPanel
+          multiColumn
+          collapsed={isSidebarCollapsed}
+          onToggleCollapsed={toggleIsCollapsed}
+        />
       </div>
+      {multiColScrollSensor.sensor}
       <ComposeButton />
       <MultiColumnContent>{children}</MultiColumnContent>
-
-      <Column className={multiColClasses.discoveryColumn}>
-        <DiscoveryPanel />
-      </Column>
     </main>
   );
 };

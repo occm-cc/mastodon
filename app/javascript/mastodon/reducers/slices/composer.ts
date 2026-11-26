@@ -6,8 +6,6 @@ import { length } from 'stringz';
 
 import {
   changeCompose,
-  changeComposeSpoilerness,
-  changeComposeSpoilerText,
   clearComposeSuggestions,
   COMPOSE_DIRECT,
   COMPOSE_FOCUS,
@@ -58,10 +56,7 @@ type DisplayState = 'hidden' | 'showing' | 'minimized';
 
 export type ComposeType = 'post' | 'message' | 'reply' | 'replyPrivate';
 
-export type ComposerPublishError =
-  | 'empty'
-  | 'too-long'
-  | 'missing-content-warning';
+export type ComposerPublishError = 'empty' | 'too-long';
 
 interface ComposerState {
   displayState: DisplayState;
@@ -339,7 +334,7 @@ export const selectIsMinimized = createAppSelector(
 
 export const submitComposer = createAppThunk(
   (
-    arg: undefined | { redirectOnSuccess?: boolean },
+    arg: undefined | { redirectOnSuccess?: boolean; force?: boolean } = {},
     { getState, dispatch },
   ) => {
     const textareaValue = getComposerTextarea()?.value;
@@ -352,19 +347,12 @@ export const submitComposer = createAppThunk(
 
     const { compose, meta, statuses, server, settings } = getState();
 
-    let text = compose.get('text') as string;
-    const spoilerText = compose.get('spoiler_text') as string;
-    if (compose.get('spoiler') && spoilerText) {
-      text += spoilerText;
-    }
+    const text =
+      (compose.get('text') as string) + (compose.get('spoiler_text') as string);
 
     const attachments = compose.get('media_attachments');
     if (!text.trim() && isList(attachments) && attachments.isEmpty()) {
       dispatch(composerSlice.actions.addError('empty'));
-    }
-
-    if (!!compose.get('spoiler') && !spoilerText.trim()) {
-      dispatch(composerSlice.actions.addError('missing-content-warning'));
     }
 
     const maxChars =
@@ -400,10 +388,13 @@ export const submitComposer = createAppThunk(
       statuses.getIn([quotedStatusId, 'account']) !== me &&
       !settings.getIn(['dismissed_banners', PRIVATE_QUOTE_MODAL_ID]);
 
+    const { force, redirectOnSuccess } = arg;
+
     if (
       !!meta.get('missing_alt_text_modal') &&
       missingAltText &&
-      privacy !== 'direct'
+      privacy !== 'direct' &&
+      !force
     ) {
       dispatch(
         openModal({
@@ -411,7 +402,7 @@ export const submitComposer = createAppThunk(
           modalProps: {},
         }),
       );
-    } else if (quoteToPrivate) {
+    } else if (quoteToPrivate && !force) {
       dispatch(
         openModal({
           modalType: 'CONFIRM_PRIVATE_QUOTE_NOTIFY',
@@ -421,25 +412,13 @@ export const submitComposer = createAppThunk(
     } else {
       dispatch(
         submitCompose((status: ApiStatusJSON | { scheduled_at: string }) => {
-          if (arg?.redirectOnSuccess && !('scheduled_at' in status)) {
+          if (redirectOnSuccess && !('scheduled_at' in status)) {
             window.location.assign(status.url);
           }
 
           dispatch(resetComposer());
         }),
       );
-    }
-  },
-);
-
-export const toggleContentWarning = createAppThunk(
-  (_arg, { dispatch, getState }) => {
-    dispatch(changeComposeSpoilerText(''));
-    dispatch(changeComposeSpoilerness());
-    dispatch(clearComposerErrors(['missing-content-warning', 'empty']));
-
-    if (!getState().compose.get('spoiler')) {
-      dispatch(requestComposerFocus());
     }
   },
 );

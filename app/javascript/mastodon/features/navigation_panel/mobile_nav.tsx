@@ -5,24 +5,13 @@ import { FormattedMessage } from 'react-intl';
 import classNames from 'classnames';
 import { useLocation } from 'react-router';
 
-import {
-  BellIcon,
-  ChatCircleDotsIcon,
-  HouseIcon,
-  InfoIcon,
-  MagnifyingGlassIcon,
-} from '@phosphor-icons/react';
+import { InfoIcon, MagnifyingGlassIcon } from '@phosphor-icons/react';
 import { animated, useSpring } from '@react-spring/web';
 import { useDrag } from '@use-gesture/react';
 
-import { closeNavigation, openNavigation } from '@/mastodon/actions/navigation';
-import { Avatar } from '@/mastodon/components/avatar';
 import { Button, IconButton } from '@/mastodon/components/button';
-import { Menu, MenuList, MenuTrigger } from '@/mastodon/components/menu';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
-import { AccountSwitcher } from '@/mastodon/features/ui/components/account_switcher';
-import { useAccount } from '@/mastodon/hooks/useAccount';
 import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
 import { useIdentity } from '@/mastodon/identity_context';
 import {
@@ -30,56 +19,34 @@ import {
   sso_redirect,
   trendsEnabled,
 } from '@/mastodon/initial_state';
+import {
+  closeMobileMenu,
+  openMobileMenu,
+} from '@/mastodon/reducers/slices/navigation';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
-import {
-  RedesignNavigationPanel,
-  useNotificationsCount,
-  useDmUnreadCount,
-  handleSearchLinkClick,
-} from '.';
-import { AccountMenuItems } from './account_card_and_menu';
+import { NavigationPanel, handleSearchLinkClick } from '.';
 import { LogoLockup } from './header';
+import {
+  MiniAccountLink,
+  MiniHomeLink,
+  MiniMessagesLink,
+  MiniNotificationsLink,
+} from './mini_nav';
 import classes from './mobile_nav.module.scss';
-import { MobileNavLink, MobileNavProfileButton } from './navigation_link';
+import { MiniNavigationLink } from './navigation_link';
 
-export const RedesignMobileNavigation: React.FC = () => {
+export const MobileNavigation: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { accountId, signedIn } = useIdentity();
-  const account = useAccount(accountId);
-
-  const notificationsCount = useNotificationsCount();
-  const dmUnreadCount = useDmUnreadCount();
-
-  const renderAccountMenu = useCallback(
-    ({ openManage }: { openManage: () => void }) => (
-      <Menu>
-        <MenuTrigger
-          as={MobileNavProfileButton}
-          avatar={
-            <Avatar size={24} account={account} className={classes.avatar} />
-          }
-        >
-          <FormattedMessage
-            id='tabs_bar.account_settings'
-            defaultMessage='Account settings'
-          />
-        </MenuTrigger>
-        <MenuList placement='top-end' offset={8}>
-          <AccountMenuItems context='mobile' onSwitchAccounts={openManage} />
-        </MenuList>
-      </Menu>
-    ),
-    [account],
-  );
+  const { signedIn } = useIdentity();
 
   const openMobileNav = useCallback(() => {
-    dispatch(openNavigation());
+    dispatch(openMobileMenu());
   }, [dispatch]);
 
   // Hide the mobile sign-up button if registrations are closed or
   // SSO is used (as there's not much room for a detailed label)
-  const hasSignUpButton = !sso_redirect && !registrationsOpen;
+  const hasSignUpButton = !sso_redirect && registrationsOpen;
 
   const signupUrl = useAppSelector(
     (state) => state.server.server.item?.registrations.url ?? '/auth/sign_up',
@@ -90,37 +57,33 @@ export const RedesignMobileNavigation: React.FC = () => {
       {signedIn ? (
         <nav className={classes.root}>
           <ul className={classNames(classes.floatingCard, classes.list)}>
-            <MobileNavLink to='/home' iconComponent={HouseIcon}>
-              <FormattedMessage id='tabs_bar.home' defaultMessage='Home' />
-            </MobileNavLink>
-            <MobileNavLink
-              to={{
-                pathname: trendsEnabled ? '/explore' : '/search',
-                state: { focusTarget: FOCUS_TARGET.SEARCH },
-              }}
-              iconComponent={MagnifyingGlassIcon}
-              onClick={handleSearchLinkClick}
-            >
-              <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
-            </MobileNavLink>
-            <MobileNavLink
-              to='/direct_message'
-              iconComponent={ChatCircleDotsIcon}
-              withDot={dmUnreadCount > 0}
-            >
-              <FormattedMessage id='navigation_bar.dm' defaultMessage='DM' />
-            </MobileNavLink>
-            <MobileNavLink
-              to='/notifications'
-              iconComponent={BellIcon}
-              withDot={notificationsCount > 0}
-            >
-              <FormattedMessage
-                id='tabs_bar.notifications'
-                defaultMessage='Notifications'
-              />
-            </MobileNavLink>
-            <AccountSwitcher renderTrigger={renderAccountMenu} />
+            <li>
+              <MiniHomeLink />
+            </li>
+            <li>
+              <MiniNavigationLink
+                to={{
+                  pathname: trendsEnabled ? '/explore' : '/search',
+                  state: { focusTarget: FOCUS_TARGET.SEARCH },
+                }}
+                icon={MagnifyingGlassIcon}
+                onClick={handleSearchLinkClick}
+              >
+                <FormattedMessage
+                  id='tabs_bar.search'
+                  defaultMessage='Search'
+                />
+              </MiniNavigationLink>
+            </li>
+            <li>
+              <MiniMessagesLink badgeType='dot' />
+            </li>
+            <li>
+              <MiniNotificationsLink badgeType='dot' />
+            </li>
+            <li>
+              <MiniAccountLink context='mobile' />
+            </li>
           </ul>
           <ComposeButton inline />
         </nav>
@@ -164,18 +127,18 @@ const SlideOutNavigation: React.FC = () => {
   const dispatch = useAppDispatch();
   const overlayRef = useRef<HTMLDivElement>(null);
 
-  const isOpen = useAppSelector((state) => state.navigation.open);
+  const isOpen = useAppSelector((state) => state.navigation.isMobileMenuOpen);
 
   useEffect(() => {
     const handleDocumentClick = (e: MouseEvent) => {
       if (overlayRef.current && e.target === overlayRef.current) {
-        dispatch(closeNavigation());
+        dispatch(closeMobileMenu());
       }
     };
 
     const handleDocumentKeyUp = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        dispatch(closeNavigation());
+        dispatch(closeMobileMenu());
       }
     };
 
@@ -198,9 +161,9 @@ const SlideOutNavigation: React.FC = () => {
       onRest: {
         x({ value }: { value: number }) {
           if (value === 0) {
-            dispatch(openNavigation());
+            dispatch(openMobileMenu());
           } else if (value === OPEN_MENU_OFFSET) {
-            dispatch(closeNavigation());
+            dispatch(closeMobileMenu());
           }
         },
       },
@@ -264,13 +227,13 @@ const SlideOutNavigation: React.FC = () => {
   const { pathname, search } = useLocation();
   const pathWithSearch = `${pathname}${search}`;
   useEffect(() => {
-    dispatch(closeNavigation());
+    dispatch(closeMobileMenu());
   }, [pathWithSearch, dispatch]);
 
   // Close after browser back navigation
   useCloseOnHistoryBack(
     () => {
-      dispatch(closeNavigation());
+      dispatch(closeMobileMenu());
     },
     {
       active: isOpen,
@@ -285,7 +248,7 @@ const SlideOutNavigation: React.FC = () => {
       inert={!isOpen}
     >
       <animated.div className={classes.slideOut} {...bind()} style={{ x }}>
-        <RedesignNavigationPanel mode='slide-out' />
+        <NavigationPanel mode='slide-out' />
       </animated.div>
     </div>
   );

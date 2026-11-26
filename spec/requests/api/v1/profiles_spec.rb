@@ -111,7 +111,7 @@ RSpec.describe 'Profile API' do
     end
 
     describe 'with unsupported MIME type for custom_logo' do
-      let(:params) { { custom_logo: fixture_file_upload('text.png', 'text/plain') } }
+      let(:params) { { custom_logo: fixture_file_upload('imports.txt', 'text/plain') } }
 
       it 'returns http unprocessable entity' do
         subject

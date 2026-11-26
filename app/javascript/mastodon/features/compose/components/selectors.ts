@@ -115,39 +115,13 @@ export const selectComposeCanSubmit = createAppSelector(
     isUploading,
     isChangingUpload,
     { hasAttachments, hasPoll, quotedStatusId },
-    { text, max },
+    { allText, current, max },
   ) =>
     !isSubmitting &&
     !isUploading &&
     !isChangingUpload &&
-    text.trim().length <= max &&
-    (hasAttachments || hasPoll || quotedStatusId || text.trim().length > 0),
-);
-
-export const selectComposeMentions = createAppSelector(
-  [
-    (state) => state.accounts_map,
-    (state) => state.compose.get('text') as string,
-    (state) => state.server.server.item?.domain,
-  ],
-  (accountsMap, text, localDomain) => {
-    const accounts = new Set<string>();
-    const potentialAccounts = text.matchAll(
-      /(?<!:\/\/[^\s]+)@(?<username>[a-zA-Z0-9_.-]+)(?<domain>@[a-zA-Z0-9_.-]+)?/g,
-    );
-    for (const match of potentialAccounts) {
-      const { username, domain } = match.groups ?? {};
-      if (!username) {
-        continue;
-      }
-      const account =
-        domain && domain !== localDomain ? `${username}@${domain}` : username;
-      if (accountsMap[account]) {
-        accounts.add(accountsMap[account]);
-      }
-    }
-    return [...accounts];
-  },
+    current <= max &&
+    (hasAttachments || hasPoll || quotedStatusId || allText.trim().length > 0),
 );
 
 export const selectComposeSensitive = createAppSelector(
@@ -156,10 +130,10 @@ export const selectComposeSensitive = createAppSelector(
     (state) => state.compose.get('spoiler_text'),
     (state) => !!state.compose.get('sensitive'),
   ],
-  (spoiler, text, sensitive) => ({
-    sensitive: spoiler,
+  (sensitive, text, mediaSensitive) => ({
+    sensitive,
+    mediaSensitive,
     sensitiveText: typeof text === 'string' ? text : '',
-    mediaSensitive: sensitive,
   }),
 );
 

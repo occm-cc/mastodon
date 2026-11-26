@@ -1,71 +1,52 @@
-import { useCallback, useEffect } from 'react';
-
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
-import { useRouteMatch } from 'react-router';
-
-import type { Map as ImmutableMap } from 'immutable';
-
 import {
-  PenNibIcon,
   HouseIcon,
-  MagnifyingGlassIcon,
-  RssSimpleIcon,
   BellIcon,
   ChatCircleDotsIcon,
+  ChatCircleIcon,
+  ArrowsLeftRightIcon,
+  MagnifyingGlassIcon,
+  PenNibIcon,
+  RssSimpleIcon,
   BookmarkSimpleIcon,
   PlusIcon,
   InfoIcon,
-  ChatCircleIcon,
-  ArrowsLeftRightIcon,
   GavelIcon,
   ShieldStarIcon,
+  CompassIcon,
 } from '@phosphor-icons/react';
 
-import FediIcon from '@/images/icons/icon_fediverse.svg?react';
-import { fetchFollowRequests } from '@/mastodon/actions/accounts';
-import { fetchUnreadCount } from '@/mastodon/actions/dm';
-import { fetchLists } from '@/mastodon/actions/lists';
-import { closeNavigation } from '@/mastodon/actions/navigation';
-import { fetchFollowedHashtags } from '@/mastodon/actions/tags_typed';
 import { Button } from '@/mastodon/components/button';
 import { Callout } from '@/mastodon/components/callout/redesign';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
-import { selectComposeType } from '@/mastodon/features/compose/components/selectors';
-import { useComposerPlacement } from '@/mastodon/features/compose/useComposerPlacement';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useIdentity } from '@/mastodon/identity_context';
-import {
-  disabledAccountId,
-  localLiveFeedAccess,
-  remoteLiveFeedAccess,
-  trendsEnabled,
-} from '@/mastodon/initial_state';
+import { disabledAccountId, trendsEnabled } from '@/mastodon/initial_state';
 import { transientSingleColumn } from '@/mastodon/is_mobile';
 import {
   canManageReports,
   canViewAdminDashboard,
-  canViewFeed,
 } from '@/mastodon/permissions';
-import {
-  openNewComposer,
-  requestComposerFocus,
-} from '@/mastodon/reducers/slices/composer';
-import { getOrderedLists } from '@/mastodon/selectors/lists';
-import { selectUnreadNotificationGroupsCount } from '@/mastodon/selectors/notifications';
-import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
 import { invokeVirtualIosKeyboard } from '@/mastodon/utils/invoke_virtual_ios_keyboard';
 
-import { useHasAnnouncements } from '../announcements/hooks';
-import { FooterLinks } from '../discovery_panel/footer_links';
 import { AccountSwitcher } from '../ui/components/account_switcher';
 
-import { NavigationAccountCardAndMenu } from './account_card_and_menu';
-import { NavigationFooterLinks } from './footer_links';
+import { CollapsedNavigationPanel } from './collapsed';
+import { FooterLinks } from './footer_links';
 import { NavigationHeader } from './header';
+import {
+  useDmUnreadCount,
+  useNotificationsCount,
+  useNavigationComposer,
+  useCustomFeeds,
+  useFollowedHashtags,
+  usePublicFeedsLink,
+} from './hooks';
 import { ListSection } from './list_section';
 import { DisabledAccountBanner, LoggedOutInfo } from './logged_out_info';
+import { MiniAccountLink } from './mini_nav';
 import { NavigationLink } from './navigation_link';
 import classes from './styles.module.scss';
 
@@ -78,170 +59,52 @@ const messages = defineMessages({
   },
 });
 
-function useCustomFeeds() {
-  const dispatch = useAppDispatch();
-  const { signedIn } = useIdentity();
-  const customFeeds = useAppSelector((state) => getOrderedLists(state));
-
-  useEffect(() => {
-    if (signedIn) {
-      void dispatch(fetchLists());
-    }
-  }, [dispatch, signedIn]);
-
-  return {
-    customFeeds,
-  };
-}
-
-function useFollowedHashtags() {
-  const dispatch = useAppDispatch();
-  const { signedIn } = useIdentity();
-  const { tags, stale } = useAppSelector((state) => state.followedTags);
-
-  useEffect(() => {
-    if (stale && signedIn) {
-      void dispatch(fetchFollowedHashtags());
-    }
-  }, [dispatch, stale, signedIn]);
-
-  return { followedHashtags: tags };
-}
-
-export function useFollowRequestsCount({
-  fetch = true,
-}: { fetch?: boolean } = {}) {
-  const followRequestsCount = useAppSelector(
-    (state) =>
-      (
-        state.user_lists.getIn(['follow_requests', 'items']) as
-          | ImmutableMap<string, unknown>
-          | undefined
-      )?.size ?? 0,
-  );
-  const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    if (fetch) {
-      dispatch(fetchFollowRequests());
-    }
-  }, [dispatch, fetch]);
-
-  return followRequestsCount;
-}
-
-export function useNotificationsCount() {
-  const unreadNotificationsCount = useAppSelector(
-    selectUnreadNotificationGroupsCount,
-  );
-  const { signedIn } = useIdentity();
-  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
-
-  const { unreadAnnouncementCount } = useHasAnnouncements({ fetch: signedIn });
-
-  return (
-    unreadNotificationsCount + followRequestsCount + unreadAnnouncementCount
-  );
-}
-
-export function useDmUnreadCount() {
-  const dispatch = useAppDispatch();
-  const { signedIn } = useIdentity();
-  const count = useAppSelector((state) => state.dm.unreadCount);
-
-  useEffect(() => {
-    if (signedIn) {
-      dispatch(fetchUnreadCount());
-    }
-  }, [dispatch, signedIn]);
-
-  return count;
-}
-
-const renderAccountSwitchLink = ({
-  openManage,
-}: {
-  openManage: () => void;
-}) => (
-  <NavigationLink
-    as='button'
-    iconComponent={ArrowsLeftRightIcon}
-    onClick={openManage}
-    aria-haspopup='dialog'
-  >
-    <FormattedMessage
-      id='navigation_panel.account_switch'
-      defaultMessage='Switch accounts'
-    />
-  </NavigationLink>
-);
-
-const isFediverseFeedsLinkActive = (
-  match: unknown,
-  { pathname }: { pathname: string },
-) => {
-  return !!match || pathname.startsWith('/public');
-};
-
 const MAX_HASHTAG_COUNT = 5;
 
-export const RedesignNavigationPanel: React.FC<{
+interface NavigationPanelProps {
   siteName?: string;
   /**
-   * In 'slide-out' mode (used on smaller viewport sizes), some
-   * menu items are hidden and the design is tweaked slightly
+   * In 'slide-out' mode (used on mobile), some menu items
+   * are hidden and the design is tweaked slightly
    */
   mode?: 'static' | 'slide-out';
   multiColumn?: boolean;
-}> = ({ siteName, mode = 'static', multiColumn }) => {
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
+}
+
+export const NavigationPanel: React.FC<NavigationPanelProps> = (props) => {
+  const { mode = 'static', multiColumn, collapsed, onToggleCollapsed } = props;
+
+  if (mode === 'static' && collapsed) {
+    return (
+      <CollapsedNavigationPanel
+        multiColumn={multiColumn}
+        onToggleCollapsed={onToggleCollapsed}
+      />
+    );
+  } else {
+    return <ExpandedNavigationPanel {...props} />;
+  }
+};
+
+const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
+  siteName,
+  mode = 'static',
+  multiColumn,
+  onToggleCollapsed,
+}) => {
   const intl = useIntl();
-  const dispatch = useAppDispatch();
   const { signedIn, permissions } = useIdentity();
-  const notificationsCount = useNotificationsCount();
-  const dmUnreadCount = useDmUnreadCount();
+
   const birdUi = isBirdUiEnabled();
-  const isHome = !!useRouteMatch({
-    path: ['/home', '/timelines/home'],
-    exact: true,
-  });
-  const composeType = useAppSelector(selectComposeType);
-  const isEditing = useAppSelector((state) => !!state.compose.get('id'));
-  const composerPlacement = useComposerPlacement();
+  const { openComposer, composerPlacement } = useNavigationComposer();
 
   const isManager = canManageReports(permissions);
   const isAdmin = canViewAdminDashboard(permissions);
 
-  const openComposer = useCallback(() => {
-    dispatch(closeNavigation());
-    if (
-      (composerPlacement === 'sidebar' ||
-        (composerPlacement === 'top' && isHome)) &&
-      composeType === 'post' &&
-      !isEditing
-    ) {
-      dispatch(requestComposerFocus());
-    } else {
-      dispatch(openNewComposer({ type: 'post' }));
-    }
-  }, [dispatch, composerPlacement, isHome, composeType, isEditing]);
-
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
-
-  const newPostButton = (
-    <li>
-      <Button
-        leadingIcon={PenNibIcon}
-        onClick={openComposer}
-        variant='solid'
-        color='accent'
-        size='md'
-        className={classes.newPostButton}
-      >
-        <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
-      </Button>
-    </li>
-  );
 
   const { sensor: topSensor, isInViewport: isScrolledToTop } = useScrollSensor({
     placement: 'top',
@@ -252,6 +115,39 @@ export const RedesignNavigationPanel: React.FC<{
       placement: 'bottom',
     });
 
+  const explore = birdUi ? (
+    <NavigationLink
+      to={{
+        pathname: trendsEnabled ? '/explore' : '/search',
+        state: { focusTarget: FOCUS_TARGET.SEARCH },
+      }}
+      icon={MagnifyingGlassIcon}
+      onClick={handleSearchLinkClick}
+    >
+      <FormattedMessage
+        id='bird_ui.navigation.explore'
+        defaultMessage='Explore'
+      />
+    </NavigationLink>
+  ) : (
+    trendsEnabled && (
+      <NavigationLink to='/explore' icon={CompassIcon}>
+        <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
+      </NavigationLink>
+    )
+  );
+
+  const publicFeedsLink = usePublicFeedsLink();
+  const publicFeeds = !birdUi && publicFeedsLink && (
+    <NavigationLink
+      to={publicFeedsLink.link}
+      icon={publicFeedsLink.icon}
+      isActive={publicFeedsLink.isActive}
+    >
+      {publicFeedsLink.label}
+    </NavigationLink>
+  );
+
   return (
     <nav
       className={classes.root}
@@ -260,53 +156,65 @@ export const RedesignNavigationPanel: React.FC<{
       aria-label={intl.formatMessage(messages.main)}
     >
       {topSensor}
-      <NavigationHeader siteName={siteName} isStuck={!isScrolledToTop} />
+      <NavigationHeader
+        multiColumn={multiColumn}
+        siteName={siteName}
+        isStuck={!isScrolledToTop}
+        onToggleCollapsed={onToggleCollapsed}
+        mode={mode}
+        birdUi={birdUi}
+        onCompose={openComposer}
+      />
       {signedIn && (
         <>
           {transientSingleColumn && <TransientSingleColumnCallout />}
           <ul className={classes.list}>
-            <NavigationLink to='/home' iconComponent={HouseIcon}>
-              <FormattedMessage id='tabs_bar.home' defaultMessage='Home' />
-            </NavigationLink>
-            <ExploreLink birdUi={birdUi} />
-            {birdUi ? (
-              <NavigationActions
-                birdUi
-                notificationsCount={notificationsCount}
-                dmUnreadCount={dmUnreadCount}
+            {birdUi && (
+              <NavigationLink to='/home' icon={HouseIcon}>
+                <FormattedMessage id='tabs_bar.home' defaultMessage='Home' />
+              </NavigationLink>
+            )}
+            {explore}
+            {publicFeeds}
+            {birdUi && <BirdNotificationsLink />}
+            <NavigationLink to='/pending-mentions' icon={ChatCircleIcon}>
+              <FormattedMessage
+                id='navigation_bar.pending_mentions'
+                defaultMessage='Awaiting reply'
               />
-            ) : (
-              <PublicFeedsLink />
-            )}
-            {!birdUi && <PendingMentionsLink />}
+            </NavigationLink>
+            {birdUi && <BirdChatLink />}
+            <NavigationLink to='/bookmarks' icon={BookmarkSimpleIcon}>
+              {birdUi ? (
+                <FormattedMessage
+                  id='navigation_bar.bookmarks'
+                  defaultMessage='Bookmarks'
+                />
+              ) : (
+                <FormattedMessage
+                  id='navigation_bar.saved_posts'
+                  defaultMessage='Saved Posts'
+                />
+              )}
+            </NavigationLink>
+
             <AccountSwitcher renderTrigger={renderAccountSwitchLink} />
-            {/* The sidebar composer is always visible, so the button would do nothing. */}
-            {birdUi && composerPlacement !== 'sidebar' && newPostButton}
-
-            {isAdmin && (
-              <NavigationLink
-                as='a'
-                href='/admin/dashboard'
-                iconComponent={GavelIcon}
-              >
-                <FormattedMessage
-                  id='navigation_bar.administration'
-                  defaultMessage='Administration'
-                />
-              </NavigationLink>
-            )}
-
-            {isManager && (
-              <NavigationLink
-                as='a'
-                href='/admin/reports'
-                iconComponent={ShieldStarIcon}
-              >
-                <FormattedMessage
-                  id='navigation_bar.moderation'
-                  defaultMessage='Moderation'
-                />
-              </NavigationLink>
+            {birdUi && composerPlacement !== 'sidebar' && (
+              <li>
+                <Button
+                  leadingIcon={PenNibIcon}
+                  onClick={openComposer}
+                  variant='solid'
+                  color='accent'
+                  size='md'
+                  className={classes.newPostButton}
+                >
+                  <FormattedMessage
+                    id='tabs_bar.publish'
+                    defaultMessage='New Post'
+                  />
+                </Button>
+              </li>
             )}
 
             <ListSection
@@ -318,11 +226,7 @@ export const RedesignNavigationPanel: React.FC<{
                 />
               }
             >
-              <NavigationLink
-                key='new'
-                to='/lists/new'
-                iconComponent={PlusIcon}
-              >
+              <NavigationLink key='new' to='/lists/new' icon={PlusIcon}>
                 <FormattedMessage
                   id='tabs_bar.create_custom_feed'
                   defaultMessage='Create Feed'
@@ -332,7 +236,7 @@ export const RedesignNavigationPanel: React.FC<{
                 <NavigationLink
                   key={feed.id}
                   to={`/lists/${feed.id}`}
-                  iconComponent={RssSimpleIcon}
+                  icon={RssSimpleIcon}
                 >
                   {feed.title}
                 </NavigationLink>
@@ -364,159 +268,86 @@ export const RedesignNavigationPanel: React.FC<{
                 )}
               </ListSection>
             )}
+
+            {isAdmin && (
+              <NavigationLink
+                withDivider
+                as='a'
+                href='/admin/dashboard'
+                icon={GavelIcon}
+              >
+                <FormattedMessage
+                  id='navigation_bar.administration'
+                  defaultMessage='Administration'
+                />
+              </NavigationLink>
+            )}
+
+            {isManager && (
+              <NavigationLink
+                withDivider={!isAdmin}
+                as='a'
+                href='/admin/reports'
+                icon={ShieldStarIcon}
+              >
+                <FormattedMessage
+                  id='navigation_bar.moderation'
+                  defaultMessage='Moderation'
+                />
+              </NavigationLink>
+            )}
           </ul>
 
-          <footer className={classes.footer} data-stuck={!isScrolledToBottom}>
-            {!birdUi && (
-              <div className={classes.newPostButton}>
-                <Button
-                  leadingIcon={PenNibIcon}
-                  onClick={openComposer}
-                  variant='solid'
-                  color='accent'
-                  size='md'
-                >
-                  <FormattedMessage
-                    id='tabs_bar.publish'
-                    defaultMessage='New Post'
-                  />
-                </Button>
-              </div>
-            )}
-
-            {mode !== 'slide-out' && (
-              <>
-                {!birdUi && (
-                  <ul className={classes.footerNav}>
-                    <NavigationActions
-                      stacked
-                      notificationsCount={notificationsCount}
-                      dmUnreadCount={dmUnreadCount}
-                    />
-                  </ul>
-                )}
-                <NavigationAccountCardAndMenu />
-              </>
-            )}
-            {birdUi ? (
-              <NavigationFooterLinks multiColumn={multiColumn} />
-            ) : (
-              <FooterLinks context='navigation' multiColumn={multiColumn} />
-            )}
+          <footer className={classes.footer}>
+            {birdUi && mode === 'static' && <MiniAccountLink />}
+            <FooterLinks multiColumn={multiColumn} />
           </footer>
         </>
       )}
       {!signedIn && (
         <>
           <ul className={classes.list}>
-            <NavigationLink to='/about' iconComponent={InfoIcon}>
+            <NavigationLink to='/about' icon={InfoIcon}>
               <FormattedMessage
                 id='footer.about_this_server'
                 defaultMessage='About'
               />
             </NavigationLink>
-            <ExploreLink birdUi={birdUi} />
-            {!birdUi && <PublicFeedsLink />}
+            {explore}
+            {publicFeeds}
           </ul>
-          <footer className={classes.footer} data-stuck={!isScrolledToBottom}>
+          <div className={classes.loggedOutContent}>
             {disabledAccountId ? <DisabledAccountBanner /> : <LoggedOutInfo />}
-            {birdUi ? (
-              <NavigationFooterLinks multiColumn={multiColumn} />
-            ) : (
-              <FooterLinks context='navigation' multiColumn={multiColumn} />
-            )}
+          </div>
+          <footer className={classes.footer}>
+            <FooterLinks multiColumn={multiColumn} />
           </footer>
         </>
       )}
+      <div
+        className={classes.bottomScrollFade}
+        data-stuck={!isScrolledToBottom}
+      />
       {bottomSensor}
     </nav>
   );
 };
 
-const NavigationActions: React.FC<{
-  stacked?: boolean;
-  birdUi?: boolean;
-  notificationsCount: number;
-  dmUnreadCount: number;
-}> = ({ stacked, birdUi, notificationsCount, dmUnreadCount }) => (
-  <>
-    <NavigationLink
-      stacked={stacked}
-      to='/notifications'
-      iconComponent={BellIcon}
-      badgeCount={notificationsCount}
-    >
-      <FormattedMessage
-        id='tabs_bar.notifications'
-        defaultMessage='Notifications'
-      />
-    </NavigationLink>
-    {birdUi && <PendingMentionsLink stacked={stacked} />}
-    <NavigationLink
-      stacked={stacked}
-      to='/direct_message'
-      iconComponent={ChatCircleDotsIcon}
-      badgeCount={dmUnreadCount}
-    >
-      {birdUi ? (
-        <FormattedMessage id='bird_ui.navigation.chat' defaultMessage='Chat' />
-      ) : (
-        <FormattedMessage id='navigation_bar.dm' defaultMessage='DM' />
-      )}
-    </NavigationLink>
-    <NavigationLink
-      stacked={stacked}
-      to='/bookmarks'
-      iconComponent={BookmarkSimpleIcon}
-    >
-      {birdUi ? (
-        <FormattedMessage
-          id='navigation_bar.bookmarks'
-          defaultMessage='Bookmarks'
-        />
-      ) : (
-        <FormattedMessage id='tabs_bar.saved' defaultMessage='Saved' />
-      )}
-    </NavigationLink>
-  </>
-);
-
-const PendingMentionsLink: React.FC<{ stacked?: boolean }> = ({ stacked }) => (
-  <NavigationLink
-    stacked={stacked}
-    to='/pending-mentions'
-    iconComponent={ChatCircleIcon}
-  >
+const TransientSingleColumnCallout: React.FC = () => (
+  <Callout className={classes.callout}>
     <FormattedMessage
-      id='navigation_bar.pending_mentions'
-      defaultMessage='Awaiting reply'
+      id='navigation_bar.opened_in_single_column_layout'
+      defaultMessage='Posts, profiles, and other pages are opened in the single-column layout by default.'
     />
-  </NavigationLink>
+    <br />
+    <a href={`/deck${location.pathname}`}>
+      <FormattedMessage
+        id='navigation_bar.advanced_interface'
+        defaultMessage='Open in advanced web interface'
+      />
+    </a>
+  </Callout>
 );
-
-const ExploreLink: React.FC<{ birdUi?: boolean }> = ({ birdUi }) => {
-  return (
-    <NavigationLink
-      to={{
-        pathname: trendsEnabled ? '/explore' : '/search',
-        state: { focusTarget: FOCUS_TARGET.SEARCH },
-      }}
-      iconComponent={MagnifyingGlassIcon}
-      onClick={handleSearchLinkClick}
-    >
-      {birdUi ? (
-        <FormattedMessage
-          id='bird_ui.navigation.explore'
-          defaultMessage='Explore'
-        />
-      ) : trendsEnabled ? (
-        <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
-      ) : (
-        <FormattedMessage id='navigation_bar.search' defaultMessage='Search' />
-      )}
-    </NavigationLink>
-  );
-};
 
 export function handleSearchLinkClick() {
   const mainSearchInput = document.querySelector<HTMLInputElement>(
@@ -537,59 +368,45 @@ export function handleSearchLinkClick() {
   invokeVirtualIosKeyboard();
 }
 
-const PublicFeedsLink: React.FC = () => {
-  const { signedIn, permissions } = useIdentity();
+const renderAccountSwitchLink = ({
+  openManage,
+}: {
+  openManage: () => void;
+}) => (
+  <NavigationLink
+    as='button'
+    icon={ArrowsLeftRightIcon}
+    onClick={openManage}
+    aria-haspopup='dialog'
+  >
+    <FormattedMessage
+      id='navigation_panel.account_switch'
+      defaultMessage='Switch accounts'
+    />
+  </NavigationLink>
+);
 
-  const canViewLocalFeed = canViewFeed(
-    signedIn,
-    permissions,
-    localLiveFeedAccess,
-  );
-  const canViewRemoteFeed = canViewFeed(
-    signedIn,
-    permissions,
-    remoteLiveFeedAccess,
-  );
-
-  if (!canViewLocalFeed && !canViewRemoteFeed) {
-    return null;
-  }
-
-  const canViewOnlyOneFeed = canViewLocalFeed !== canViewRemoteFeed;
-
+const BirdNotificationsLink: React.FC = () => {
+  const count = useNotificationsCount();
   return (
-    <NavigationLink
-      to={canViewLocalFeed ? '/public/local' : '/public/remote'}
-      iconComponent={FediIcon}
-      isActive={isFediverseFeedsLinkActive}
-    >
-      {canViewOnlyOneFeed ? (
-        <FormattedMessage
-          id='tabs_bar.public_feed'
-          defaultMessage='Public Feed'
-        />
-      ) : (
-        <FormattedMessage
-          id='tabs_bar.public_feeds'
-          defaultMessage='Public Feeds'
-        />
-      )}
+    <NavigationLink to='/notifications' icon={BellIcon} badgeCount={count}>
+      <FormattedMessage
+        id='tabs_bar.notifications'
+        defaultMessage='Notifications'
+      />
     </NavigationLink>
   );
 };
 
-const TransientSingleColumnCallout: React.FC = () => (
-  <Callout className={classes.callout}>
-    <FormattedMessage
-      id='navigation_bar.opened_in_single_column_layout'
-      defaultMessage='Posts, profiles, and other pages are opened in the single-column layout by default.'
-    />
-    <br />
-    <a href={`/deck${location.pathname}`}>
-      <FormattedMessage
-        id='navigation_bar.advanced_interface'
-        defaultMessage='Open in advanced web interface'
-      />
-    </a>
-  </Callout>
-);
+const BirdChatLink: React.FC = () => {
+  const count = useDmUnreadCount();
+  return (
+    <NavigationLink
+      to='/direct_message'
+      icon={ChatCircleDotsIcon}
+      badgeCount={count}
+    >
+      <FormattedMessage id='bird_ui.navigation.chat' defaultMessage='Chat' />
+    </NavigationLink>
+  );
+};

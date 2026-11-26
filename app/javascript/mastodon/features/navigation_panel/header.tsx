@@ -3,20 +3,76 @@ import { FormattedMessage } from 'react-intl';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 
+import {
+  CaretLineLeftIcon,
+  CaretLineRightIcon,
+  PenNibIcon,
+} from '@phosphor-icons/react';
+
+import { Button, IconButton } from '@/mastodon/components/button';
 import { IconLogo } from '@/mastodon/components/logo';
+import { useIdentity } from '@/mastodon/identity_context';
 import { customAppIcon, domain, title } from '@/mastodon/initial_state';
 
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
 import classes from './header.module.scss';
+import { MiniNav } from './mini_nav';
 
 export const NavigationHeader: React.FC<{
   siteName?: string;
+  multiColumn?: boolean;
   isStuck: boolean;
-}> = ({ siteName, isStuck }) => {
+  mode: 'slide-out' | 'static';
+  onToggleCollapsed?: () => void;
+  birdUi: boolean;
+  onCompose: () => void;
+}> = ({
+  siteName,
+  multiColumn,
+  isStuck,
+  mode,
+  onToggleCollapsed,
+  birdUi,
+  onCompose,
+}) => {
+  const { signedIn } = useIdentity();
   return (
     <header className={classes.root} data-stuck={isStuck}>
-      <LogoLockup siteName={siteName} />
+      <div className={classes.logoLockupWrapper}>
+        <LogoLockup siteName={siteName} />
+        {signedIn && mode === 'static' && (
+          <IconButton
+            icon={multiColumn ? CaretLineLeftIcon : CaretLineRightIcon}
+            size='sm'
+            tooltipPlacement='bottom'
+            onClick={onToggleCollapsed}
+            className='rtl-flip'
+          >
+            <FormattedMessage
+              id='navigation_bar.minimize'
+              defaultMessage='Minimize Menu'
+            />
+          </IconButton>
+        )}
+      </div>
+
+      {signedIn && !birdUi && (
+        <>
+          {mode === 'static' && <MiniNav />}
+
+          <Button
+            leadingIcon={PenNibIcon}
+            onClick={onCompose}
+            variant='solid'
+            color='accent'
+            size='md'
+            className={classes.newPostButton}
+          >
+            <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
+          </Button>
+        </>
+      )}
     </header>
   );
 };
@@ -28,17 +84,17 @@ export const LogoLockup: React.FC<{
   return (
     <Link
       to='/'
-      className={classNames(classes.siteNameLink, className)}
+      className={classNames(classes.lockupLink, className)}
       id={getNavigationSkipLinkId()}
     >
       {customAppIcon && (
-        <img src={customAppIcon} alt='' className={classes.appIcon} />
+        <img src={customAppIcon} alt='' className={classes.lockupIcon} />
       )}
-      <span className={classes.content}>
-        <span className={classes.serverName}>
+      <span className={classes.lockupContent}>
+        <span className={classes.lockupName}>
           {siteName ?? title ?? domain}
         </span>
-        <span className={classes.poweredBy}>
+        <span className={classes.lockupPoweredBy}>
           <FormattedMessage
             id='navigation_bar.powered_by_mastodon'
             defaultMessage='powered by {logo}Mastodon'

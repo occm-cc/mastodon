@@ -3,7 +3,14 @@ import type { FC } from 'react';
 
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
-import { DotsThreeIcon } from '@phosphor-icons/react';
+import {
+  DotsThreeIcon,
+  LinkIcon,
+  ProhibitIcon,
+  ShareNetworkIcon,
+  UserMinusIcon,
+  WarningOctagonIcon,
+} from '@phosphor-icons/react';
 
 import {
   followAccount,
@@ -22,6 +29,7 @@ import {
 import { openModal } from '@/mastodon/actions/modal';
 import { initMuteModal } from '@/mastodon/actions/mutes';
 import { initReport } from '@/mastodon/actions/reports';
+import type { ButtonProps } from '@/mastodon/components/button';
 import { IconButton } from '@/mastodon/components/button';
 import {
   Menu,
@@ -45,13 +53,10 @@ import {
 } from '@/mastodon/permissions';
 import type { AppDispatch } from '@/mastodon/store';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
-import BlockIcon from '@/material-icons/400-24px/block.svg?react';
-import LinkIcon from '@/material-icons/400-24px/link_2.svg?react';
-import PersonRemoveIcon from '@/material-icons/400-24px/person_remove.svg?react';
-import ReportIcon from '@/material-icons/400-24px/report.svg?react';
-import ShareIcon from '@/material-icons/400-24px/share.svg?react';
 
-export const AccountMenu: FC<{ accountId: string }> = ({ accountId }) => {
+export const AccountMenu: FC<
+  { accountId: string } & Pick<ButtonProps, 'size'>
+> = ({ accountId, size = 'sm' }) => {
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
 
@@ -95,7 +100,7 @@ export const AccountMenu: FC<{ accountId: string }> = ({ accountId }) => {
     <Menu>
       <MenuTrigger
         as={IconButton}
-        size='sm'
+        size={size}
         icon={DotsThreeIcon}
         disabled={menuItems.length === 0}
       >
@@ -261,7 +266,7 @@ function getMenuItems({
             url: account.url,
           });
         },
-        icon: ShareIcon,
+        icon: ShareNetworkIcon,
       });
     }
     items.push({
@@ -304,7 +309,7 @@ function getMenuItems({
   }
 
   // Add to list
-  if (relationship?.following) {
+  if (relationship?.following || relationship?.requested) {
     items.push({
       text: intl.formatMessage(messages.addToCustomFeed),
       action: () => {
@@ -465,7 +470,7 @@ function getMenuItems({
         );
       },
       dangerous: true,
-      icon: PersonRemoveIcon,
+      icon: UserMinusIcon,
     });
   }
 
@@ -481,7 +486,7 @@ function getMenuItems({
       }
     },
     dangerous: true,
-    icon: BlockIcon,
+    icon: ProhibitIcon,
   });
 
   if (!account.suspended) {
@@ -491,7 +496,7 @@ function getMenuItems({
         dispatch(initReport(account));
       },
       dangerous: true,
-      icon: ReportIcon,
+      icon: WarningOctagonIcon,
     });
   }
 
@@ -513,7 +518,7 @@ function getMenuItems({
         }
       },
       dangerous: true,
-      icon: BlockIcon,
+      icon: ProhibitIcon,
       iconId: 'domain-block',
     });
   }

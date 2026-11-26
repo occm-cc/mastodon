@@ -22,9 +22,6 @@ vi.mock('@/mastodon/features/navigation_panel/components/trends', () => ({
   Trends: () => null,
 }));
 vi.mock('@/mastodon/features/navigation_panel/footer_links', () => ({
-  NavigationFooterLinks: () => null,
-}));
-vi.mock('@/mastodon/features/discovery_panel/footer_links', () => ({
   FooterLinks: () => null,
 }));
 vi.mock('@/mastodon/components/avatar', () => ({ Avatar: () => null }));
@@ -134,10 +131,9 @@ describe('Bird UI inline composer', () => {
     expect(container.querySelector('form[data-inline]')).toBeNull();
     expect(screen.getByRole('dialog')).toBeTruthy();
     expect(container.querySelectorAll('#composer-text')).toHaveLength(1);
-    expect(screen.getByRole('textbox')).toHaveProperty(
-      'value',
-      'Existing draft',
-    );
+    expect(
+      screen.getByPlaceholderText('What would you like to say?'),
+    ).toHaveProperty('value', 'Existing draft');
   });
 
   it('moves the sidebar composer above the timeline when the right sidebar cannot fit', () => {
@@ -159,7 +155,7 @@ describe('Bird UI inline composer', () => {
 
   it('uses the existing form and updates the existing compose draft', () => {
     const { container, store } = renderComposer();
-    const textarea = screen.getByRole('textbox');
+    const textarea = screen.getByPlaceholderText('What would you like to say?');
     fireEvent.change(textarea, { target: { value: 'An inline post' } });
     expect(store.getState().compose.get('text')).toBe('An inline post');
     expect(container.querySelectorAll('form[data-inline]')).toHaveLength(1);
@@ -169,7 +165,10 @@ describe('Bird UI inline composer', () => {
 
   it('keeps the existing draft when Escape is pressed in the inline form', () => {
     const { store } = renderComposer('Keep this draft');
-    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' });
+    fireEvent.keyDown(
+      screen.getByPlaceholderText('What would you like to say?'),
+      { key: 'Escape' },
+    );
     expect(store.getState().compose.get('text')).toBe('Keep this draft');
     expect(store.getState().modal.stack.size).toBe(0);
   });
