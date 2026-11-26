@@ -33,6 +33,7 @@ import { invokeVirtualIosKeyboard } from '@/mastodon/utils/invoke_virtual_ios_ke
 
 import { AccountSwitcher } from '../ui/components/account_switcher';
 
+import { NavigationAccountCardAndMenu } from './account_menu_items';
 import { CollapsedNavigationPanel } from './collapsed';
 import { FooterLinks } from './footer_links';
 import { NavigationHeader } from './header';
@@ -46,7 +47,6 @@ import {
 } from './hooks';
 import { ListSection } from './list_section';
 import { DisabledAccountBanner, LoggedOutInfo } from './logged_out_info';
-import { MiniAccountLink } from './mini_nav';
 import { NavigationLink } from './navigation_link';
 import classes from './styles.module.scss';
 
@@ -299,7 +299,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
           </ul>
 
           <footer className={classes.footer}>
-            {birdUi && mode === 'static' && <MiniAccountLink />}
+            {birdUi && mode === 'static' && <NavigationAccountCardAndMenu />}
             <FooterLinks multiColumn={multiColumn} />
           </footer>
         </>

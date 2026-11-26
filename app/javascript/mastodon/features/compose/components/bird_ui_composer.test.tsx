@@ -126,14 +126,21 @@ describe('Bird UI inline composer', () => {
     expect(container.querySelectorAll('#composer-text')).toHaveLength(1);
   });
 
-  it('uses one bottom popup when popup is selected', () => {
-    const { container } = renderComposer('Existing draft', true, 'popup', true);
+  it('uses one modal popup when popup is selected and locks the background', () => {
+    const { container, store } = renderComposer(
+      'Existing draft',
+      true,
+      'popup',
+      true,
+    );
     expect(container.querySelector('form[data-inline]')).toBeNull();
     expect(screen.getByRole('dialog')).toBeTruthy();
     expect(container.querySelectorAll('#composer-text')).toHaveLength(1);
     expect(
       screen.getByPlaceholderText('What would you like to say?'),
     ).toHaveProperty('value', 'Existing draft');
+    expect(store.getState().scrollLockStack.stack).toHaveLength(1);
+    expect(screen.getByTestId('route-location').inert).toBe(true);
   });
 
   it('moves the sidebar composer above the timeline when the right sidebar cannot fit', () => {
@@ -161,6 +168,8 @@ describe('Bird UI inline composer', () => {
     expect(container.querySelectorAll('form[data-inline]')).toHaveLength(1);
     expect(container.querySelectorAll('textarea')).toHaveLength(1);
     expect(screen.queryByRole('dialog')).toBeNull();
+    expect(store.getState().scrollLockStack.stack).toHaveLength(0);
+    expect(screen.getByTestId('route-location').inert).not.toBe(true);
   });
 
   it('keeps the existing draft when Escape is pressed in the inline form', () => {

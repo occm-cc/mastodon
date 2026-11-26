@@ -13,6 +13,7 @@ import {
   ArrowUpRightIcon,
   HashIcon,
   CaretLineLeftIcon,
+  ChatCircleIcon,
 } from '@phosphor-icons/react';
 
 import { IconButton } from '@/mastodon/components/button';
@@ -117,6 +118,19 @@ export const CollapsedNavigationPanel: React.FC<{
             tooltipPlacement={tooltipPlacement}
             menuPlacement='right-start'
           />
+        </li>
+
+        <li>
+          <MiniNavigationLink
+            to='/pending-mentions'
+            icon={ChatCircleIcon}
+            tooltipPlacement={tooltipPlacement}
+          >
+            <FormattedMessage
+              id='navigation_bar.pending_mentions'
+              defaultMessage='Awaiting reply'
+            />
+          </MiniNavigationLink>
         </li>
 
         {composerPlacement !== 'sidebar' && (

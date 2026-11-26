@@ -51,10 +51,12 @@ vi.mock('./multi_column_content', () => ({
 describe('ColumnsArea sidebars', () => {
   afterEach(() => {
     document.documentElement.style.removeProperty('--bird-ui-redesign');
+    window.localStorage.removeItem('experiments');
   });
 
-  it('shows one search and trends sidebar for Bird UI', () => {
+  it('preserves Bird UI search and trends without the retired redesign attribute', () => {
     document.documentElement.style.setProperty('--bird-ui-redesign', '1');
+    window.localStorage.setItem('experiments', 'layout-with-search');
 
     render(
       <ColumnsArea singleColumn>
@@ -69,14 +71,18 @@ describe('ColumnsArea sidebars', () => {
     ).toHaveLength(1);
   });
 
-  it('uses the upstream navigation layout for other themes', () => {
+  it('keeps the retired discovery sidebar out of other themes', () => {
+    window.localStorage.setItem('experiments', 'layout-with-search');
+
     render(
       <ColumnsArea singleColumn>
         <div>Timeline</div>
       </ColumnsArea>,
     );
 
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('textbox', { name: 'Search sidebar' }),
+    ).not.toBeInTheDocument();
     expect(screen.queryByText('Bird UI trends')).not.toBeInTheDocument();
   });
 

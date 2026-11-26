@@ -12,6 +12,10 @@ html:root {
   ._feat_navigation_panel_header__root {
     padding: 14px 12px;
     margin-bottom: 0;
+
+    ._feat_navigation_panel_header__lockupLink {
+      margin-bottom: 0;
+    }
   }
 
   ._feat_navigation_panel_header__lockupName {
@@ -104,6 +108,16 @@ html:root {
     padding-block: 8px;
   }
 
+  ._feat_navigation_panel_account_menu_items__root {
+    border: 0;
+    border-radius: 9999px;
+    padding: 4px;
+    background: transparent;
+    font-size: var(--font-size);
+    margin-top: auto;
+    margin-bottom: 12px;
+  }
+
   ._feat_navigation_panel_footer_links__root {
     margin-block: 12px;
     font-size: var(--font-size-smaller);
@@ -139,7 +153,7 @@ html:root {
   }
 
   @media (width >= 1200px) {
-    ._comp_columns_area__root:has(._comp_columns_area__birdUiSidebar):not(
+    ._comp_columns_area__root:has(> ._comp_columns_area__birdUiSidebar):not(
         :has(.dm-page)
       )
       ._feat_navigation_panel__footer

@@ -109,6 +109,7 @@ html:root {
   // Columns overflow horizontally on narrower screens, and opening a page
   // scrolls to the last column. Keep the navigation in view meanwhile.
   ._comp_columns_area_styles_multi_column__navigationWrapper {
+    box-sizing: border-box;
     background: var(--color-bg);
     border-inline-end: 1px solid var(--color-border);
   }

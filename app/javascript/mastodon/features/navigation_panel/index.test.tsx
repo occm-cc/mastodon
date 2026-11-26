@@ -237,13 +237,13 @@ describe('Redesign navigation custom features', () => {
       'href',
       '/direct_message',
     );
+    expect(
+      screen.getByRole('link', { name: 'Awaiting reply' }),
+    ).toHaveAttribute('href', '/pending-mentions');
     fireEvent.click(screen.getByRole('button', { name: 'Account' }));
     expect(
       screen.getByRole('link', { name: 'Private mentions' }),
     ).toHaveAttribute('href', '/conversations');
-    expect(
-      screen.getByRole('link', { name: 'Awaiting reply' }),
-    ).toHaveAttribute('href', '/pending-mentions');
     fireEvent.click(screen.getByRole('button', { name: 'Switch accounts' }));
     expect(
       await screen.findByRole('dialog', { name: 'Account management' }),

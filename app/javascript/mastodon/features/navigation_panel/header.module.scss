@@ -93,4 +93,9 @@
 
 .newPostButton {
   width: 100%;
+  text-shadow: none;
+
+  svg {
+    filter: none;
+  }
 }

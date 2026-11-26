@@ -8,6 +8,7 @@ import classNames from 'classnames';
 import { is } from 'immutable';
 import ImmutablePropTypes from 'react-immutable-proptypes';
 
+import { EyeSlashIcon } from '@phosphor-icons/react';
 import { debounce } from 'lodash';
 
 import { AltTextBadge } from 'mastodon/components/alt_text_badge';
@@ -17,7 +18,6 @@ import { formatTime } from 'mastodon/features/video';
 
 import { autoPlayGif, displayMedia, useBlurhash } from '../initial_state';
 import { IconButton } from './button';
-import { EyeSlashIcon } from '@phosphor-icons/react';
 
 class Item extends PureComponent {
 
@@ -332,8 +332,8 @@ class MediaGallery extends PureComponent {
             <IconButton
               icon={EyeSlashIcon}
               size='xs'
+              color='media'
               expandHitArea={3}
-              variant='onMedia'
               className='media-gallery__actions__pill'
               onClick={this.handleOpen}
             >

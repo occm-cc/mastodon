@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import {
+  DotsThreeIcon,
   UserIcon,
   GearIcon,
   CirclesFourIcon,
@@ -20,10 +21,18 @@ import {
 
 import { openModal } from '@/mastodon/actions/modal';
 import { Avatar } from '@/mastodon/components/avatar';
+import { IconButton } from '@/mastodon/components/button';
 import { DisplayName } from '@/mastodon/components/display_name';
 import { useAccountHandle } from '@/mastodon/components/display_name/default';
-import { LockupContent, LockupWrapper } from '@/mastodon/components/lockup';
 import {
+  LockupContent,
+  LockupLink,
+  LockupWrapper,
+} from '@/mastodon/components/lockup';
+import {
+  Menu,
+  MenuList,
+  MenuTrigger,
   MenuItem,
   MenuItemDivider,
   MenuItemGroup,
@@ -35,6 +44,50 @@ import { domain } from '@/mastodon/initial_state';
 import { useAppDispatch } from '@/mastodon/store';
 
 import classes from './account_menu_items.module.scss';
+
+export const NavigationAccountCardAndMenu: React.FC = () => {
+  const { accountId } = useIdentity();
+  const account = useAccount(accountId);
+  const handle = useAccountHandle(account);
+  const accountBasePath = `/@${account?.acct}`;
+
+  if (!accountId) {
+    return null;
+  }
+
+  return (
+    <LockupWrapper
+      icon={<Avatar account={account} size={32} />}
+      sideContent={
+        <Menu type='navigation'>
+          <MenuTrigger
+            as={IconButton}
+            icon={DotsThreeIcon}
+            size='sm'
+            variant='ghost'
+          >
+            <FormattedMessage
+              id='tabs_bar.account_settings'
+              defaultMessage='Account settings'
+            />
+          </MenuTrigger>
+          <MenuList placement='top' offset={12} strategy='fixed' minWidth={220}>
+            <AccountMenuItems />
+          </MenuList>
+        </Menu>
+      }
+      className={classes.root}
+    >
+      <LockupLink
+        to={accountBasePath}
+        subtitle={handle}
+        className={classes.accountLink}
+      >
+        <DisplayName variant='simple' account={account} />
+      </LockupLink>
+    </LockupWrapper>
+  );
+};
 
 export const AccountMenuItems: React.FC<{
   context?: 'default' | 'collapsed' | 'mobile';
@@ -78,7 +131,7 @@ export const AccountMenuItems: React.FC<{
         />
       </MenuItemLink>
 
-      {context !== 'default' && (
+      {context === 'mobile' && (
         <MenuItemLink to='/pending-mentions' icon={ChatCircleIcon}>
           <FormattedMessage
             id='navigation_bar.pending_mentions'
