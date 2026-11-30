@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'main'
+      - 'occm'
       - 'stable-*'
     paths: &paths
       - '.github/workflows/lint-haml.yml'
