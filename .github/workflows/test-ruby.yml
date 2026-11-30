@@ -344,6 +344,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Install the Korean analysis plugin
+        env:
+          SEARCH_CONTAINER: ${{ job.services.elasticsearch.id || job.services.opensearch.id }}
+          PLUGIN_TOOL: ${{ job.services.elasticsearch.id && 'elasticsearch-plugin' || 'opensearch-plugin' }}
+        run: |
+          docker exec "$SEARCH_CONTAINER" "bin/$PLUGIN_TOOL" install --batch analysis-nori
+          docker restart "$SEARCH_CONTAINER"
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors \
+            'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=60s'
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: './'

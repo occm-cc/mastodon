@@ -44,7 +44,7 @@ RSpec.describe 'Channel Subscriptions', :inline_jobs, :streaming do
 
       # We need to publish a status as there is no positive acknowledgement of
       # subscriptions:
-      status = PostStatusService.new.call(bob_account, text: 'Hello @alice')
+      status = PostStatusService.new.call(bob_account, text: 'Hello @alice', visibility: :public)
 
       # And then we want to receive that status:
       message = streaming_client.wait_for_message
@@ -89,7 +89,7 @@ RSpec.describe 'Channel Subscriptions', :inline_jobs, :streaming do
 
       # We need to publish a status as there is no positive acknowledgement of
       # subscriptions:
-      status = PostStatusService.new.call(bob_account, text: 'Hello @alice')
+      status = PostStatusService.new.call(bob_account, text: 'Hello @alice', visibility: :public)
 
       # And then we want to receive that status:
       message = streaming_client.wait_for_message
