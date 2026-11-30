@@ -2,7 +2,7 @@
 
 > **브랜치**: `occm-groupdm`  
 > **최종 수정**: 2025-01  
-> **상태**: Draft  
+> **상태**: Draft
 
 ---
 
@@ -22,11 +22,13 @@
 ### 1.3 기존 시스템 분석
 
 #### 현재 DM 흐름
+
 - 사용자가 `visibility: direct`로 게시글을 작성하면, `FanOutOnWriteService`에서 `AccountConversation.add_status`를 호출하여 대화 항목을 생성한다.
 - 수신자에게는 `NotifyService`에서 멘션 알림을 보내고, `push_to_conversation!`으로 대화방 목록을 업데이트한다.
 - 프론트엔드에서는 `GET /api/v1/conversations`로 대화 목록을 로드하고, 스트리밍 API(`timeline:direct:{account_id}`)로 실시간 업데이트를 받는다.
 
 #### 현재 테이블 구조 (변경 불가)
+
 ```
 conversations: id, uri, created_at, updated_at, parent_account_id, parent_status_id
 account_conversations: id, account_id, conversation_id, last_status_id, lock_version, participant_account_ids[], status_ids[], unread
@@ -34,6 +36,7 @@ conversation_mutes: id, account_id, conversation_id
 ```
 
 #### 현재 API (변경 불가)
+
 ```
 GET    /api/v1/conversations          - 대화 목록 조회
 DELETE /api/v1/conversations/:id      - 대화 삭제
@@ -133,33 +136,33 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ### 3.1 대화방 관리
 
 #### `GET /api/v1/dm/chat_rooms`
+
 대화방 목록 조회 (현재 사용자가 참여중인 대화방)
 
 **요청 파라미터:**
-| 파라미터 | 타입 | 설명 |
-|---------|------|------|
-| `max_id` | string | 페이지네이션: 이 ID 이전의 대화방 |
-| `since_id` | string | 페이지네이션: 이 ID 이후의 대화방 |
-| `min_id` | string | 페이지네이션: 이 ID보다 새로운 대화방 |
-| `limit` | integer | 반환 개수 (기본: 20, 최대: 40) |
+
+| 파라미터   | 타입    | 설명                                  |
+| ---------- | ------- | ------------------------------------- |
+| `max_id`   | string  | 페이지네이션: 이 ID 이전의 대화방     |
+| `since_id` | string  | 페이지네이션: 이 ID 이후의 대화방     |
+| `min_id`   | string  | 페이지네이션: 이 ID보다 새로운 대화방 |
+| `limit`    | integer | 반환 개수 (기본: 20, 최대: 40)        |
 
 **응답 예시:**
+
 ```json
 [
   {
     "id": "12345",
     "room_type": "direct",
     "title": "",
-    "owner": { /* Account 객체 */ },
-    "participants": [
-      { /* Account 객체 */ },
-      { /* Account 객체 */ }
-    ],
+    "owner": {/* Account 객체 */},
+    "participants": [{/* Account 객체 */}, {/* Account 객체 */}],
     "last_message": {
       "id": "67890",
       "content": "<p>안녕하세요</p>",
       "content_plain": "안녕하세요",
-      "account": { /* Account 객체 */ },
+      "account": {/* Account 객체 */},
       "created_at": "2025-01-15T12:00:00.000Z",
       "attachments": []
     },
@@ -175,17 +178,20 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `POST /api/v1/dm/chat_rooms`
+
 새 대화방 생성
 
 **요청 본문:**
+
 ```json
 {
-  "account_ids": ["123", "456"],  // 참여시킬 계정 ID 목록
-  "title": "프로젝트 논의"          // (선택) 단체DM일 때 대화방 이름
+  "account_ids": ["123", "456"], // 참여시킬 계정 ID 목록
+  "title": "프로젝트 논의" // (선택) 단체DM일 때 대화방 이름
 }
 ```
 
 **비즈니스 로직:**
+
 - `account_ids`가 1개이면 `room_type: direct`(1:1), 2개 이상이면 `room_type: group`(단체)
 - 1:1 대화방의 경우: 이미 동일 참여자 조합의 대화방이 있으면 기존 대화방을 반환 (중복 생성 방지)
 - 단체 대화방의 경우: 항상 새로 생성
@@ -197,6 +203,7 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `GET /api/v1/dm/chat_rooms/:id`
+
 특정 대화방 정보 조회
 
 **응답:** 대화방 객체
@@ -204,9 +211,11 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `DELETE /api/v1/dm/chat_rooms/:id`
+
 대화방 나가기 (단체DM) 또는 삭제 (1:1 DM)
 
 **비즈니스 로직:**
+
 - 1:1 대화방: 요청한 사용자의 `dm_chat_room_accounts` 레코드에 `left_at` 설정
 - 단체 대화방: 요청한 사용자의 `dm_chat_room_accounts` 레코드에 `left_at` 설정
 - 모든 참여자가 나간 경우에만 실제 대화방 데이터 삭제 (배치 작업으로 처리)
@@ -214,9 +223,11 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `PATCH /api/v1/dm/chat_rooms/:id`
+
 대화방 정보 수정 (방장만 가능)
 
 **요청 본문:**
+
 ```json
 {
   "title": "새 제목"
@@ -228,9 +239,11 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ### 3.2 대화방 참여자 관리
 
 #### `POST /api/v1/dm/chat_rooms/:id/members`
+
 참여자 추가 (단체DM, 방장만 가능)
 
 **요청 본문:**
+
 ```json
 {
   "account_ids": ["789"]
@@ -240,11 +253,13 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `DELETE /api/v1/dm/chat_rooms/:id/members/:account_id`
+
 참여자 제거 (단체DM, 방장만 가능)
 
 ---
 
 #### `POST /api/v1/dm/chat_rooms/:id/accept`
+
 대화방 초대 수락
 
 ---
@@ -252,29 +267,30 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ### 3.3 메시지 관리
 
 #### `GET /api/v1/dm/chat_rooms/:id/messages`
+
 대화방의 메시지 목록 조회
 
 **요청 파라미터:**
-| 파라미터 | 타입 | 설명 |
-|---------|------|------|
-| `max_id` | string | 이 ID 이전의 메시지 |
-| `since_id` | string | 이 ID 이후의 메시지 |
-| `min_id` | string | 이 ID보다 새로운 메시지 |
-| `limit` | integer | 반환 개수 (기본: 20, 최대: 40) |
+
+| 파라미터   | 타입    | 설명                           |
+| ---------- | ------- | ------------------------------ |
+| `max_id`   | string  | 이 ID 이전의 메시지            |
+| `since_id` | string  | 이 ID 이후의 메시지            |
+| `min_id`   | string  | 이 ID보다 새로운 메시지        |
+| `limit`    | integer | 반환 개수 (기본: 20, 최대: 40) |
 
 **응답 예시:**
+
 ```json
 [
   {
     "id": "67890",
     "dm_chat_room_id": "12345",
-    "account": { /* Account 객체 */ },
+    "account": {/* Account 객체 */},
     "content": "<p>안녕하세요!</p>",
     "content_plain": "안녕하세요!",
     "in_reply_to_id": null,
-    "attachments": [
-      { /* MediaAttachment 객체 */ }
-    ],
+    "attachments": [{/* MediaAttachment 객체 */}],
     "created_at": "2025-01-15T12:00:00.000Z",
     "language": "ko"
   }
@@ -284,9 +300,11 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `POST /api/v1/dm/chat_rooms/:id/messages`
+
 메시지 전송
 
 **요청 본문:**
+
 ```json
 {
   "content": "안녕하세요!",
@@ -297,6 +315,7 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ```
 
 **비즈니스 로직:**
+
 - 메시지 본문은 HTML 이스케이프 후 간단한 마크업(링크, 멘션, 이모지) 처리
 - `dm_chat_rooms.last_message_at`을 현재 시각으로 업데이트
 - 다른 참여자들의 `dm_chat_room_accounts.unread`를 `true`로 설정
@@ -306,9 +325,11 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ---
 
 #### `DELETE /api/v1/dm/chat_rooms/:id/messages/:message_id`
+
 메시지 삭제 (본인 메시지만 가능)
 
 **비즈니스 로직:**
+
 - 실제 삭제가 아닌 `hidden: true` 설정 (soft delete)
 - 스트리밍으로 삭제 이벤트 전달
 
@@ -317,16 +338,19 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ### 3.4 읽음 처리
 
 #### `POST /api/v1/dm/chat_rooms/:id/read`
+
 대화방 읽음 처리
 
 **요청 본문:**
+
 ```json
 {
-  "last_read_message_id": "67890"  // (선택) 특정 메시지까지 읽음 처리. 미지정시 최신 메시지까지.
+  "last_read_message_id": "67890" // (선택) 특정 메시지까지 읽음 처리. 미지정시 최신 메시지까지.
 }
 ```
 
 **비즈니스 로직:**
+
 - `dm_chat_room_accounts.unread`를 `false`로 설정
 - `dm_chat_room_accounts.last_read_message_id`를 업데이트
 
@@ -335,9 +359,11 @@ dm_messages   (1) --- (*) dm_message_attachments (*) --- (1) media_attachments
 ### 3.5 미읽 카운트
 
 #### `GET /api/v1/dm/unread_count`
+
 전체 미읽 대화방 수 조회
 
 **응답:**
+
 ```json
 {
   "count": 3
@@ -556,12 +582,12 @@ end
 
 ### 5.2 이벤트 타입
 
-| 이벤트 | 설명 | Payload |
-|--------|------|---------|
-| `dm_message` | 새 메시지 수신 | DmMessage 객체 (JSON) |
-| `dm_message.delete` | 메시지 삭제 | `{ "id": "...", "dm_chat_room_id": "..." }` |
-| `dm_chat_room.update` | 대화방 정보 변경 | DmChatRoom 객체 (JSON) |
-| `dm_chat_room.new` | 새 대화방 초대 | DmChatRoom 객체 (JSON) |
+| 이벤트                | 설명             | Payload                                     |
+| --------------------- | ---------------- | ------------------------------------------- |
+| `dm_message`          | 새 메시지 수신   | DmMessage 객체 (JSON)                       |
+| `dm_message.delete`   | 메시지 삭제      | `{ "id": "...", "dm_chat_room_id": "..." }` |
+| `dm_chat_room.update` | 대화방 정보 변경 | DmChatRoom 객체 (JSON)                      |
+| `dm_chat_room.new`    | 새 대화방 초대   | DmChatRoom 객체 (JSON)                      |
 
 ### 5.3 워커
 
@@ -605,6 +631,7 @@ case 'dm':
 ### 6.1 설계 방향
 
 신규 DM 시스템의 알림은 기존 마스토돈 알림 시스템(Notification 모델)과는 별도로 동작한다. 이유:
+
 - 기존 Notification 모델의 `type` 컬럼에 새 타입을 추가하면 마스토돈 앱 호환성 문제 발생
 - DM 알림은 사이드바의 빨간점 + 브라우저 알림으로 충분
 
@@ -654,6 +681,7 @@ end
 ### 6.4 사운드 알림
 
 프론트엔드에서 `dm_message` 스트리밍 이벤트 수신 시:
+
 - 현재 보고 있는 대화방이 아닌 다른 방의 메시지인 경우 알림 사운드 재생
 - `dm_chat_room_accounts.unread` 상태를 Redux store에 반영하여 사이드바에 빨간점 표시
 
@@ -736,7 +764,7 @@ app/javascript/mastodon/features/dm/
   icon='at'
   iconComponent={AlternateEmailIcon}
   text={intl.formatMessage(messages.direct)}
-  badge={unreadDmCount > 0}  // 빨간점 표시
+  badge={unreadDmCount > 0} // 빨간점 표시
 />
 ```
 
@@ -855,6 +883,7 @@ Redis.current.set("dm_migration:#{account_id}", "completed")
 ```
 
 프론트엔드에서 대화방 목록을 로드할 때:
+
 1. 마이그레이션 완료 여부 확인
 2. 미완료 시 마이그레이션 워커 트리거 + "대화 내역을 불러오는 중..." 표시
 3. 완료 시 정상적으로 대화방 목록 표시
@@ -869,10 +898,10 @@ Redis.current.set("dm_migration:#{account_id}", "completed")
 
 ### 9.2 기존 시스템과의 공존
 
-| 시스템 | 작성 방법 | 타임라인 표시 | 대화방 표시 |
-|--------|----------|--------------|-------------|
+| 시스템         | 작성 방법                              | 타임라인 표시         | 대화방 표시          |
+| -------------- | -------------------------------------- | --------------------- | -------------------- |
 | 기존 개인 멘션 | 게시글 작성 > 공개범위 "멘션한 사람만" | O (direct visibility) | 기존 API로 조회 가능 |
-| 신규 DM | /conversations 페이지에서 직접 전송 | X (Status 미생성) | 신규 API로 조회 |
+| 신규 DM        | /conversations 페이지에서 직접 전송    | X (Status 미생성)     | 신규 API로 조회      |
 
 ### 9.3 분기 로직
 
@@ -886,6 +915,7 @@ Redis.current.set("dm_migration:#{account_id}", "completed")
 ### 9.4 마이그레이션된 메시지
 
 기존에 `visibility: direct`로 작성된 Status가 마이그레이션되어 `dm_messages.status_id`로 연결되더라도:
+
 - 원본 Status는 그대로 존재하며, 기존 API에서는 기존처럼 조회 가능
 - 신규 DM UI에서는 `dm_messages` 테이블만 참조
 
@@ -895,15 +925,15 @@ Redis.current.set("dm_migration:#{account_id}", "completed")
 
 ### 10.1 접근 제어
 
-| 동작 | 권한 |
-|------|------|
-| 대화방 생성 | 로그인한 사용자 |
-| 메시지 전송 | 대화방 참여자 (active, accepted) |
-| 메시지 조회 | 대화방 참여자 (active) |
-| 대화방 수정 | 방장 (owner_account_id) |
-| 참여자 추가/제거 | 방장 |
-| 대화방 나가기 | 본인 |
-| 메시지 삭제 | 메시지 작성자 본인 |
+| 동작             | 권한                             |
+| ---------------- | -------------------------------- |
+| 대화방 생성      | 로그인한 사용자                  |
+| 메시지 전송      | 대화방 참여자 (active, accepted) |
+| 메시지 조회      | 대화방 참여자 (active)           |
+| 대화방 수정      | 방장 (owner_account_id)          |
+| 참여자 추가/제거 | 방장                             |
+| 대화방 나가기    | 본인                             |
+| 메시지 삭제      | 메시지 작성자 본인               |
 
 ### 10.2 차단 처리
 
@@ -914,6 +944,7 @@ Redis.current.set("dm_migration:#{account_id}", "completed")
 ### 10.3 OAuth 스코프
 
 신규 API에 대한 OAuth 스코프:
+
 - 읽기: `read:dm` 또는 `read`
 - 쓰기: `write:dm` 또는 `write`
 
@@ -1083,6 +1114,7 @@ spec/workers/migrate_conversations_to_dm_worker_spec.rb
 ## 15. 구현 순서 (단계별)
 
 ### Phase 1: 백엔드 기초
+
 1. DB 마이그레이션 생성 (신규 테이블 4개)
 2. 모델 생성 및 관계 설정
 3. 서비스 클래스 구현 (CreateDmChatRoomService, SendDmMessageService)
@@ -1090,23 +1122,27 @@ spec/workers/migrate_conversations_to_dm_worker_spec.rb
 5. Serializer 구현
 
 ### Phase 2: 스트리밍 & 알림
+
 6. PushDmMessageWorker 구현
 7. streaming/index.js에 dm 채널 추가
 8. NotifyDmService 및 Web Push 알림 구현
 
 ### Phase 3: 프론트엔드 기본
+
 9. Redux store 및 actions 구현
 10. 대화방 목록 UI
 11. 메시지 뷰 UI
 12. 메시지 입력/전송 UI
 
 ### Phase 4: 프론트엔드 고급
+
 13. 새 대화방 생성 모달
 14. 사이드바 미읽 표시
 15. 사운드 알림
 16. 모바일 반응형 대응
 
 ### Phase 5: 마이그레이션 & 마무리
+
 17. 마이그레이션 워커 구현
 18. Rake 태스크 구현
 19. 기존 대화 자동 마이그레이션 트리거

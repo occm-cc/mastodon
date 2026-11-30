@@ -212,7 +212,11 @@ export const patchProfile = createDataLoadingThunk(
   },
 );
 
-export type ImageLocation = 'avatar' | 'header' | 'custom_logo' | 'background_image';
+export type ImageLocation =
+  | 'avatar'
+  | 'header'
+  | 'custom_logo'
+  | 'background_image';
 
 const snakeToCamel = (s: string): string =>
   s.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());

@@ -2,6 +2,7 @@ import type React from 'react';
 import { useState, useCallback, useEffect, useRef } from 'react';
 
 import { defineMessages, useIntl } from 'react-intl';
+
 import { useHistory } from 'react-router-dom';
 
 import { apiGetSearch } from 'mastodon/api/search';
@@ -15,10 +16,22 @@ const messages = defineMessages({
   title: { id: 'dm.new_chat_modal.title', defaultMessage: 'New Message' },
   close: { id: 'dm.new_chat_modal.close', defaultMessage: 'Close' },
   toLabel: { id: 'dm.new_chat_modal.to_label', defaultMessage: 'To:' },
-  searchPlaceholder: { id: 'dm.new_chat_modal.search_placeholder', defaultMessage: 'Search people...' },
-  groupNamePlaceholder: { id: 'dm.new_chat_modal.group_name_placeholder', defaultMessage: 'Group name (optional)' },
-  startConversation: { id: 'dm.new_chat_modal.start_conversation', defaultMessage: 'Start conversation' },
-  removeUser: { id: 'dm.new_chat_modal.remove_user', defaultMessage: 'Remove {name}' },
+  searchPlaceholder: {
+    id: 'dm.new_chat_modal.search_placeholder',
+    defaultMessage: 'Search people...',
+  },
+  groupNamePlaceholder: {
+    id: 'dm.new_chat_modal.group_name_placeholder',
+    defaultMessage: 'Group name (optional)',
+  },
+  startConversation: {
+    id: 'dm.new_chat_modal.start_conversation',
+    defaultMessage: 'Start conversation',
+  },
+  removeUser: {
+    id: 'dm.new_chat_modal.remove_user',
+    defaultMessage: 'Remove {name}',
+  },
 });
 
 interface NewChatRoomModalProps {
@@ -39,14 +52,14 @@ const TagChip: React.FC<{
 
   return (
     <span className='dm-new-chat-modal__tag'>
-      <span className='dm-new-chat-modal__tag-name'>
-        {displayName}
-      </span>
+      <span className='dm-new-chat-modal__tag-name'>{displayName}</span>
       <button
         className='dm-new-chat-modal__tag-remove'
         type='button'
         onClick={handleClick}
-        aria-label={intl.formatMessage(messages.removeUser, { name: displayName })}
+        aria-label={intl.formatMessage(messages.removeUser, {
+          name: displayName,
+        })}
       >
         &times;
       </button>
@@ -218,7 +231,9 @@ const NewChatRoomModalContent: React.FC<{ onClose: () => void }> = ({
     >
       <div className='dm-new-chat-modal__content' ref={contentRef}>
         <div className='dm-new-chat-modal__header'>
-          <h2 className='dm-new-chat-modal__title'>{intl.formatMessage(messages.title)}</h2>
+          <h2 className='dm-new-chat-modal__title'>
+            {intl.formatMessage(messages.title)}
+          </h2>
           <button
             className='dm-new-chat-modal__close-btn'
             type='button'
@@ -254,7 +269,9 @@ const NewChatRoomModalContent: React.FC<{ onClose: () => void }> = ({
             </div>
           )}
           <div className='dm-new-chat-modal__input-row'>
-            <span className='dm-new-chat-modal__input-label'>{intl.formatMessage(messages.toLabel)}</span>
+            <span className='dm-new-chat-modal__input-label'>
+              {intl.formatMessage(messages.toLabel)}
+            </span>
             <input
               className='dm-new-chat-modal__search-input'
               type='text'

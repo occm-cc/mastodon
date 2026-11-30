@@ -29,10 +29,7 @@ const normalizeAccount = (
       ? newAccount
           .set('custom_logo', existing.custom_logo)
           .set('custom_logo_static', existing.custom_logo_static)
-          .set(
-            'custom_logo_description',
-            existing.custom_logo_description,
-          )
+          .set('custom_logo_description', existing.custom_logo_description)
           .set('custom_logo_enabled', existing.custom_logo_enabled)
           .set('background_image', existing.background_image)
           .set('background_image_static', existing.background_image_static)

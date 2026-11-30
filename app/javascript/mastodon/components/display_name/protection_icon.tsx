@@ -14,9 +14,9 @@ const protectedAccountMessage = defineMessage({
     'This is a protected account. Only approved local followers can see its posts.',
 });
 
-export const AccountProtectionIcon: FC<
-  Pick<DisplayNameProps, 'account'>
-> = ({ account }) => {
+export const AccountProtectionIcon: FC<Pick<DisplayNameProps, 'account'>> = ({
+  account,
+}) => {
   const intl = useIntl();
 
   if (!account?.protected_account) {
