@@ -23,15 +23,16 @@ RSpec.describe 'Tag' do
           .to start_with('application/json')
         expect(response.parsed_body.pluck(:id))
           .to match_array(expected_statuses.map { |status| status.id.to_s })
-          .and not_include(private_status.id)
+          .and not_include(private_status.id.to_s, unlisted_status.id.to_s)
       end
     end
 
     let(:account)         { Fabricate(:account) }
     let!(:private_status) { PostStatusService.new.call(account, visibility: :private, text: '#life could be a dream') }
-    let!(:life_status)    { PostStatusService.new.call(account, text: 'tell me what is my #life without your #love') }
-    let!(:war_status)     { PostStatusService.new.call(user.account, text: '#war, war never changes') }
-    let!(:love_status)    { PostStatusService.new.call(account, text: 'what is #love?') }
+    let!(:unlisted_status) { PostStatusService.new.call(account, visibility: :unlisted, text: '#life outside the public timeline') }
+    let!(:life_status)    { PostStatusService.new.call(account, visibility: :public, text: 'tell me what is my #life without your #love') }
+    let!(:war_status)     { PostStatusService.new.call(user.account, visibility: :public, text: '#war, war never changes') }
+    let!(:love_status)    { PostStatusService.new.call(account, visibility: :public, text: 'what is #love?') }
     let(:params)          { {} }
     let(:hashtag)         { 'life' }
 
