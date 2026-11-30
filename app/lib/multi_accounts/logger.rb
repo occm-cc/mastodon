@@ -36,9 +36,7 @@ module MultiAccounts
 
         Rails.logger.error("[MultiAccount] Refresh failure: #{log_data.to_json}")
 
-        if defined?(Sentry) && error.is_a?(Exception)
-          Sentry.capture_exception(error, extra: log_data)
-        end
+        Sentry.capture_exception(error, extra: log_data) if defined?(Sentry) && error.is_a?(Exception)
 
         log_data
       end

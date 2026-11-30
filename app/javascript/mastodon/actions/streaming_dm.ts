@@ -121,7 +121,7 @@ export const connectDmStream = () =>
               typeof Notification !== 'undefined' &&
               Notification.permission === 'granted'
             ) {
-              void new Notification('Mastodon', {
+              new Notification('Mastodon', {
                 body: 'DM 마이그레이션이 완료되었습니다.',
               });
             }

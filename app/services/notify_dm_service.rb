@@ -11,8 +11,8 @@ class NotifyDmService < BaseService
   private
 
   def blocked?(recipient, sender)
-    Block.where(account: recipient, target_account: sender).exists? ||
-      Block.where(account: sender, target_account: recipient).exists?
+    Block.exists?(account: recipient, target_account: sender) ||
+      Block.exists?(account: sender, target_account: recipient)
   end
 
   def push_notification(recipient, dm_message)

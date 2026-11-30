@@ -1769,6 +1769,12 @@ ko:
     carry_blocks_over_text: 이 사용자는 예전에 차단한 %{acct}에서 이주 했습니다.
     carry_mutes_over_text: 이 사용자는 예전에 뮤트한 %{acct}에서 이주 했습니다.
     copy_account_note_text: '이 사용자는 %{acct}로부터 이동하였습니다. 당신의 이전 노트는 이렇습니다:'
+  multi_accounts:
+    errors:
+      add_failed: 계정을 추가하는 중 오류가 발생했습니다. 다시 시도해 주세요.
+      authorization_expired: 인증 세션이 만료되었거나 유효하지 않습니다. 다시 시도해 주세요.
+      refresh_failed: 토큰을 갱신하는 중 오류가 발생했습니다.
+      token_exchange_failed: 인증 코드를 토큰으로 교환하지 못했습니다. 다시 시도해 주세요.
   navigation:
     toggle_menu: 토글 메뉴
   notification_fallbacks:

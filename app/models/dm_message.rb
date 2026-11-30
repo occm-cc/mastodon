@@ -45,7 +45,7 @@ class DmMessage < ApplicationRecord
     dm_chat_room.dm_chat_room_accounts
       .active
       .where.not(account_id: account_id)
-      .update_all(unread: true) # rubocop:disable Rails/SkipsModelValidations
+      .update_all(unread: true)
 
     # Invalidate unread count cache for affected accounts
     affected_account_ids.each do |aid|

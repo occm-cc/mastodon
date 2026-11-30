@@ -2,6 +2,7 @@
 
 class Api::V1::Dm::ChatRoomMessagesController < Api::BaseController
   include DmChatRoomFinder
+
   LIMIT = 20
 
   before_action -> { doorkeeper_authorize! :read, :'read:dm' }, only: [:index]
@@ -43,9 +44,9 @@ class Api::V1::Dm::ChatRoomMessagesController < Api::BaseController
 
   def paginated_messages
     @chat_room.dm_messages
-              .visible
-              .includes(:account, dm_message_attachments: :media_attachment)
-              .to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))
+      .visible
+      .includes(:account, dm_message_attachments: :media_attachment)
+      .to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))
   end
 
   def message_params

@@ -52,11 +52,11 @@ RSpec.describe ActivityPub::ActorSerializer do
     end
 
     it 'does not include custom_logo keys in the serialized actor' do
-      expect(subject.keys).not_to include('custom_logo', 'custom_logo_static', 'custom_logo_description', 'custom_logo_enabled', 'customLogo', 'customLogoStatic', 'customLogoDescription', 'customLogoEnabled')
+      expect(subject.keys).to_not include('custom_logo', 'custom_logo_static', 'custom_logo_description', 'custom_logo_enabled', 'customLogo', 'customLogoStatic', 'customLogoDescription', 'customLogoEnabled')
     end
 
     it 'does not include background_image keys in the serialized actor' do
-      expect(subject.keys).not_to include('background_image', 'background_image_static', 'background_image_enabled', 'backgroundImage', 'backgroundImageStatic', 'backgroundImageEnabled')
+      expect(subject.keys).to_not include('background_image', 'background_image_static', 'background_image_enabled', 'backgroundImage', 'backgroundImageStatic', 'backgroundImageEnabled')
     end
   end
 

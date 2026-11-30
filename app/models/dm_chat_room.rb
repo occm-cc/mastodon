@@ -14,7 +14,7 @@ class DmChatRoom < ApplicationRecord
 
   before_create :generate_uuid
 
-  scope :active_for_account, ->(account) {
+  scope :active_for_account, lambda { |account|
     joins(:dm_chat_room_accounts)
       .where(dm_chat_room_accounts: { account_id: account.id, left_at: nil })
   }

@@ -119,7 +119,7 @@ RSpec.describe REST::AccountSerializer do
       let(:current_user) { Fabricate(:user) }
 
       it 'does not include the custom logo and background image fields' do
-        expect(subject).not_to include(
+        expect(subject).to_not include(
           'custom_logo', 'custom_logo_static', 'custom_logo_description',
           'custom_logo_enabled', 'background_image', 'background_image_static',
           'background_image_enabled'
@@ -143,7 +143,7 @@ RSpec.describe REST::AccountSerializer do
           end
 
           it "includes custom logo/background fields iff owned (is_owner=#{is_owner})" do
-            scoped_keys = %w[custom_logo custom_logo_static custom_logo_description custom_logo_enabled background_image background_image_static background_image_enabled]
+            scoped_keys = %w(custom_logo custom_logo_static custom_logo_description custom_logo_enabled background_image background_image_static background_image_enabled)
 
             if is_owner
               scoped_keys.each do |key|
@@ -151,7 +151,7 @@ RSpec.describe REST::AccountSerializer do
               end
             else
               scoped_keys.each do |key|
-                expect(subject).not_to have_key(key)
+                expect(subject).to_not have_key(key)
               end
             end
           end

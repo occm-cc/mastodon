@@ -10,29 +10,29 @@ class MultiAccounts::SwitchController < ApplicationController
     access_token = Doorkeeper::AccessToken.by_token(token_value)
 
     unless access_token
-      render json: { error: 'Invalid token' }, status: :unauthorized
+      render json: { error: 'Invalid token' }, status: 401
       return
     end
 
     if access_token.revoked?
-      render json: { error: 'Token has been revoked' }, status: :unauthorized
+      render json: { error: 'Token has been revoked' }, status: 401
       return
     end
 
     if access_token.expired?
-      render json: { error: 'Token has expired' }, status: :unauthorized
+      render json: { error: 'Token has expired' }, status: 401
       return
     end
 
     user = User.find_by(id: access_token.resource_owner_id)
 
     unless user
-      render json: { error: 'User not found' }, status: :not_found
+      render json: { error: 'User not found' }, status: 404
       return
     end
 
     if user.disabled? || user.account.suspended?
-      render json: { error: 'Account is suspended or disabled' }, status: :forbidden
+      render json: { error: 'Account is suspended or disabled' }, status: 403
       return
     end
 
@@ -42,9 +42,9 @@ class MultiAccounts::SwitchController < ApplicationController
 
     render json: { success: true, account_id: user.account.id.to_s }
   rescue ActionController::ParameterMissing => e
-    render json: { error: "Missing parameter: #{e.param}" }, status: :bad_request
-  rescue StandardError => e
+    render json: { error: "Missing parameter: #{e.param}" }, status: 400
+  rescue => e
     Rails.logger.error("[MultiAccount::Switch] Unexpected error: #{e.message}")
-    render json: { error: 'Internal server error' }, status: :internal_server_error
+    render json: { error: 'Internal server error' }, status: 500
   end
 end

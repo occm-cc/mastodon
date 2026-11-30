@@ -13,15 +13,15 @@ module AccessTokenExtension
     scope :expired,
           lambda {
             where.not(expires_in: nil)
-                 .where('created_at + MAKE_INTERVAL(secs => expires_in) < NOW()')
-                 .where.not(long_lived: true, purpose: 'multi_account_refresh')
+              .where('created_at + MAKE_INTERVAL(secs => expires_in) < NOW()')
+              .excluding_long_lived_refresh
           }
     scope :not_revoked, -> { where(revoked_at: nil) }
     scope :revoked, -> { where.not(revoked_at: nil).where(revoked_at: ...Time.now.utc) }
     scope :multi_account, -> { where(multi_account: true) }
     scope :non_multi_account, -> { where(multi_account: [false, nil]) }
     scope :long_lived_refresh, -> { where(long_lived: true, purpose: 'multi_account_refresh') }
-    scope :excluding_long_lived_refresh, -> { where.not(long_lived: true, purpose: 'multi_account_refresh') }
+    scope :excluding_long_lived_refresh, -> { where.not('oauth_access_tokens.long_lived AND oauth_access_tokens.purpose = ?', 'multi_account_refresh') }
   end
 
   def expired?(*args)

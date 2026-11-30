@@ -2188,6 +2188,12 @@ en:
     carry_blocks_over_text: This user moved from %{acct}, which you had blocked.
     carry_mutes_over_text: This user moved from %{acct}, which you had muted.
     copy_account_note_text: 'This user moved from %{acct}, here were your previous notes about them:'
+  multi_accounts:
+    errors:
+      add_failed: An error occurred while adding the account. Please try again.
+      authorization_expired: Authentication session has expired or is invalid. Please try again.
+      refresh_failed: An error occurred while refreshing the token.
+      token_exchange_failed: Failed to exchange authorization code for token. Please try again.
   navigation:
     toggle_menu: Toggle menu
   notification_fallbacks:

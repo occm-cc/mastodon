@@ -72,8 +72,8 @@ module MultiAccounts
 
     def get_success_rate(success_key, failure_key, _period)
       with_redis do |redis|
-        success_count = redis.get(success_key)&.to_i || 0
-        failure_count = redis.get(failure_key)&.to_i || 0
+        success_count = redis.get(success_key).to_i
+        failure_count = redis.get(failure_key).to_i
         total = success_count + failure_count
 
         return 0.0 if total.zero?

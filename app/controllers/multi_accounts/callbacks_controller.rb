@@ -17,7 +17,7 @@ class MultiAccounts::CallbacksController < ApplicationController
     data = MultiAccounts::StateStore.fetch(@state)
 
     if data.blank?
-      render_error('Authentication session has expired or is invalid. Please try again.')
+      render_error(I18n.t('multi_accounts.errors.authorization_expired'))
       return
     end
 
@@ -31,10 +31,10 @@ class MultiAccounts::CallbacksController < ApplicationController
       end
   rescue ActionController::ParameterMissing => e
     render_error("Missing required parameter: #{e.param}")
-  rescue StandardError => e
+  rescue => e
     Rails.logger.error("Multi-account OAuth callback error: #{e.message}")
     Rails.logger.error(e.backtrace.join("\n"))
-    render_error('An error occurred while adding the account. Please try again.')
+    render_error(I18n.t('multi_accounts.errors.add_failed'))
   end
 
   private
@@ -45,6 +45,6 @@ class MultiAccounts::CallbacksController < ApplicationController
 
   def render_error(message)
     @error = message
-    render :show, status: :bad_request
+    render :show, status: 400
   end
 end

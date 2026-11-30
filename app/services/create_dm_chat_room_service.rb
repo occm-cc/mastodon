@@ -23,8 +23,8 @@ class CreateDmChatRoomService < BaseService
   def validate_no_blocks!(owner, participants)
     participant_ids = participants.map(&:id)
 
-    blocked_by_owner = Block.where(account: owner, target_account_id: participant_ids).exists?
-    blocked_by_participants = Block.where(account_id: participant_ids, target_account: owner).exists?
+    blocked_by_owner = Block.exists?(account: owner, target_account_id: participant_ids)
+    blocked_by_participants = Block.exists?(account_id: participant_ids, target_account: owner)
 
     raise Mastodon::NotPermittedError if blocked_by_owner || blocked_by_participants
   end

@@ -9,7 +9,7 @@ module MultiAccounts
         return false unless MultiAccountConfig.refresh_flow_enabled?
 
         # Internal users list (can be configured via environment variable)
-        internal_user_ids = ENV.fetch('MA_INTERNAL_USER_IDS', '').split(',').map(&:strip).reject(&:blank?)
+        internal_user_ids = ENV.fetch('MA_INTERNAL_USER_IDS', '').split(',').map(&:strip).compact_blank
         return true if internal_user_ids.include?(user.id.to_s)
 
         # Percentage-based rollout (0-100)
@@ -26,7 +26,7 @@ module MultiAccounts
       def enabled_user_ids
         return [] unless MultiAccountConfig.refresh_flow_enabled?
 
-        internal_user_ids = ENV.fetch('MA_INTERNAL_USER_IDS', '').split(',').map(&:strip).reject(&:blank?)
+        internal_user_ids = ENV.fetch('MA_INTERNAL_USER_IDS', '').split(',').map(&:strip).compact_blank
         return internal_user_ids.map(&:to_i) if internal_user_ids.any?
 
         []
