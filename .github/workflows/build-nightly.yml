@@ -11,7 +11,7 @@ permissions:
 jobs:
   compute-suffix:
     runs-on: ubuntu-26.04
-    if: github.repository == 'mastodon/mastodon'
+    if: github.repository == 'occm-cc/mastodon'
     steps:
       - id: version_vars
         env:
@@ -27,9 +27,7 @@ jobs:
     with:
       file_to_build: Dockerfile
       cache: false
-      push_to_images: |
-        tootsuite/mastodon
-        ghcr.io/mastodon/mastodon
+      push_to_images: ghcr.io/occm-cc/mastodon
       version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
       labels: |
         org.opencontainers.image.description=Nightly build image used for testing purposes
@@ -39,7 +37,6 @@ jobs:
         type=raw,value=edge
         type=raw,value=nightly
         type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
-    secrets: inherit
 
   build-image-streaming:
     needs: compute-suffix
@@ -47,9 +44,7 @@ jobs:
     with:
       file_to_build: streaming/Dockerfile
       cache: false
-      push_to_images: |
-        tootsuite/mastodon-streaming
-        ghcr.io/mastodon/mastodon-streaming
+      push_to_images: ghcr.io/occm-cc/mastodon-streaming
       version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
       labels: |
         org.opencontainers.image.description=Nightly build image used for testing purposes
@@ -59,4 +54,3 @@ jobs:
         type=raw,value=edge
         type=raw,value=nightly
         type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
-    secrets: inherit

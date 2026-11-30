@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - 'main'
+      - 'occm'
       - 'stable-*'
     paths: &paths
       - 'Gemfile*'
