@@ -374,7 +374,7 @@ class Status < ApplicationRecord
     end
 
     def replies_map(status_ids, account_id)
-      unscoped.select(:in_reply_to_id).where(in_reply_to_id: status_ids).where(account_id: account_id).to_h { |s| [s.in_reply_to_id, true] }
+      unscoped.kept.where(in_reply_to_id: status_ids, account_id: account_id).distinct.pluck(:in_reply_to_id).index_with(true)
     end
 
     def mutes_map(conversation_ids, account_id)

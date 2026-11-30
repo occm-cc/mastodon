@@ -140,7 +140,7 @@ class REST::StatusSerializer < ActiveModel::Serializer
 
   def replied
     if relationships
-      relationships.replies_map[object.id] || false
+      relationships.replies_map[object.reblog_of_id || object.id] || false
     else
       object.proper.replies.exists?(account: current_user.account)
     end

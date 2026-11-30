@@ -48,6 +48,7 @@ class StatusCacheHydrator
       payload[:filtered]   = payload[:reblog][:filtered]
       payload[:favourited] = payload[:reblog][:favourited]
       payload[:reblogged]  = payload[:reblog][:reblogged]
+      payload[:replied]    = payload[:reblog][:replied]
       payload[:quote_approval] = payload[:reblog][:quote_approval]
     end
   end
@@ -56,6 +57,7 @@ class StatusCacheHydrator
     queries = [
       Favourite.where(account_id: account.id, status_id: status.id).arel.exists.as('favourited'),
       Status.where(account_id: account.id, reblog_of_id: status.id).arel.exists.as('reblogged'),
+      status.replies.where(account_id: account.id).arel.exists.as('replied'),
       ConversationMute.where(account_id: account.id, conversation_id: status.conversation_id).arel.exists.as('muted'),
       Bookmark.where(account_id: account.id, status_id: status.id).arel.exists.as('bookmarked'),
     ]
@@ -70,6 +72,7 @@ class StatusCacheHydrator
 
     payload[:favourited] = flags['favourited']
     payload[:reblogged]  = flags['reblogged']
+    payload[:replied]    = flags['replied']
     payload[:muted]      = flags['muted']
     payload[:bookmarked] = flags['bookmarked']
     payload[:pinned]     = flags['pinned'] if status.account_id == account.id
@@ -142,6 +145,11 @@ class StatusCacheHydrator
     return if stale_account.nil?
 
     payload[:feature_approval][:current_user] = stale_account.feature_policy_for_account(account)
+
+    if stale_account.id == account.id
+      serializer = REST::AccountSerializer.new(stale_account, scope: account.user, scope_name: :current_user)
+      payload.merge!(serializer.attributes(REST::AccountSerializer::OWNER_BRANDING_ATTRIBUTES))
+    end
   end
 
   def mapped_applied_custom_filter(account, status)

@@ -9,6 +9,15 @@ RSpec.describe StatusCacheHydrator do
   describe '#hydrate' do
     let(:compare_to_hash) { InlineRenderer.render(status, account, :status) }
 
+    it 'includes personal branding only when delivering to the author' do
+      author = status.account
+      author.update!(custom_logo_description: 'My logo')
+      hydrator = described_class.new(status)
+
+      expect(hydrator.hydrate(author)[:account]).to include(custom_logo_description: 'My logo')
+      expect(hydrator.hydrate(account)[:account]).to_not have_key(:custom_logo_description)
+    end
+
     shared_examples 'shared behavior' do
       context 'when handling a new status' do
         let(:poll) { Fabricate(:poll) }
@@ -227,6 +236,13 @@ RSpec.describe StatusCacheHydrator do
       context 'when handling a reblog' do
         let(:reblog) { Fabricate(:status) }
         let(:status) { Fabricate(:status, reblog: reblog) }
+
+        it 'marks both the reblog and the original when the viewer replied to the original' do
+          Fabricate(:status, account: account, thread: reblog)
+
+          expect(subject).to include(replied: true, reblog: a_hash_including(replied: true))
+          expect(subject).to eql(compare_to_hash)
+        end
 
         context 'when the reblog has an approved quote' do
           let(:quoted_status) { Fabricate(:status) }

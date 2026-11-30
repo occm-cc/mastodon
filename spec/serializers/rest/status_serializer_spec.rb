@@ -19,6 +19,30 @@ RSpec.describe REST::StatusSerializer do
   let(:bob)   { Fabricate(:account, username: 'bob', domain: 'other.com') }
   let(:status) { Fabricate(:status, account: alice) }
 
+  context 'with preloaded relationships for a reblog' do
+    let(:original) { Fabricate(:status) }
+    let(:status) { Fabricate(:status, reblog: original) }
+
+    def serialized_reblog
+      serialized_record_json(status, described_class, options: {
+        scope: current_user,
+        scope_name: :current_user,
+        relationships: StatusRelationshipsPresenter.new([status], current_user.account_id),
+      })
+    end
+
+    it 'counts only kept replies by the viewer to the original post' do
+      Fabricate(:status, account: alice, thread: original)
+      reply = Fabricate(:status, account: current_user.account, thread: original)
+
+      expect(serialized_reblog).to include('replied' => true, 'reblog' => a_hash_including('replied' => true))
+
+      reply.discard!
+
+      expect(serialized_reblog).to include('replied' => false, 'reblog' => a_hash_including('replied' => false))
+    end
+  end
+
   context 'with a local status' do
     context 'with a quote and a CW but no contents' do
       let(:quoted_status) { Fabricate(:status, account: alice) }

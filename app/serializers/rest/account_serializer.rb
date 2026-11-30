@@ -21,13 +21,12 @@ class REST::AccountSerializer < ActiveModel::Serializer
 
   attribute :memorial, if: :memorial?
 
-  attribute :custom_logo, if: :owned_by_current_user?
-  attribute :custom_logo_static, if: :owned_by_current_user?
-  attribute :custom_logo_description, if: :owned_by_current_user?
-  attribute :custom_logo_enabled, if: :owned_by_current_user?
-  attribute :background_image, if: :owned_by_current_user?
-  attribute :background_image_static, if: :owned_by_current_user?
-  attribute :background_image_enabled, if: :owned_by_current_user?
+  OWNER_BRANDING_ATTRIBUTES = %i(
+    custom_logo custom_logo_static custom_logo_description custom_logo_enabled
+    background_image background_image_static background_image_enabled
+  ).freeze
+
+  OWNER_BRANDING_ATTRIBUTES.each { |name| attribute name, if: :owned_by_current_user? }
 
   attribute :feature_approval
   attribute :email_subscriptions, if: -> { Rails.application.config.x.email_subscriptions && Setting.email_subscriptions }
