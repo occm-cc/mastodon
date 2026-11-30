@@ -11,6 +11,7 @@ permissions:
 jobs:
   check-latest-stable:
     runs-on: ubuntu-26.04
+    if: github.repository == 'occm-cc/mastodon'
     outputs:
       latest: ${{ steps.check.outputs.is_latest_stable }}
     steps:
@@ -50,9 +51,7 @@ jobs:
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: Dockerfile
-      push_to_images: |
-        tootsuite/mastodon
-        ghcr.io/mastodon/mastodon
+      push_to_images: ghcr.io/occm-cc/mastodon
       # Do not use cache when building releases, so apt update is always ran and the release always contain the latest packages
       cache: false
       # Only tag with latest when ran against the latest stable branch
@@ -62,16 +61,13 @@ jobs:
       tags: |
         type=pep440,pattern={{raw}}
         type=pep440,pattern=v{{major}}.{{minor}}
-    secrets: inherit
 
   build-image-streaming:
     needs: check-latest-stable
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: streaming/Dockerfile
-      push_to_images: |
-        tootsuite/mastodon-streaming
-        ghcr.io/mastodon/mastodon-streaming
+      push_to_images: ghcr.io/occm-cc/mastodon-streaming
       # Do not use cache when building releases, so apt update is always ran and the release always contain the latest packages
       cache: false
       # Only tag with latest when ran against the latest stable branch
@@ -81,4 +77,3 @@ jobs:
       tags: |
         type=pep440,pattern={{raw}}
         type=pep440,pattern=v{{major}}.{{minor}}
-    secrets: inherit
