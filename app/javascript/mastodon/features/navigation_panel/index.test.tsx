@@ -194,6 +194,14 @@ describe('Redesign navigation custom features', () => {
     expect(container.querySelector('a[href^="/public"]')).toBeNull();
   });
 
+  it('links signed-out users to search when trends are disabled', () => {
+    render(<NavigationPanel />, { signedIn: false });
+    expect(screen.getByRole('link', { name: 'Search' })).toHaveAttribute(
+      'href',
+      '/search',
+    );
+  });
+
   it('links the desktop DM button to chat rooms and shows the unread count', () => {
     render(<NavigationPanel />);
 

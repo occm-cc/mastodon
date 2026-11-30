@@ -129,13 +129,11 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
         defaultMessage='Explore'
       />
     </NavigationLink>
-  ) : (
-    trendsEnabled && (
-      <NavigationLink to='/explore' icon={CompassIcon}>
-        <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
-      </NavigationLink>
-    )
-  );
+  ) : trendsEnabled ? (
+    <NavigationLink to='/explore' icon={CompassIcon}>
+      <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
+    </NavigationLink>
+  ) : null;
 
   const publicFeedsLink = usePublicFeedsLink();
   const publicFeeds = !birdUi && publicFeedsLink && (
@@ -313,7 +311,21 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 defaultMessage='About'
               />
             </NavigationLink>
-            {explore}
+            {explore ?? (
+              <NavigationLink
+                to={{
+                  pathname: '/search',
+                  state: { focusTarget: FOCUS_TARGET.SEARCH },
+                }}
+                icon={MagnifyingGlassIcon}
+                onClick={handleSearchLinkClick}
+              >
+                <FormattedMessage
+                  id='tabs_bar.search'
+                  defaultMessage='Search'
+                />
+              </NavigationLink>
+            )}
             {publicFeeds}
           </ul>
           <div className={classes.loggedOutContent}>

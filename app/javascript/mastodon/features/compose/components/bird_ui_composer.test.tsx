@@ -3,10 +3,18 @@ import { useLocation } from 'react-router';
 import { configureStore } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 
+import {
+  changeComposeSpoilerText,
+  uploadComposeRequest,
+  uploadComposeSuccess,
+} from '@/mastodon/actions/compose';
 import { reducerWithInitialState } from '@/mastodon/reducers';
 import { defaultMiddleware } from '@/mastodon/store/store';
-import { accountFactoryImmutable } from '@/testing/factories';
-import { cleanup, fireEvent, render, screen } from '@/testing/rendering';
+import {
+  accountFactoryImmutable,
+  audioAttachmentFactoryAPI,
+} from '@/testing/factories';
+import { act, cleanup, fireEvent, render, screen } from '@/testing/rendering';
 
 import { BirdUiSidebar } from '../../ui/components/columns_area/bird_ui_sidebar';
 import type * as BreakpointModule from '../../ui/hooks/useBreakpoint';
@@ -14,7 +22,10 @@ import { ComposeButton } from '../trigger';
 
 import { BirdUiComposer } from './bird_ui_composer';
 
-const mocks = vi.hoisted(() => ({ isMobile: false, isNarrow: false }));
+const mocks = vi.hoisted(() => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  return { isMobile: false, isNarrow: false };
+});
 vi.mock('@/mastodon/components/search', () => ({
   Search: () => <div data-testid='sidebar-search' />,
 }));
@@ -170,6 +181,31 @@ describe('Bird UI inline composer', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(store.getState().scrollLockStack.stack).toHaveLength(0);
     expect(screen.getByTestId('route-location').inert).not.toBe(true);
+  });
+
+  it('edits audio alt text and toggles cover blur while keeping the content warning', () => {
+    const { container, store } = renderComposer();
+    const audio = audioAttachmentFactoryAPI({
+      id: '42',
+      preview_url: '/cover.jpg',
+    });
+
+    act(() => {
+      store.dispatch(changeComposeSpoilerText('Music'));
+      store.dispatch(uploadComposeRequest());
+      store.dispatch(uploadComposeSuccess(audio, new File([], 'music.mp3')));
+    });
+
+    expect(container.querySelector('audio')).not.toBeNull();
+    expect(container.querySelector('img[src="/cover.jpg"]')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove blur' }));
+    expect(container.querySelector('img[src="/cover.jpg"]')).not.toBeNull();
+    expect(store.getState().compose.get('spoiler_text')).toBe('Music');
+
+    fireEvent.click(screen.getByRole('button', { name: 'ALT' }));
+    const modal = store.getState().modal.stack.last();
+    expect(modal?.get('modalType')).toBe('FOCAL_POINT');
+    expect(modal?.get('modalProps')).toMatchObject({ mediaId: '42' });
   });
 
   it('keeps the existing draft when Escape is pressed in the inline form', () => {
