@@ -4,10 +4,7 @@ import { FormattedMessage } from 'react-intl';
 
 import { useRouteMatch } from 'react-router';
 
-import type { Map as ImmutableMap } from 'immutable';
-
 import FediIcon from '@/images/icons/icon_fediverse.svg?react';
-import { fetchFollowRequests } from '@/mastodon/actions/accounts';
 import { fetchUnreadCount } from '@/mastodon/actions/dm';
 import { fetchLists } from '@/mastodon/actions/lists';
 import { fetchFollowedHashtags } from '@/mastodon/actions/tags_typed';
@@ -60,40 +57,15 @@ export function useFollowedHashtags() {
   return { followedHashtags: tags };
 }
 
-export function useFollowRequestsCount({
-  fetch = true,
-}: { fetch?: boolean } = {}) {
-  const followRequestsCount = useAppSelector(
-    (state) =>
-      (
-        state.user_lists.getIn(['follow_requests', 'items']) as
-          | ImmutableMap<string, unknown>
-          | undefined
-      )?.size ?? 0,
-  );
-  const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    if (fetch) {
-      dispatch(fetchFollowRequests());
-    }
-  }, [dispatch, fetch]);
-
-  return followRequestsCount;
-}
-
 export function useNotificationsCount() {
   const unreadNotificationsCount = useAppSelector(
     selectUnreadNotificationGroupsCount,
   );
   const { signedIn } = useIdentity();
-  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const { unreadAnnouncementCount } = useHasAnnouncements({ fetch: signedIn });
 
-  return (
-    unreadNotificationsCount + followRequestsCount + unreadAnnouncementCount
-  );
+  return unreadNotificationsCount + unreadAnnouncementCount;
 }
 
 const isFediverseFeedsLinkActive = (

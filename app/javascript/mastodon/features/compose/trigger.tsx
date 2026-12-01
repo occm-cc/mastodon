@@ -229,8 +229,9 @@ export const ComposeButton: React.FC<{
       }
     };
   }, [isShowing]);
+
   const handleOverlayClick = useCallback(() => {
-    dispatch(minimizeComposerToggle());
+    dispatch(closeOrMinimizeComposer());
   }, [dispatch]);
 
   if (!signedIn || placement !== 'popup') {
