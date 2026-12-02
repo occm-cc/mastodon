@@ -38,7 +38,6 @@ ko:
         text: 처벌에 대해 단 한 번만 이의제기를 할 수 있습니다
       defaults:
         autofollow: 이 초대로 가입한 사람은 나를 팔로우하게 됩니다.
-        force_custom_branding: 이 초대로 가입한 사람은 내 커스텀 로고와 배경 이미지를 강제로 사용합니다
         avatar: WEBP, PNG, GIF 혹은 JPG. 최대 %{size}. %{dimensions}px로 축소됨
         bot: 이 계정이 대부분 자동으로 작업을 수행하고 잘 확인하지 않는다는 것을 알립니다.
         context: 필터를 적용 할 한 개 이상의 컨텍스트
@@ -46,6 +45,7 @@ ko:
         current_username: 확인을 위해, 현재 계정의 사용자명을 입력해주세요
         digest: 오랫동안 활동하지 않았을 때 받은 멘션들에 대한 요약 받기
         email: 확인용 이메일을 보내게 됩니다
+        force_custom_branding: 이 초대로 가입한 사람은 내 커스텀 로고와 배경 이미지를 강제로 사용합니다
         header: WEBP, PNG, GIF 혹은 JPG. 최대 %{size}. %{dimensions}px로 축소됨
         inbox_url: 사용 할 릴레이 서버의 프론트페이지에서 URL을 복사합니다
         irreversible: 필터링 된 게시물은 나중에 필터가 사라지더라도 돌아오지 않게 됩니다
@@ -68,9 +68,9 @@ ko:
         setting_display_media_show_all: 민감함으로 표시된 미디어를 포함하여 모든 미디어를 경고 없이 보여줍니다
         setting_emoji_style: 에모지 표현 방식. "자동"은 시스템 기본 에모지를 적용하고 오래된 브라우저의 경우 트웨모지를 사용합니다.
         setting_quick_boosting_html: 활성화하면 %{boost_icon}부스트 아이콘을 클릭했을 때 부스트/인용 드롭다운 메뉴가 뜨지 않고 바로 부스트하게 됩니다. 인용은 %{options_icon} (옵션) 메뉴 안으로 이동합니다.
-        setting_use_stars: 좋아요 아이콘을 하트에서 트위터 스타일의 노란색 별 모양으로 바꾸기
         setting_use_blurhash: 그라디언트는 숨겨진 내용의 색상을 기반으로 하지만 상세 내용은 보이지 않게 합니다
         setting_use_pending_items: 타임라인의 새 게시물을 자동으로 보여 주는 대신, 클릭해서 나타내도록 합니다
+        setting_use_stars: 좋아요 아이콘을 하트에서 트위터 스타일의 노란색 별 모양으로 바꾸기
         username: 문자, 숫자, 밑줄을 사용할 수 있습니다
         whole_word: 키워드가 영문과 숫자로만 이루어 진 경우, 단어 전체에 매칭 되었을 때에만 작동하게 합니다
       domain_allow:
@@ -215,7 +215,6 @@ ko:
         text: 이 결정을 번복해야만 하는 이유가 무엇입니까
       defaults:
         autofollow: 초대를 통한 팔로우
-        force_custom_branding: 내 로고/배경 강제 적용
         avatar: 프로필 사진
         bot: 이것은 자동화된 계정입니다
         chosen_languages: 언어 필터링
@@ -229,6 +228,7 @@ ko:
         expires_in: 만기
         fields: 부가 필드
         filter_action: 필터 동작
+        force_custom_branding: 내 로고/배경 강제 적용
         header: 헤더 사진
         honeypot: "%{label} (채우지 마시오)"
         inbox_url: 릴레이 서버의 inbox URL
@@ -270,12 +270,12 @@ ko:
         setting_reduce_motion: 애니메이션 줄이기
         setting_system_font_ui: 시스템의 기본 글꼴을 사용
         setting_system_scrollbars_ui: 시스템 기본 스크롤바 사용
-        setting_use_stars: 좋아요 기능에 하트 대신 별표 사용
         setting_theme: 사이트 테마
         setting_theme_color: 테마 색
         setting_unfollow_modal: 누군가를 언팔로우 할 때 확인란 표시하기
         setting_use_blurhash: 숨겨진 미디어에 대해 그라디언트 표시
         setting_use_pending_items: 느린 모드
+        setting_use_stars: 좋아요 기능에 하트 대신 별표 사용
         severity: 심각도
         sign_in_token_attempt: 보안 코드
         title: 제목
