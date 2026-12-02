@@ -9,28 +9,53 @@ permissions:
   packages: write
 
 jobs:
-  build-image:
+  check-latest-stable:
     if: github.repository == 'occm-cc/mastodon'
+    runs-on: ubuntu-26.04
+    outputs:
+      latest: ${{ steps.check.outputs.latest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Check latest stable series
+        id: check
+        shell: bash
+        run: |
+          latest=false
+          if [[ "$GITHUB_REF_NAME" =~ ^v?([0-9]+)\.([0-9]+)(\.[0-9]+)?$ ]]; then
+            series="stable-${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+            latest_branch=$(git for-each-ref --format='%(refname:lstrip=3)' 'refs/remotes/origin/stable-*' |
+              sed -nE '/^stable-[0-9]+\.[0-9]+$/p' | sort -V | tail -n 1)
+            if [[ "$series" == "$latest_branch" ]]; then
+              latest=true
+            fi
+          fi
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+
+  build-image:
+    needs: check-latest-stable
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: Dockerfile
       push_to_images: ghcr.io/occm-cc/mastodon
       # Do not use cache when building releases, so apt update is always ran and the release always contain the latest packages
       cache: false
-      flavor: latest=auto
+      flavor: latest=${{ needs.check-latest-stable.outputs.latest }}
       tags: |
         type=pep440,pattern={{raw}}
         type=pep440,pattern=v{{major}}.{{minor}}
 
   build-image-streaming:
-    if: github.repository == 'occm-cc/mastodon'
+    needs: check-latest-stable
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: streaming/Dockerfile
       push_to_images: ghcr.io/occm-cc/mastodon-streaming
       # Do not use cache when building releases, so apt update is always ran and the release always contain the latest packages
       cache: false
-      flavor: latest=auto
+      flavor: latest=${{ needs.check-latest-stable.outputs.latest }}
       tags: |
         type=pep440,pattern={{raw}}
         type=pep440,pattern=v{{major}}.{{minor}}
