@@ -1631,16 +1631,16 @@ en:
     remove: Unlink alias
   appearance:
     advanced_settings: Advanced settings
-    composer_position:
-      label: Post composer position
-      hint: Applies to the Twitter-like theme on desktop. The sidebar composer appears below search and moves above the home timeline when space is limited. Mobile and advanced layouts keep the standard composer.
-      options:
-        sidebar: Right of the timeline, below search (default)
-        top: Above the home timeline
-        popup: Pop-up at the bottom of the timeline
     animations_and_accessibility: Animations and accessibility
     boosting_preferences: Boosting preferences
     boosting_preferences_info_html: "<strong>Tip:</strong> Regardless of settings, <kbd>Shift</kbd> + <kbd>Click</kbd> on the %{icon} Boost icon will immediately boost."
+    composer_position:
+      hint: Applies to the Twitter-like theme on desktop. The sidebar composer appears below search and moves above the home timeline when space is limited. Mobile and advanced layouts keep the standard composer.
+      label: Post composer position
+      options:
+        popup: Pop-up at the bottom of the timeline
+        sidebar: Right of the timeline, below search (default)
+        top: Above the home timeline
     localization:
       body: Mastodon is translated by volunteers.
       guide_link: https://crowdin.com/project/mastodon
@@ -2106,6 +2106,8 @@ en:
       '604800': 1 week
       '86400': 1 day
     expires_in_prompt: Never
+    force_custom_branding_notice: By signing up with this invite, you will use the inviter's custom logo and background image.
+    force_custom_branding_restricted: This feature is restricted. Your custom branding is managed by the account that invited you.
     generate: Generate invite link
     invalid: This invite is not valid
     invited_by: 'You were invited by:'
@@ -2120,8 +2122,6 @@ en:
       force_custom_branding: Custom
       uses: Uses
     title: Invite people
-    force_custom_branding_notice: "By signing up with this invite, you will use the inviter's custom logo and background image."
-    force_custom_branding_restricted: "This feature is restricted. Your custom branding is managed by the account that invited you."
   link_preview:
     author_html: By %{name}
     potentially_sensitive_content:
@@ -2317,10 +2317,10 @@ en:
     email_subscriptions_hint_html: Add an email sign-up form to your profile that appears for logged-out users. When visitors enter their email address and opt in, Mastodon will send email updates for your public posts.
     hint_html: "<strong>Customize how you want your profile and your posts to be found.</strong> A variety of features in Mastodon can help you reach a wider audience when enabled. Take a moment to review these settings to make sure they fit your use case."
     privacy: Privacy
+    privacy_hint_html: Control how much you want to disclose for the benefit of others. People discover interesting profiles and cool apps by browsing other people's follows and seeing which apps they post from, but you may prefer to keep it hidden.
     protected_account:
       body: These settings are locked off while your account is protected. Protected accounts are limited to approved local followers, are excluded from discovery and search engines, and do not federate with other servers. When protection is disabled, affected posts return to their previous visibility.
       title: Controlled by protected account
-    privacy_hint_html: Control how much you want to disclose for the benefit of others. People discover interesting profiles and cool apps by browsing other people's follows and seeing which apps they post from, but you may prefer to keep it hidden.
     reach: Reach
     reach_hint_html: Control whether you want to be discovered and followed by new people. Do you want your posts to appear on the Explore screen? Do you want other people to see you in their follow recommendations? Do you want to accept all new followers automatically, or have granular control over each one?
     relays_hint_html: You can additionally opt-in to preconfigured relays that distribute your public posts to an even wider audience across the fediverse.
@@ -2572,10 +2572,10 @@ en:
     review_link: Review terms of service
     title: The terms of service of %{domain} are changing
   themes:
-    mastodon-dark: Mastodon
-    mastodon-bird-ui-accessible-plus: Mastodon Bird UI (Accessible Plus)
-    mastodon-bird-ui-accessible: Mastodon Bird UI (Accessible)
     default: Mastodon Bird UI
+    mastodon-bird-ui-accessible: Mastodon Bird UI (Accessible)
+    mastodon-bird-ui-accessible-plus: Mastodon Bird UI (Accessible Plus)
+    mastodon-dark: Mastodon
   time:
     formats:
       default: "%b %d, %Y, %H:%M"

@@ -1264,16 +1264,16 @@ ko:
     remove: 별칭 연결 끊기
   appearance:
     advanced_settings: 고급 설정
-    composer_position:
-      label: 툿 작성창 위치
-      hint: 유사 트위터 테마의 PC 화면에 적용됩니다. 우측 작성창은 검색창 아래에 표시되며, 공간이 부족하면 홈 타임라인 위쪽에 표시됩니다. 모바일과 고급 웹 인터페이스에서는 기존 작성창을 사용합니다.
-      options:
-        sidebar: 타임라인 우측, 검색창 아래 (기본값)
-        top: 홈 타임라인 위쪽
-        popup: 타임라인 하단 팝업
     animations_and_accessibility: 애니메이션과 접근성
     boosting_preferences: 부스팅 설정
     boosting_preferences_info_html: "<strong>팁:</strong> 설정에 관계 없이 %{icon}을 <kbd>시프트</kbd>+<kbd>클릭</kbd>하여 곧바로 부스트할 수 있습니다."
+    composer_position:
+      hint: 유사 트위터 테마의 PC 화면에 적용됩니다. 우측 작성창은 검색창 아래에 표시되며, 공간이 부족하면 홈 타임라인 위쪽에 표시됩니다. 모바일과 고급 웹 인터페이스에서는 기존 작성창을 사용합니다.
+      label: 툿 작성창 위치
+      options:
+        popup: 타임라인 하단 팝업
+        sidebar: 타임라인 우측, 검색창 아래 (기본값)
+        top: 홈 타임라인 위쪽
     localization:
       body: 마스토돈은 자원봉사자들에 의해 번역되었습니다.
       guide_link: https://crowdin.com/project/mastodon
@@ -1691,6 +1691,8 @@ ko:
       '604800': 1 주
       '86400': 1 일
     expires_in_prompt: 영원히
+    force_custom_branding_notice: 이 초대로 가입하면 초대자의 커스텀 로고와 배경 이미지를 강제로 사용하게 됩니다.
+    force_custom_branding_restricted: 제한된 기능입니다. 커스텀 브랜딩은 초대한 계정에 의해 관리됩니다.
     generate: 초대 링크 생성하기
     invalid: 이 초대는 올바르지 않습니다
     invited_by: '당신을 초대한 사람:'
@@ -1704,8 +1706,6 @@ ko:
       force_custom_branding: 커스텀
       uses: 이용 수
     title: 초대
-    force_custom_branding_notice: "이 초대로 가입하면 초대자의 커스텀 로고와 배경 이미지를 강제로 사용하게 됩니다."
-    force_custom_branding_restricted: "제한된 기능입니다. 커스텀 브랜딩은 초대한 계정에 의해 관리됩니다."
   link_preview:
     author_html: "%{name} 작성"
     potentially_sensitive_content:
@@ -1891,11 +1891,11 @@ ko:
   privacy:
     email_subscriptions: 이메일로 게시물 보내기
     hint_html: "<strong>내 프로필과 게시물이 어떻게 발견될지를 제어합니다.</strong> 활성화 하면 마스토돈의 다양한 기능들이 내가 더 많은 사람에게 도달할 수 있도록 도와줍니다. 이 설정이 내 용도에 맞는지 잠시 검토하세요."
+    privacy: 개인정보
+    privacy_hint_html: 다른 이들을 위해 노출할 수 있는 정보의 양을 조절합니다. 누군가는 다른 이들의 팔로우를 둘러보고 어떤 앱에서 게시물을 올렸는지 살피면서 흥미로운 프로필과 멋진 앱을 발견할 수 있지만, 누군가는 이를 숨기고 싶을 수도 있겠죠.
     protected_account:
       body: 프로텍트 계정에서는 이 설정들이 강제로 꺼집니다. 게시물은 승인한 같은 서버 팔로워에게만 보이며, 발견하기·검색엔진·외부 서버 연합에서 제외됩니다. 프로텍트를 해제하면 영향받은 게시물은 적용 전 공개 범위로 돌아갑니다.
       title: 프로텍트 계정에서 제어하는 설정
-    privacy: 개인정보
-    privacy_hint_html: 다른 이들을 위해 노출할 수 있는 정보의 양을 조절합니다. 누군가는 다른 이들의 팔로우를 둘러보고 어떤 앱에서 게시물을 올렸는지 살피면서 흥미로운 프로필과 멋진 앱을 발견할 수 있지만, 누군가는 이를 숨기고 싶을 수도 있겠죠.
     reach: 도달
     reach_hint_html: 새로운 사람들이 나를 발견하고 팔로우하도록 허용할지 여부를 제어합니다. 둘러보기 화면에 게시물이 표시되기를 바라나요? 다른 사람들의 팔로우 추천에 표시되기를 바라나요? 모든 새 팔로워를 자동으로 수락하거나 각 팔로워를 세세하게 제어할까요?
     search: 검색
@@ -2130,10 +2130,10 @@ ko:
     review_link: 이용 약관 검토하기
     title: "%{domain} 도메인의 이용 약관에 변경 있음"
   themes:
-    mastodon-dark: Mastodon
-    mastodon-bird-ui-accessible-plus: 유사 트위터 (접근성 플러스)
-    mastodon-bird-ui-accessible: 유사 트위터 (접근성)
     default: 유사 트위터
+    mastodon-bird-ui-accessible: 유사 트위터 (접근성)
+    mastodon-bird-ui-accessible-plus: 유사 트위터 (접근성 플러스)
+    mastodon-dark: Mastodon
   time:
     formats:
       default: "%Y-%m-%d %H:%M"
