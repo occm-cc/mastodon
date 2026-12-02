@@ -1,3 +1,5 @@
+@use 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
 // Keep the legacy variables as the source of truth: the accessible variants
 // and the automatic light theme override them after this module is loaded.
 :root {
@@ -27,12 +29,15 @@
   --color-focusable-toot: rgb(15 20 25 / 3%);
 }
 
+html:not(.system-font) {
+  --font-body:
+    'Pretendard Variable', -apple-system, blinkmacsystemfont, 'Segoe UI',
+    Roboto, 'Noto Sans KR', sans-serif;
+  --font-heading: var(--font-body);
+}
+
 html:root {
   --bird-ui-redesign: 1;
-  --font-body:
-    -apple-system, blinkmacsystemfont, 'Segoe UI', Roboto, 'Noto Sans KR',
-    sans-serif;
-  --font-heading: var(--font-body);
   --avatar-border-radius: 50%;
   --column-header-height: 54px;
   --mobile-bottom-nav-height: 56px;
