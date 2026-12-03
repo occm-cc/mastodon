@@ -54,7 +54,7 @@ describe('ColumnsArea sidebars', () => {
     window.localStorage.removeItem('experiments');
   });
 
-  it('preserves Bird UI search and trends without the retired redesign attribute', () => {
+  it('shows sidebar search and omits trending hashtags in Bird UI', () => {
     document.documentElement.style.setProperty('--bird-ui-redesign', '1');
     window.localStorage.setItem('experiments', 'layout-with-search');
 
@@ -65,7 +65,7 @@ describe('ColumnsArea sidebars', () => {
     );
 
     expect(screen.getByText('Timeline')).toBeInTheDocument();
-    expect(screen.getByText('Bird UI trends')).toBeInTheDocument();
+    expect(screen.queryByText('Bird UI trends')).not.toBeInTheDocument();
     expect(
       screen.getAllByRole('textbox', { name: 'Search sidebar' }),
     ).toHaveLength(1);
