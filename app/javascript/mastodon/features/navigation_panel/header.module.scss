@@ -49,6 +49,10 @@
   text-decoration: none;
   outline-offset: var(--space-half);
 
+  &:has(.lockupName img) {
+    flex: 1;
+  }
+
   &:hover {
     text-decoration: none;
   }
@@ -56,6 +60,7 @@
 
 .lockupContent {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
 }
@@ -76,8 +81,10 @@
 
   img {
     display: block;
-    max-width: 100%;
-    max-height: var(--app-icon-size);
+    width: 100%;
+    height: auto;
+    max-height: 30vh;
+    object-fit: contain;
   }
 }
 
