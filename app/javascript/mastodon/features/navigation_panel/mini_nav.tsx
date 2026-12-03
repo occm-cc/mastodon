@@ -166,25 +166,37 @@ export const MiniNotificationsLink: React.FC<
 export const MiniAccountLink: React.FC<
   Pick<MiniNavigationLinkProps, 'tooltipPlacement'> & {
     menuPlacement?: Placement;
+    followRequestsCount?: number;
     context?: 'default' | 'collapsed' | 'mobile';
   }
-> = ({ tooltipPlacement, menuPlacement = 'top-end', context = 'default' }) => {
+> = ({
+  tooltipPlacement,
+  menuPlacement = 'top-end',
+  context = 'default',
+  followRequestsCount,
+}) => {
   const renderMenu = useCallback(
     ({ openManage }: { openManage?: () => void }) => (
       <Menu type={context === 'mobile' ? undefined : 'navigation'}>
         <MenuTrigger
           as={AccountButton}
+          badgeCount={followRequestsCount}
+          badgeType='dot'
           withMenuIndicator={context !== 'mobile'}
           tooltipPlacement={tooltipPlacement}
         >
           <FormattedMessage id='tabs_bar.account' defaultMessage='Account' />
         </MenuTrigger>
         <MenuList placement={menuPlacement} offset={8} maxWidth={240}>
-          <AccountMenuItems context={context} onSwitchAccounts={openManage} />
+          <AccountMenuItems
+            context={context}
+            onSwitchAccounts={openManage}
+            followRequestsCount={followRequestsCount}
+          />
         </MenuList>
       </Menu>
     ),
-    [context, menuPlacement, tooltipPlacement],
+    [context, followRequestsCount, menuPlacement, tooltipPlacement],
   );
   return context !== 'default' ? (
     <AccountSwitcher renderTrigger={renderMenu} />
@@ -195,7 +207,10 @@ export const MiniAccountLink: React.FC<
 
 interface AccountButton
   extends
-    Pick<MiniNavigationLinkProps, 'tooltipPlacement' | 'withMenuIndicator'>,
+    Pick<
+      MiniNavigationLinkProps,
+      'tooltipPlacement' | 'withMenuIndicator' | 'badgeCount' | 'badgeType'
+    >,
     React.ComponentPropsWithRef<'button'> {}
 
 export const AccountButton: React.FC<AccountButton> = ({

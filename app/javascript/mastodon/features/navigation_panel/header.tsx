@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import { FormattedMessage } from 'react-intl';
 
 import classNames from 'classnames';
@@ -27,16 +29,27 @@ export const NavigationHeader: React.FC<{
   onToggleCollapsed?: () => void;
   birdUi: boolean;
   onCompose: () => void;
+  shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }> = ({
   siteName,
   multiColumn,
   isStuck,
   mode,
   onToggleCollapsed,
+  shouldFocusToggleButtonRef,
   birdUi,
   onCompose,
 }) => {
   const { signedIn } = useIdentity();
+
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (shouldFocusToggleButtonRef?.current) {
+      toggleButtonRef.current?.focus();
+      shouldFocusToggleButtonRef.current = false;
+    }
+  }, [shouldFocusToggleButtonRef]);
+
   return (
     <header className={classes.root} data-stuck={isStuck}>
       <div className={classes.logoLockupWrapper}>
@@ -48,6 +61,7 @@ export const NavigationHeader: React.FC<{
             tooltipPlacement='bottom'
             onClick={onToggleCollapsed}
             className='rtl-flip'
+            ref={toggleButtonRef}
           >
             <FormattedMessage
               id='navigation_bar.minimize'
