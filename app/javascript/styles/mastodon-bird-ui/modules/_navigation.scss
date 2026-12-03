@@ -81,13 +81,17 @@ html:root {
   }
 
   ._feat_navigation_panel_navigation_link__link > ._comp_badge__badge {
-    min-width: 18px;
+    flex: none;
+    min-width: 1.5em;
     border-radius: 9999px;
-    padding: 0 5px;
-    font-size: 11px;
-    line-height: 18px;
-    color: #fff;
-    background: var(--color-accent);
+    padding: 0.125em 0.45em;
+    font-size: var(--font-size-smaller);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    text-shadow: none;
+    color: #0f1419;
+    background: color-mix(in srgb, var(--color-accent) 75%, white);
   }
 
   ._feat_navigation_panel_list_section__root {
