@@ -1,24 +1,22 @@
 import { useAccount } from '@/mastodon/hooks/useAccount';
-import { WordmarkLogo } from 'mastodon/components/logo';
-import { autoPlayGif, me } from 'mastodon/initial_state';
+import { autoPlayGif, me } from '@/mastodon/initial_state';
 
-export const NavigationLogo: React.FC = () => {
+export const NavigationLogo: React.FC<{ siteName?: string }> = ({
+  siteName,
+}) => {
   const account = useAccount(me);
-  const useCustom = account?.custom_logo_enabled && !!account.custom_logo;
-
-  if (useCustom) {
-    return (
-      <img
-        src={
-          autoPlayGif
-            ? account.custom_logo
-            : (account.custom_logo_static ?? undefined)
-        }
-        alt={account.custom_logo_description || 'Mastodon'}
-        className='logo logo--custom'
-      />
-    );
+  if (!account?.custom_logo_enabled || !account.custom_logo) {
+    return siteName;
   }
 
-  return <WordmarkLogo />;
+  const src = autoPlayGif ? account.custom_logo : account.custom_logo_static;
+  return src ? (
+    <img
+      src={src}
+      alt={account.custom_logo_description || (siteName ?? 'Mastodon')}
+      className='logo logo--custom'
+    />
+  ) : (
+    siteName
+  );
 };
