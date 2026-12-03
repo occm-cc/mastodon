@@ -1,179 +1,100 @@
-// Feature: custom-logo-and-background, Property 2: Logo render decision
-// Feature: custom-logo-and-background, Property 3: Logo alternative-text default
+import type * as InitialState from '@/mastodon/initial_state';
+import { render, screen, within } from '@/testing/rendering';
 
-import { render, screen } from '@testing-library/react';
-
-import { NavigationLogo } from './navigation_logo';
+import { NavigationHeader } from '../header';
 
 import '@testing-library/jest-dom';
 
-// Mock the useAccount hook
-const { mockUseAccount } = vi.hoisted(() => ({ mockUseAccount: vi.fn() }));
-vi.mock('@/mastodon/hooks/useAccount', () => ({
-  useAccount: mockUseAccount,
+const { settings, useAccount } = vi.hoisted(() => ({
+  settings: { autoPlayGif: false },
+  useAccount: vi.fn(),
 }));
 
-// Mock initial_state
-const mockInitialState: Record<string, unknown> = {
-  me: 'user-1',
-  autoPlayGif: false,
-};
-vi.mock('mastodon/initial_state', () => ({
-  get me() {
-    return mockInitialState.me;
-  },
+vi.mock('@/mastodon/hooks/useAccount', () => ({ useAccount }));
+vi.mock('@/mastodon/initial_state', async (importOriginal) => ({
+  ...(await importOriginal<typeof InitialState>()),
+  me: '123',
+  title: 'Server name',
+  customAppIcon: '/app-icon.png',
   get autoPlayGif() {
-    return mockInitialState.autoPlayGif;
+    return settings.autoPlayGif;
   },
 }));
+vi.mock('../mini_nav', () => ({ MiniNav: () => null }));
 
-// Mock WordmarkLogo
-vi.mock('mastodon/components/logo', () => ({
-  WordmarkLogo: () => <div data-testid='wordmark-logo'>WordmarkLogo</div>,
-}));
+const branding = {
+  custom_logo_enabled: true,
+  custom_logo: '/logo.gif',
+  custom_logo_static: '/logo.png',
+  custom_logo_description: 'My logo',
+};
 
-// **Validates: Requirements 4.1, 4.2, 4.3, 12.1**
-describe('Property 2: Logo render decision', () => {
-  const logoUrls = [
-    'https://files.mastodon.social/accounts/custom_logo/000/001/logo.png',
-    'https://cdn.example.org/random-logo-12345.webp',
-  ] as const;
+function renderHeader(
+  mode: 'static' | 'slide-out' = 'static',
+  siteName?: string,
+) {
+  render(
+    <NavigationHeader
+      siteName={siteName}
+      mode={mode}
+      birdUi
+      isStuck={false}
+      onCompose={vi.fn()}
+    />,
+  );
+  return screen.getByRole('link');
+}
 
-  const cases: {
-    label: string;
-    custom_logo_enabled: boolean;
-    custom_logo: string;
-    shouldRenderCustom: boolean;
-  }[] = [
-    {
-      label: 'enabled=true, url=present',
-      custom_logo_enabled: true,
-      custom_logo: logoUrls[0],
-      shouldRenderCustom: true,
-    },
-    {
-      label: 'enabled=true, url=empty',
-      custom_logo_enabled: true,
-      custom_logo: '',
-      shouldRenderCustom: false,
-    },
-    {
-      label: 'enabled=false, url=present',
-      custom_logo_enabled: false,
-      custom_logo: logoUrls[1],
-      shouldRenderCustom: false,
-    },
-    {
-      label: 'enabled=false, url=empty',
-      custom_logo_enabled: false,
-      custom_logo: '',
-      shouldRenderCustom: false,
-    },
-    {
-      label: 'enabled=true, url=pseudo-random-1',
-      custom_logo_enabled: true,
-      custom_logo: 'https://storage.example.net/logo-abc123.gif',
-      shouldRenderCustom: true,
-    },
-    {
-      label: 'enabled=true, url=pseudo-random-2',
-      custom_logo_enabled: true,
-      custom_logo: 'https://media.server.test/uploads/custom/xyz-789.png',
-      shouldRenderCustom: true,
-    },
-  ];
+describe('navigation header branding', () => {
+  beforeEach(() => {
+    settings.autoPlayGif = false;
+    useAccount.mockReturnValue(branding);
+  });
 
-  describe.each(cases)(
-    '$label',
-    ({ custom_logo_enabled, custom_logo, shouldRenderCustom }) => {
-      beforeEach(() => {
-        mockUseAccount.mockReturnValue({
-          custom_logo_enabled,
-          custom_logo,
-          custom_logo_static: custom_logo
-            ? custom_logo.replace('.gif', '_static.png')
-            : '',
-          custom_logo_description: 'My Logo',
-        });
-      });
-
-      if (shouldRenderCustom) {
-        it('renders the custom <img> when enabled && url', () => {
-          render(<NavigationLogo />);
-          const img = screen.getByRole('img', { name: 'My Logo' });
-          expect(img).toBeInTheDocument();
-          expect(img.tagName).toBe('IMG');
-          expect(screen.queryByTestId('wordmark-logo')).not.toBeInTheDocument();
-        });
-      } else {
-        it('renders WordmarkLogo when not (enabled && url)', () => {
-          render(<NavigationLogo />);
-          expect(screen.getByTestId('wordmark-logo')).toBeInTheDocument();
-          expect(
-            screen.queryByRole('img', { name: 'My Logo' }),
-          ).not.toBeInTheDocument();
-        });
-      }
+  it.each(['static', 'slide-out'] as const)(
+    'replaces the server name with the current account logo in %s mode',
+    (mode) => {
+      const link = renderHeader(mode);
+      expect(useAccount).toHaveBeenCalledWith('123');
+      expect(link).toHaveAttribute('href', '/');
+      expect(link).not.toHaveTextContent('Server name');
+      expect(
+        within(link).getByRole('img', { name: 'My logo' }),
+      ).toHaveAttribute('src', '/logo.png');
+      expect(within(link).getByAltText('')).toHaveAttribute(
+        'src',
+        '/app-icon.png',
+      );
+      expect(link).toHaveTextContent('powered by Mastodon');
     },
   );
-});
 
-// **Validates: Requirements 4.5**
-describe('Property 3: Logo alternative-text default', () => {
-  // The component uses `description || 'Mastodon'`, so the fallback only
-  // activates for falsy values (empty string). Whitespace-only strings are
-  // truthy and get used as the alt attribute; the accessible name computation
-  // trims them, yielding an empty accessible name in the DOM.
-  const descriptionCases: {
-    label: string;
-    description: string;
-    expectedAlt: string;
-  }[] = [
-    {
-      label: 'non-empty description',
-      description: 'My Custom Brand',
-      expectedAlt: 'My Custom Brand',
-    },
-    {
-      label: 'empty string description defaults to Mastodon',
-      description: '',
-      expectedAlt: 'Mastodon',
-    },
-    {
-      label: 'single-word description',
-      description: 'Acme',
-      expectedAlt: 'Acme',
-    },
-    {
-      label: 'description with inner spaces preserved',
-      description: 'My Cool Brand',
-      expectedAlt: 'My Cool Brand',
-    },
-    {
-      label: 'unicode description',
-      description: 'ブランドロゴ',
-      expectedAlt: 'ブランドロゴ',
-    },
-    {
-      label: 'description with emoji',
-      description: 'My Logo 🎨',
-      expectedAlt: 'My Logo 🎨',
-    },
-  ];
+  it('uses the original image when GIF autoplay is enabled', () => {
+    settings.autoPlayGif = true;
+    const link = renderHeader();
+    expect(within(link).getByRole('img', { name: 'My logo' })).toHaveAttribute(
+      'src',
+      '/logo.gif',
+    );
+  });
 
-  it.each(descriptionCases)(
-    'alt text is "$expectedAlt" when description is "$description" ($label)',
-    ({ description, expectedAlt }) => {
-      mockUseAccount.mockReturnValue({
-        custom_logo_enabled: true,
-        custom_logo: 'https://example.com/logo.png',
-        custom_logo_static: 'https://example.com/logo_static.png',
-        custom_logo_description: description,
-      });
+  it('uses the site name as the alternative text when the description is empty', () => {
+    useAccount.mockReturnValue({ ...branding, custom_logo_description: '' });
+    const link = renderHeader('static', 'My server');
+    expect(
+      within(link).getByRole('img', { name: 'My server' }),
+    ).toBeInTheDocument();
+  });
 
-      render(<NavigationLogo />);
-      const img = screen.getByRole('img');
-      expect(img).toHaveAccessibleName(expectedAlt);
-    },
-  );
+  it.each([
+    ['missing account', undefined],
+    ['disabled logo', { ...branding, custom_logo_enabled: false }],
+    ['missing upload', { ...branding, custom_logo: null }],
+    ['missing static image', { ...branding, custom_logo_static: null }],
+  ])('shows the server name for a %s', (_label, account) => {
+    useAccount.mockReturnValue(account);
+    const link = renderHeader();
+    expect(link).toHaveTextContent('Server name');
+    expect(within(link).queryByRole('img')).not.toBeInTheDocument();
+  });
 });

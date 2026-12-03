@@ -73,6 +73,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--app-icon-size);
+  }
 }
 
 .lockupPoweredBy {

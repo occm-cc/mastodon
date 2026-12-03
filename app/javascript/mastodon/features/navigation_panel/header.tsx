@@ -18,6 +18,7 @@ import { customAppIcon, domain, title } from '@/mastodon/initial_state';
 
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
+import { NavigationLogo } from './components/navigation_logo';
 import classes from './header.module.scss';
 import { MiniNav } from './mini_nav';
 
@@ -106,7 +107,7 @@ export const LogoLockup: React.FC<{
       )}
       <span className={classes.lockupContent}>
         <span className={classes.lockupName}>
-          {siteName ?? title ?? domain}
+          <NavigationLogo siteName={siteName ?? title ?? domain} />
         </span>
         <span className={classes.lockupPoweredBy}>
           <FormattedMessage
