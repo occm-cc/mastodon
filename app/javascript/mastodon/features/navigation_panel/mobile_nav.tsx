@@ -12,7 +12,6 @@ import { useDrag } from '@use-gesture/react';
 import { Button, IconButton } from '@/mastodon/components/button';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
-import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
 import { useIdentity } from '@/mastodon/identity_context';
 import {
   registrationsOpen,
@@ -27,6 +26,7 @@ import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
 import { NavigationPanel, handleSearchLinkClick } from '.';
 import { LogoLockup } from './header';
+import { useFollowRequestsCount } from './hooks';
 import {
   MiniAccountLink,
   MiniHomeLink,
@@ -39,6 +39,7 @@ import { MiniNavigationLink } from './navigation_link';
 export const MobileNavigation: React.FC = () => {
   const dispatch = useAppDispatch();
   const { signedIn } = useIdentity();
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const openMobileNav = useCallback(() => {
     dispatch(openMobileMenu());
@@ -82,7 +83,10 @@ export const MobileNavigation: React.FC = () => {
               <MiniNotificationsLink badgeType='dot' />
             </li>
             <li>
-              <MiniAccountLink context='mobile' />
+              <MiniAccountLink
+                context='mobile'
+                followRequestsCount={followRequestsCount}
+              />
             </li>
           </ul>
           <ComposeButton inline />
@@ -229,16 +233,6 @@ const SlideOutNavigation: React.FC = () => {
   useEffect(() => {
     dispatch(closeMobileMenu());
   }, [pathWithSearch, dispatch]);
-
-  // Close after browser back navigation
-  useCloseOnHistoryBack(
-    () => {
-      dispatch(closeMobileMenu());
-    },
-    {
-      active: isOpen,
-    },
-  );
 
   return (
     <div

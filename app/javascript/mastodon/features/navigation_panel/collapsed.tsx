@@ -16,6 +16,7 @@ import {
   HashIcon,
   CaretLineLeftIcon,
   ChatCircleIcon,
+  UserPlusIcon,
 } from '@phosphor-icons/react';
 
 import { IconButton } from '@/mastodon/components/button';
@@ -27,6 +28,7 @@ import {
   MenuTrigger,
 } from '@/mastodon/components/menu';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
+import { useIdentity } from '@/mastodon/identity_context';
 import { trendsEnabled } from '@/mastodon/initial_state';
 import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
 
@@ -38,6 +40,7 @@ import {
   useNavigationComposer,
   useCustomFeeds,
   useFollowedHashtags,
+  useFollowRequestsCount,
   usePublicFeedsLink,
 } from './hooks';
 import {
@@ -67,10 +70,13 @@ export const CollapsedNavigationPanel: React.FC<{
 }> = ({ multiColumn, onToggleCollapsed, shouldFocusToggleButtonRef }) => {
   const intl = useIntl();
   const { openComposer, composerPlacement } = useNavigationComposer();
+  const { signedIn } = useIdentity();
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
 
   const publicFeedsLink = usePublicFeedsLink();
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
+  const hasFollowRequests = followRequestsCount > 0;
 
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -190,7 +196,7 @@ export const CollapsedNavigationPanel: React.FC<{
             {publicFeedsLink.label}
           </MiniNavigationLink>
         )}
-        <li className={classes.itemWithBottomBorder}>
+        <li className={hasFollowRequests ? '' : classes.itemWithBottomBorder}>
           <MiniNavigationLink
             to='/bookmarks'
             icon={BookmarkSimpleIcon}
@@ -202,6 +208,22 @@ export const CollapsedNavigationPanel: React.FC<{
             />
           </MiniNavigationLink>
         </li>
+        {hasFollowRequests && (
+          <li className={classes.itemWithBottomBorder}>
+            <MiniNavigationLink
+              to='/follow_requests'
+              icon={UserPlusIcon}
+              badgeCount={followRequestsCount}
+              badgeType='dot'
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='navigation_bar.follow_requests'
+                defaultMessage='Follow Requests'
+              />
+            </MiniNavigationLink>
+          </li>
+        )}
 
         <li>
           <MenuSection
