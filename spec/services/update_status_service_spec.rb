@@ -23,7 +23,7 @@ RSpec.describe UpdateStatusService do
   end
 
   context 'when text changes' do
-    let(:status) { Fabricate(:status, text: 'Foo') }
+    let(:status) { Fabricate(:status, text: 'Foo', visibility: :public) }
     let(:preview_card) { Fabricate(:preview_card) }
 
     before do
@@ -36,6 +36,7 @@ RSpec.describe UpdateStatusService do
       expect(status.reload)
         .to have_attributes(
           text: 'Bar',
+          visibility: 'public',
           preview_card: be_nil
         )
       expect(status.edits.ordered.pluck(:text)).to eq %w(Foo Bar)

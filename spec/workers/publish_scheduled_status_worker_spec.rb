@@ -38,6 +38,34 @@ RSpec.describe PublishScheduledStatusWorker do
   end
 
   describe 'changed and repeated jobs' do
+    it 'publishes an untagged public notice from the local notice account' do
+      account = Fabricate(:account, username: 'notice')
+      reservation = ScheduledStatusService.new.call(account, text: '점검 안내', visibility: 'public', scheduled_at: 1.hour.from_now.iso8601)
+
+      travel_to reservation.scheduled_at + 1.second do
+        subject.perform(reservation.id)
+      end
+
+      expect(account.statuses.find_by!(text: '점검 안내')).to be_public_visibility
+    end
+
+    it 'uses the final text to decide whether a scheduled public post stays public' do
+      user = Fabricate(:user)
+      future = 1.hour.from_now
+      with_tag = ScheduledStatusService.new.call(user.account, text: '모집 중', visibility: 'public', scheduled_at: future.iso8601)
+      without_tag = ScheduledStatusService.new.call(user.account, text: '#홍보', visibility: 'public', scheduled_at: future.iso8601)
+      with_tag.update!(params: with_tag.params.merge('text' => '#커뮤홍보'))
+      without_tag.update!(params: without_tag.params.merge('text' => '마감'))
+
+      travel_to future + 1.second do
+        subject.perform(with_tag.id)
+        subject.perform(without_tag.id)
+      end
+
+      expect(user.account.statuses.find_by!(text: '#커뮤홍보')).to be_public_visibility
+      expect(user.account.statuses.find_by!(text: '마감')).to be_unlisted_visibility
+    end
+
     it 'does not publish a reservation moved to a later time' do
       original_time = scheduled_status.scheduled_at
       scheduled_status.update!(scheduled_at: original_time + 1.hour)

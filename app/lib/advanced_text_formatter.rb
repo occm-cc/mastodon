@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 class AdvancedTextFormatter < TextFormatter
+  CONTENT_TYPES = %w(text/markdown text/html).freeze
+  LINKABLE_TEXT_NODES = './/text()[not(ancestor::a | ancestor::code)]'
+
   class HTMLRenderer < Redcarpet::Render::HTML
     def initialize(options, &block)
       super(options)
@@ -36,6 +39,15 @@ class AdvancedTextFormatter < TextFormatter
     @text = format_markdown(text) if content_type == 'text/markdown'
   end
 
+  def hashtags
+    fragment = html_fragment
+    Sanitize.node!(fragment, Sanitize::Config::MASTODON_OUTGOING)
+    fragment.xpath(LINKABLE_TEXT_NODES).flat_map { |node| Extractor.extract_hashtags(node.content) }
+  rescue ArgumentError
+    # HtmlAwareFormatter renders an empty body when the HTML parser rejects the input.
+    []
+  end
+
   # Differs from TextFormatter by not messing with newline after parsing
   def to_s
     return add_quote_fallback('').html_safe if text.blank? # rubocop:disable Rails/OutputSafety
@@ -58,11 +70,10 @@ class AdvancedTextFormatter < TextFormatter
   # Differs from TextFormatter by operating on the parsed HTML tree
   def rewrite
     if @tree.nil?
-      src = text.gsub(Sanitize::REGEX_UNSUITABLE_CHARS, '')
-      @tree = Nokogiri::HTML5.fragment(src)
+      @tree = html_fragment
       document = @tree.document
 
-      @tree.xpath('.//text()[not(ancestor::a | ancestor::code)]').each do |text_node|
+      @tree.xpath(LINKABLE_TEXT_NODES).each do |text_node|
         # Iterate over text elements and build up their replacements.
         content = text_node.content
         replacement = Nokogiri::XML::NodeSet.new(document)
@@ -98,6 +109,10 @@ class AdvancedTextFormatter < TextFormatter
   end
 
   private
+
+  def html_fragment
+    Nokogiri::HTML5.fragment(text.gsub(Sanitize::REGEX_UNSUITABLE_CHARS, ''))
+  end
 
   def format_markdown(html)
     html = markdown_formatter.render(html)

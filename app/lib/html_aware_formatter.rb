@@ -35,7 +35,7 @@ class HtmlAwareFormatter
   end
 
   def linkify
-    if %w(text/markdown text/html).include?(options[:content_type])
+    if AdvancedTextFormatter::CONTENT_TYPES.include?(options[:content_type])
       AdvancedTextFormatter.new(text, options).to_s
     else
       TextFormatter.new(text, options.except(:content_type)).to_s

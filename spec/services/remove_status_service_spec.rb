@@ -21,7 +21,7 @@ RSpec.describe RemoveStatusService, :inline_jobs do
 
   context 'when removed status is not a reblog' do
     let!(:media_attachment) { Fabricate(:media_attachment, account: alice) }
-    let!(:status) { PostStatusService.new.call(alice, text: "Hello @#{bob.pretty_acct} ThisIsASecret", media_ids: [media_attachment.id], visibility: :public) }
+    let!(:status) { PostStatusService.new.call(alice, text: "Hello @#{bob.pretty_acct} ThisIsASecret #홍보", media_ids: [media_attachment.id], visibility: :public) }
 
     before do
       FavouriteService.new.call(jeff, status)

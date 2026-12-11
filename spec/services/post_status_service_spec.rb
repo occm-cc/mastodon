@@ -144,15 +144,81 @@ RSpec.describe PostStatusService do
     expect(status.visibility).to eq 'private'
   end
 
+  context 'when publishing a public post' do
+    let(:account) { Fabricate(:account) }
+
+    context 'when the author is the local notice account' do
+      let(:account) { Fabricate(:account, username: 'Notice') }
+
+      it 'keeps untagged posts at the requested visibility' do
+        %w(public unlisted private direct).each do |visibility|
+          status = subject.call(account, text: '서버 점검 안내', visibility: visibility)
+
+          expect(status.reload.visibility).to eq(visibility)
+        end
+      end
+
+      it 'still limits public posts when the account is silenced' do
+        account.update!(silenced_at: Time.current)
+
+        expect(subject.call(account, text: '서버 점검 안내', visibility: :public)).to be_unlisted_visibility
+      end
+    end
+
+    it 'keeps either promotion hashtag public' do
+      %w(커뮤홍보 홍보).each do |tag|
+        status = subject.call(account, text: "모집합니다! ##{tag}", visibility: 'public')
+
+        expect(status.reload).to be_public_visibility
+      end
+    end
+
+    it 'unlists a post with a similar hashtag or the word inside a URL' do
+      status = subject.call(account, text: '#홍보글 https://example.com/#커뮤홍보', visibility: 'public')
+
+      expect(status.reload).to be_unlisted_visibility
+    end
+
+    it 'also unlists an untagged post when public is the account default' do
+      account.user.settings['default_privacy'] = 'public'
+      account.user.save!
+
+      expect(subject.call(account, text: '안녕하세요')).to be_unlisted_visibility
+    end
+
+    it 'recognizes a visible hashtag inside HTML markup' do
+      status = subject.call(account, text: '<p><strong>#홍보</strong></p>', content_type: 'text/html', visibility: :public)
+
+      expect(status).to be_public_visibility
+      expect(status.tags.pluck(:name)).to contain_exactly('홍보')
+    end
+
+    it 'ignores tags inside code blocks in Markdown' do
+      status = subject.call(account, text: "```\n#홍보\n```", content_type: 'text/markdown', visibility: :public)
+
+      expect(status).to be_unlisted_visibility
+      expect(status.tags).to be_empty
+    end
+
+    it 'respects narrower audiences even when the post has a promotion hashtag' do
+      %w(unlisted private direct).each do |visibility|
+        expect(subject.call(account, text: '#홍보', visibility: visibility).visibility).to eq(visibility)
+      end
+    end
+  end
+
   it 'forces public and unlisted statuses from protected accounts to followers-only' do
     account = Fabricate(:user).account
     account.update!(protected_account: true)
 
-    public_status = subject.call(account, text: 'public', visibility: :public)
+    public_status = subject.call(account, text: '#홍보', visibility: :public)
+    untagged_status = subject.call(account, text: 'public', visibility: :public)
     unlisted_status = subject.call(account, text: 'unlisted', visibility: :unlisted)
 
     expect(public_status.visibility).to eq 'private'
     expect(public_status.visibility_before_protection).to eq Status.visibilities.fetch('public')
+    expect(untagged_status.visibility).to eq 'private'
+    expect(untagged_status.visibility_before_protection).to eq Status.visibilities.fetch('unlisted')
     expect(unlisted_status.visibility).to eq 'private'
     expect(unlisted_status.visibility_before_protection).to eq Status.visibilities.fetch('unlisted')
   end
@@ -167,7 +233,7 @@ RSpec.describe PostStatusService do
   end
 
   it 'creates a status with limited visibility for silenced users' do
-    status = subject.call(Fabricate(:account, silenced: true), text: 'test', visibility: :public)
+    status = subject.call(Fabricate(:account, silenced: true), text: '#홍보', visibility: :public)
 
     expect(status).to be_persisted
     expect(status.visibility).to eq 'unlisted'
