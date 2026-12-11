@@ -45,7 +45,6 @@ class Form::AdminSettings
     local_topic_feed_access
     remote_topic_feed_access
     landing_page
-    wrapstodon
     email_footer_text
     opt_in_server_directory
     opt_in_server_recommendation
@@ -76,7 +75,6 @@ class Form::AdminSettings
     captcha_enabled
     opt_in_server_directory
     opt_in_server_recommendation
-    wrapstodon
     postpone_confirmation_emails
     override_robots
   ).freeze

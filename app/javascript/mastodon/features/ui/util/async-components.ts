@@ -260,10 +260,6 @@ export function LinkTimeline() {
   return import('../../link_timeline');
 }
 
-export function AnnualReportModal() {
-  return import('../../annual_report/modal');
-}
-
 export function ListEdit() {
   return import('../../lists/new');
 }

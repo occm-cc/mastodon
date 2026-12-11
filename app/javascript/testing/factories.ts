@@ -28,7 +28,6 @@ import {
   accountDefaultValues,
   createAccountFromServerJSON,
 } from '@/mastodon/models/account';
-import type { AnnualReport } from '@/mastodon/models/annual_report';
 import { CustomEmojiFactory } from '@/mastodon/models/custom_emoji';
 import type { Poll } from '@/mastodon/models/poll';
 import type { Status } from '@/mastodon/models/status';
@@ -412,121 +411,5 @@ export function customEmojiFactory(
     visible_in_picker: true,
     tokens: ['custom'],
     ...data,
-  };
-}
-
-interface AnnualReportState {
-  state: 'available';
-  report: AnnualReport;
-}
-
-interface AnnualReportFactoryOptions {
-  account_id?: string;
-  status_id?: string;
-  archetype?: AnnualReport['data']['archetype'];
-  year?: number;
-  top_hashtag?: AnnualReport['data']['top_hashtags'][0];
-  without_posts?: boolean;
-}
-
-export function annualReportFactoryState({
-  account_id = '1',
-  status_id = '1',
-  archetype = 'lurker',
-  year,
-  top_hashtag,
-  without_posts = false,
-}: AnnualReportFactoryOptions = {}): AnnualReportState {
-  return {
-    state: 'available',
-    report: {
-      schema_version: 2,
-      share_url: '#',
-      account_id,
-      year: year ?? 2025,
-      data: {
-        archetype,
-        time_series: [
-          {
-            month: 1,
-            statuses: 0,
-            followers: 0,
-            following: 0,
-          },
-          {
-            month: 2,
-            statuses: 0,
-            followers: 0,
-            following: 0,
-          },
-          {
-            month: 3,
-            statuses: 0,
-            followers: 0,
-            following: 0,
-          },
-          {
-            month: 4,
-            statuses: 0,
-            followers: 0,
-            following: 0,
-          },
-          {
-            month: 5,
-            statuses: without_posts ? 0 : 1,
-            followers: 1,
-            following: 3,
-          },
-          {
-            month: 6,
-            statuses: without_posts ? 0 : 7,
-            followers: 1,
-            following: 0,
-          },
-          {
-            month: 7,
-            statuses: without_posts ? 0 : 2,
-            followers: 0,
-            following: 0,
-          },
-          {
-            month: 8,
-            statuses: without_posts ? 0 : 2,
-            followers: 0,
-            following: 0,
-          },
-          {
-            month: 9,
-            statuses: without_posts ? 0 : 11,
-            followers: 0,
-            following: 1,
-          },
-          {
-            month: 10,
-            statuses: without_posts ? 0 : 12,
-            followers: 0,
-            following: 1,
-          },
-          {
-            month: 11,
-            statuses: without_posts ? 0 : 6,
-            followers: 0,
-            following: 1,
-          },
-          {
-            month: 12,
-            statuses: without_posts ? 0 : 4,
-            followers: 0,
-            following: 0,
-          },
-        ],
-        top_hashtags: top_hashtag ? [top_hashtag] : [],
-        top_statuses: {
-          by_reblogs: status_id,
-          by_replies: status_id,
-          by_favourites: status_id,
-        },
-      },
-    },
   };
 }

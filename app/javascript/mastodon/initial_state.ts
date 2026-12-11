@@ -1,4 +1,3 @@
-import type { ApiAnnualReportState } from './api/annual_report';
 import type { ApiAccountJSON } from './api_types/accounts';
 
 export type InitialStateLanguage = [
@@ -55,7 +54,6 @@ interface InitialStateMeta {
   show_stats_in_feed: boolean;
   emoji_style?: string;
   composer_position?: 'sidebar' | 'top' | 'popup';
-  wrapstodon?: InitialStateWrapstodon | null;
 }
 
 interface IntialStateRole {
@@ -65,11 +63,6 @@ interface IntialStateRole {
   color: string;
   highlighted: boolean;
   collection_limit: number;
-}
-
-interface InitialStateWrapstodon {
-  year: number;
-  state: ApiAnnualReportState;
 }
 
 interface InitialStateCompose {
@@ -155,7 +148,6 @@ export const criticalUpdatesPending = initialState?.critical_updates_pending;
 export const statusPageUrl = getMeta('status_page_url');
 export const sso_redirect = getMeta('sso_redirect');
 export const termsOfServiceEnabled = getMeta('terms_of_service_enabled');
-export const wrapstodon = getMeta('wrapstodon');
 export const showStatsInFeed = getMeta('show_stats_in_feed');
 
 const displayNames =

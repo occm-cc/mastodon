@@ -118,7 +118,6 @@ de:
         thumbnail_description: Eine Beschreibung des Bildes, damit Menschen, die blind oder sehbehindert sind, den Inhalt besser verstehen und einordnen können.
         trendable_by_default: Manuelles Überprüfen angesagter Inhalte überspringen. Einzelne Elemente können später noch aus den Trends entfernt werden.
         trends: Trends zeigen, welche Beiträge, Hashtags und Nachrichten auf deinem Server immer beliebter werden.
-        wrapstodon: Ermöglicht Nutzer*innen dieses Servers einen spielerischen Jahresrückblick ihrer Mastodon-Aktivität zu erstellen. Diese Funktion ist jedes Jahr zwischen dem 10. und 31. Dezember verfügbar und wird Nutzer*innen angeboten, die innerhalb des Jahres mindestens einen öffentlichen oder stillen Beitrag verfasst und mindestens einen Hashtag verwendet haben.
       form_challenge:
         current_password: Du betrittst einen sicheren Bereich
       imports:
@@ -340,7 +339,6 @@ de:
         thumbnail_description: Bildbeschreibung des Vorschaubilds
         trendable_by_default: Trends ohne vorherige Überprüfung erlauben
         trends: Trends aktivieren
-        wrapstodon: Wrapstodon aktivieren
       form_email_subscriptions_confirmation:
         agreement_email_volume: Ich verstehe, dass das Aktivieren dieser Funktion die Anzahl verschickter E-Mails drastisch erhöhen kann. Ich übernehme die Verantwortung für mögliche Zusatzkosten.
         agreement_privacy_and_terms: Datenschutzerklärung und Nutzungsbedingungen wurden im Vorfeld aktualisiert.

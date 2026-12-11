@@ -1088,7 +1088,6 @@ ru:
         public_timelines: Публичные ленты
         title: Обзор
         trends: Актуальное
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Кому угодно
         disabled: Никому

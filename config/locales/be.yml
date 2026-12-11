@@ -1268,7 +1268,6 @@ be:
         public_timelines: Публічная паслядоўнасць публікацый
         title: Выяўленне
         trends: Трэнды
-        wrapstodon: Вынікадон
       domain_blocks:
         all: Для ўсіх
         disabled: Нікому
@@ -2823,6 +2822,3 @@ be:
     not_enabled: Вы яшчэ не ўключылі WebAuthn
     not_supported: Гэты браўзер не падтрымлівае ключы бяспекі
     registered_on: Зарэгістраваны %{date}
-  wrapstodon:
-    description: Паглядзіце, як %{name} карыстаўся(-лася) Mastodon у гэтым годзе!
-    title: Вынікадон %{year} для %{name}

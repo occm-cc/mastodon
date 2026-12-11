@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_23_145826) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -317,13 +317,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_145826) do
     t.text "text", default: "", null: false
     t.datetime "updated_at", precision: nil, null: false
     t.index ["account_id"], name: "index_announcements_on_account_id"
-  end
-
-  create_table "annual_report_statuses_per_account_counts", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "statuses_count", null: false
-    t.integer "year", null: false
-    t.index ["year", "account_id"], name: "idx_on_year_account_id_ff3e167cef", unique: true
   end
 
   create_table "appeals", force: :cascade do |t|
@@ -757,18 +750,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_145826) do
     t.string "uri"
     t.index ["account_id", "target_account_id"], name: "index_follows_on_account_id_and_target_account_id", unique: true
     t.index ["target_account_id", "account_id"], name: "index_follows_on_target_account_id_and_account_id"
-  end
-
-  create_table "generated_annual_reports", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.jsonb "data", null: false
-    t.integer "schema_version", null: false
-    t.string "share_key"
-    t.datetime "updated_at", null: false
-    t.datetime "viewed_at"
-    t.integer "year", null: false
-    t.index ["account_id", "year"], name: "index_generated_annual_reports_on_account_id_and_year", unique: true
   end
 
   create_table "global_follow_recommendations", primary_key: "account_id", force: :cascade do |t|
@@ -1731,7 +1712,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_145826) do
   add_foreign_key "follow_requests", "accounts", name: "fk_76d644b0e7", on_delete: :cascade
   add_foreign_key "follows", "accounts", column: "target_account_id", name: "fk_745ca29eac", on_delete: :cascade
   add_foreign_key "follows", "accounts", name: "fk_32ed1b5560", on_delete: :cascade
-  add_foreign_key "generated_annual_reports", "accounts", on_delete: :cascade
   add_foreign_key "global_follow_recommendations", "accounts", on_delete: :cascade
   add_foreign_key "identities", "users", name: "fk_bea040f377", on_delete: :cascade
   add_foreign_key "instance_moderation_notes", "accounts", on_delete: :cascade

@@ -115,7 +115,6 @@ eu:
         thumbnail_description: Irudiaren deskribapena, ikusmen-urritasuna duten pertsonei haren edukia ulertzen laguntzeko.
         trendable_by_default: Saltatu joeretako edukiaren eskuzko berrikuspena. Ondoren elementuak banan-bana kendu daitezke joeretatik.
         trends: Joeretan zure zerbitzarian bogan dauden bidalketa, traola eta albisteak erakusten dira.
-        wrapstodon: Bertako erabiltzaileei Mastodonen urteko erabileraren laburpen ludiko bat sortzea eskaini. Ezaugarri hori urte bakoitzeko abenduaren 10etik 31ra bitartean dago eskuragarri, eta urtean gutxienez hashtag bat erabili duten erabiltzaileei eskaintzen zaie.
       form_challenge:
         current_password: Zonalde seguruan sartzen ari zara
       imports:
@@ -335,7 +334,6 @@ eu:
         thumbnail_description: Iruditxoaren testu alternatiboa
         trendable_by_default: Onartu joerak aurrez berrikusi gabe
         trends: Gaitu joerak
-        wrapstodon: Gaitu Wrapstodon
       form_email_subscriptions_confirmation:
         agreement_email_volume: Ulertzen dut eginbide hau gaitzeak zerbitzaritik bidalitako mezu elektronikoen kopurua nabarmen handitu dezakeela, eta ni naizela sortzen diren kostuen erantzule bakarra.
         agreement_privacy_and_terms: Pribatutasun-politika eta Zerbitzuaren baldintzak eguneratu ditut.

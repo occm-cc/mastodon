@@ -112,7 +112,6 @@ fi:
         thumbnail_description: Kuvan kuvaus, joka auttaa näkövammallisia ymmärtämään kuvan sisällön.
         trendable_by_default: Ohita suositun sisällön manuaalinen tarkastus. Yksittäisiä kohteita voidaan edelleen poistaa jälkikäteen.
         trends: Trendit osoittavat, mitkä julkaisut, aihetunnisteet ja uutiset keräävät huomiota palvelimellasi.
-        wrapstodon: Tarjoa paikallisille käyttäjille mahdollisuus luoda leikkisä koonti heidän Mastodonin käytöstään vuoden aikana. Tämä ominaisuus on saatavilla vuosittain 10.–⁠31. joulukuuta, ja sitä tarjotaan käyttäjille, jotka ovat laatineet ainakin yhden julkisen tai vaihvihkaa julkisen julkaisun ja käyttäneet ainakin yhtä aihetunnistetta vuoden aikana.
       form_challenge:
         current_password: Olet menossa suojatulle alueelle
       imports:
@@ -329,7 +328,6 @@ fi:
         thumbnail_description: Pikkukuvan tekstivastine
         trendable_by_default: Salli trendit ilman ennakkotarkastusta
         trends: Ota trendit käyttöön
-        wrapstodon: Ota Wrapstodon käyttöön
       form_email_subscriptions_confirmation:
         agreement_email_volume: Ymmärrän, että tämän ominaisuuden käyttöönotto voi kasvattaa palvelimelta lähetettävän sähköpostin määrää merkittävästi ja että olen yksin vastuussa siitä aiheutuvista kustannuksista.
         agreement_privacy_and_terms: Olen päivittänyt tietosuojakäytännön ja käyttöehdot.

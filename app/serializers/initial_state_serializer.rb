@@ -37,7 +37,6 @@ class InitialStateSerializer < ActiveModel::Serializer
       store[:display_own_boosts] = object_account_user.setting_display_own_boosts
       store[:display_own_posts] = object_account_user.setting_display_own_posts
       store[:show_stats_in_feed] = object_account_user.settings['web.show_stats_in_feed']
-      store[:wrapstodon] = wrapstodon
     else
       store[:auto_play_gif] = Setting.auto_play_gif
       store[:display_media] = Setting.display_media
@@ -100,16 +99,6 @@ class InitialStateSerializer < ActiveModel::Serializer
   end
 
   private
-
-  def wrapstodon
-    current_campaign = AnnualReport.current_campaign
-    return if current_campaign.blank?
-
-    {
-      year: current_campaign,
-      state: AnnualReport.new(object.current_account, current_campaign).state,
-    }
-  end
 
   def default_meta_store
     {

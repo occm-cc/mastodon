@@ -110,7 +110,6 @@ gd:
         thumbnail_description: Tuairisgeul an deilbh a chuidicheas an fheadhainn air a bheil cion-lèirsinne le tuigsinn a shusbaint.
         trendable_by_default: Geàrr leum thar lèirmheas a làimh na susbainte a’ treandadh. Gabhaidh nithean fa leth a thoirt far nan treandaichean fhathast an uairsin.
         trends: Seallaidh na treandaichean na postaichean, tagaichean hais is naidheachdan a tha fèill mhòr orra air an fhrithealaiche agad.
-        wrapstodon: Tairg gintinn geàrr-chunntais àbhaich air mar a chleachd iad Mastodon rè a’ bhliadhna dhan luchd-cleachdaidh ionadail. Bidh an gleus seo ri fhaighinn eadar an 10mh is 31mh dhen Dùbhlachd gach bliadhna ’s thèid a thairgsinn dhan luchd-cleachdaidh a rinn co-dhiù aon post poblach no sàmhach ’s a chleachd co-dhiù aon taga hais rè a’ bhliadhna.
       form_challenge:
         current_password: Tha thu a’ tighinn a-steach gu raon tèarainte
       imports:
@@ -329,7 +328,6 @@ gd:
         thumbnail_description: Roghainn teacsa na dealbhaige
         trendable_by_default: Ceadaich treandaichean gun lèirmheas ro làimh
         trends: Cuir na treandaichean an comas
-        wrapstodon: Cuir Wrapstodon an comas
       form_email_subscriptions_confirmation:
         agreement_email_volume: Tha mi a’ tuigsinn ma chuireas mi an comas an gleus seo, gur urrainn dha sin cur gu mòr ri meud nam post-d a thèid a chur on fhrithealaiche seo agus gu bheil cosgais sam bith a dh’èireas ’na lùib an urra rium fhìn.
         agreement_privacy_and_terms: Tha mi air a’ phoileasaidh phrìobhaideachd ’s teirmichean na seirbheise ùrachadh.

@@ -118,7 +118,6 @@ is:
         thumbnail_description: Lýsing á myndinni sem hjálpar sjónskertu fólki að skilja efni hennar.
         trendable_by_default: Sleppa handvirkri yfirferð á vinsælu efni. Áfram verður hægt að fjarlægja stök atriði úr vinsældarlistum.
         trends: Vinsældir sýna hvaða færslur, myllumerki og fréttasögur séu í umræðunni á netþjóninum þínum.
-        wrapstodon: Býður notendum á netþjóninum upp á skemmtilega samantekt um notkun þeirra á Mastodon á árinu sem er að líða. Þessi eiginleiki er í boði á milli 10. og 31. desember ár hvert og býðst þeim notendum sem hafa gert að minnsta kosti eina opinbera eða hljóðlega opinbera færslu og notað a. m. k. eitt myllumerki á árinu.
       form_challenge:
         current_password: Þú ert að fara inn á öryggissvæði
       imports:
@@ -347,7 +346,6 @@ is:
         thumbnail_description: Hjálpartexti smámynda
         trendable_by_default: Leyfa vinsælt efni án undanfarandi yfirferðar
         trends: Virkja vinsælt
-        wrapstodon: Virkja Ársuppgjörið
       form_email_subscriptions_confirmation:
         agreement_email_volume: Ég skil að þessi eiginleiki gæti valdið mikilli aukningu á þeim fjölda tölvupóstskilaboða sem send verða frá netþjóninum og að ég beri alfarið ábyrgð á þeim aukna kostnaði sem af þessu gæti hlotist.
         agreement_privacy_and_terms: Ég hef uppfært stefnur varðandi meðferð persónuupplýsinga og þjónustuskilmála.
