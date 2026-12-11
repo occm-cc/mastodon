@@ -79,7 +79,7 @@ export const ColumnsArea: React.FC<{
   }
 
   return (
-    <main
+    <div
       ref={ref}
       className={multiColClasses.root}
       data-collapsed={isSidebarCollapsed}
@@ -95,9 +95,11 @@ export const ColumnsArea: React.FC<{
           shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         />
       </div>
-      {multiColScrollSensor.sensor}
       <ComposeButton />
-      <MultiColumnContent>{children}</MultiColumnContent>
-    </main>
+      <main className={multiColClasses.main}>
+        {multiColScrollSensor.sensor}
+        <MultiColumnContent>{children}</MultiColumnContent>
+      </main>
+    </div>
   );
 };
