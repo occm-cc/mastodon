@@ -44,6 +44,7 @@ module Status::SearchConcern
       properties << 'sensitive' if sensitive?
       properties << 'reply' if reply?
       properties << 'quote' if with_quote?
+      properties << 'unlisted' if local? && unlisted_visibility?
     end
   end
 end

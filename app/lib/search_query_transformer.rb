@@ -16,6 +16,9 @@ class SearchQueryTransformer < Parslet::Transform
   class QueryError < StandardError; end
 
   class Query
+    # Elasticsearch's default index.max_terms_count per terms filter.
+    MAX_TERMS = 65_536
+
     def initialize(clauses, options = {})
       raise ArgumentError if options[:current_account].nil?
 
@@ -79,35 +82,23 @@ class SearchQueryTransformer < Parslet::Transform
     end
 
     def default_filter
-      {
-        bool: {
-          should: [
-            {
-              term: {
-                _index: PublicStatusesIndex.index_name,
-              },
-            },
-            {
-              bool: {
-                must: [
-                  {
-                    term: {
-                      _index: StatusesIndex.index_name,
-                    },
-                  },
-                  {
-                    term: {
-                      searchable_by: @options[:current_account].id,
-                    },
-                  },
-                ],
-              },
-            },
-          ],
+      account = @options.fetch(:current_account)
+      audiences = [
+        { term: { _index: { value: PublicStatusesIndex.index_name, _name: 'public' } } },
+        { term: { searchable_by: { value: account.id, _name: 'library' } } },
+      ]
 
-          minimum_should_match: 1,
-        },
-      }
+      audiences << local_mutual_filter(account) if account.local? && !%w(public library).include?(@flags['in'])
+
+      { bool: { should: audiences.compact, minimum_should_match: 1 } }
+    end
+
+    def local_mutual_filter(account)
+      mutual_ids = account.followers.local.where(id: account.active_relationships.select(:target_account_id)).reorder(nil).pluck(:id)
+      return if mutual_ids.empty?
+
+      authors = mutual_ids.each_slice(MAX_TERMS).map { |ids| { terms: { account_id: ids } } }
+      { bool: { _name: 'local_mutual', filter: { term: { properties: 'unlisted' } }, should: authors, minimum_should_match: 1 } }
     end
   end
 
