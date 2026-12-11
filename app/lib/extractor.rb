@@ -38,7 +38,9 @@ module Extractor
     UTS58.remove_overlapping_entities(entities)
   end
 
-  def extract_hashtags(text)
+  def extract_hashtags(text, content_type: nil)
+    return AdvancedTextFormatter.new(text, content_type: content_type).hashtags if text.present? && AdvancedTextFormatter::CONTENT_TYPES.include?(content_type)
+
     hashtags = []
     extract_hashtags_with_indices(text) { |hashtag, _, _| hashtags << hashtag }
     hashtags

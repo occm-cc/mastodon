@@ -11,6 +11,8 @@ class PostStatusService < BaseService
   # If the job is not executed within this timeframe, it will lose its arguments
   EMAIL_DISTRIBUTION_TTL = 1.hour.to_i
 
+  PUBLIC_POST_HASHTAGS = %w(커뮤홍보 홍보).freeze
+
   class UnexpectedMentionsError < StandardError
     attr_reader :accounts
 
@@ -95,17 +97,33 @@ class PostStatusService < BaseService
   def preprocess_attributes!
     @sensitive    = explicit_sensitive.nil? ? (@account.user&.setting_default_sensitive || @options[:spoiler_text].present?) : explicit_sensitive
     @text         = @options.delete(:spoiler_text) if @text.blank? && @options[:spoiler_text].present? && @quoted_status.blank?
-    @visibility   = @options[:visibility] || @account.user&.setting_default_privacy
-    @visibility   = :unlisted if @visibility&.to_sym == :public && @account.silenced?
+    @scheduled_at = @options[:scheduled_at]&.to_datetime
+    @scheduled_at = nil if scheduled_in_the_past?
+    @visibility   = posting_visibility
     @visibility   = :private if @quoted_status&.private_visibility? && %i(public unlisted).include?(@visibility&.to_sym)
     if @account.protected_account? && %i(public unlisted).include?(@visibility&.to_sym)
       @visibility_before_protection = Status.visibilities.fetch(@visibility.to_s)
       @visibility = :private
     end
-    @scheduled_at = @options[:scheduled_at]&.to_datetime
-    @scheduled_at = nil if scheduled_in_the_past?
   rescue ArgumentError
     raise ActiveRecord::RecordInvalid
+  end
+
+  def posting_visibility
+    visibility = @options[:visibility] || @account.user&.setting_default_privacy || (@account.locked? ? :private : :public)
+    return visibility unless visibility.to_s == 'public'
+    return :unlisted if @account.silenced?
+    return :public if @account.local? && @account.username.casecmp?('notice')
+
+    # Keep the requested audience on the reservation. Its text can change before publication.
+    return :public if scheduled?
+
+    hashtags = Extractor.extract_hashtags(@text, content_type: content_type)
+    hashtags.any? { |tag| PUBLIC_POST_HASHTAGS.include?(Tag.normalize_value_for(:name, tag)) } ? :public : :unlisted
+  end
+
+  def content_type
+    @options[:content_type].presence || @account.user&.setting_default_content_type
   end
 
   def process_status!
@@ -312,7 +330,7 @@ class PostStatusService < BaseService
       poll_attributes: poll_attributes,
       sensitive: @sensitive,
       spoiler_text: @options[:spoiler_text] || '',
-      content_type: @options[:content_type].presence || @account.user&.setting_default_content_type,
+      content_type: content_type,
       visibility: @visibility,
       visibility_before_protection: @visibility_before_protection,
       language: valid_locale_cascade(@options[:language], @account.user&.preferred_posting_language, I18n.default_locale),

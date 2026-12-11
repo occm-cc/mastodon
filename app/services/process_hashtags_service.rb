@@ -4,7 +4,7 @@ class ProcessHashtagsService < BaseService
   def call(status, raw_tags = [])
     @status        = status
     @account       = status.account
-    @raw_tags      = status.local? ? Extractor.extract_hashtags(status.text) : raw_tags
+    @raw_tags      = status.local? ? Extractor.extract_hashtags(status.text, content_type: status.content_type) : raw_tags
     @previous_tags = status.tags.to_a
     @current_tags  = []
 

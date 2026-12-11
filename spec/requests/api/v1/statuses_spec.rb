@@ -205,7 +205,7 @@ RSpec.describe '/api/v1/statuses' do
         context "when a protected account requests #{requested_visibility} visibility" do
           let(:params) do
             {
-              status: 'Protected post',
+              status: 'Protected post #홍보',
               visibility: requested_visibility,
             }
           end
