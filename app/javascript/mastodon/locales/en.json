@@ -504,6 +504,7 @@
   "compose.counter": "{current, number}/{max, number}",
   "compose.discoverable": "Hide from search results",
   "compose.discoverable.hint": "Also applies to discovery feeds",
+  "compose.discoverable.unlisted_hint": "Unlisted posts stay out of discovery feeds. People on this server who follow you and whom you follow can still search them.",
   "compose.error.blank_post": "Post can't be blank.",
   "compose.expand": "Expand composer",
   "compose.hints.empty": "Post can't be blank",

@@ -29,8 +29,8 @@ class StatusesSearchService < BaseService
   private
 
   def status_search_results
-    request             = parsed_query.request
-    results             = elastic_stoplight_wrapper.run { request.timeout(ES_QUERY_TIMEOUT).collapse(field: :id).order(id: { order: :desc }).limit(@limit).offset(@offset).objects.compact }
+    request             = parsed_query.request.timeout(ES_QUERY_TIMEOUT).collapse(field: :id).order(id: { order: :desc }).limit(@limit).offset(@offset)
+    results             = elastic_stoplight_wrapper.run { load_searchable_statuses(request) }
     account_ids         = results.map(&:account_id)
     account_domains     = results.map(&:account_domain)
 
@@ -39,6 +39,19 @@ class StatusesSearchService < BaseService
     results.reject { |status| StatusFilter.new(status, @account).filtered? }
   rescue Stoplight::Error::RedLight, Faraday::ConnectionFailed, Parslet::ParseFailed, Errno::ENETUNREACH, OpenSSL::SSL::SSLError, Elastic::Transport::Transport::Error
     []
+  end
+
+  def load_searchable_statuses(request)
+    request.hits.zip(request.objects).filter_map do |hit, status|
+      next unless status
+
+      # A queued index update may still describe an older visibility.
+      audiences = hit.fetch('matched_queries', [])
+      next status if audiences.include?('library')
+      next status if audiences.include?('public') && status.public_visibility? && status.account.indexable?
+
+      status if audiences.include?('local_mutual') && status.unlisted_visibility?
+    end
   end
 
   def parsed_query

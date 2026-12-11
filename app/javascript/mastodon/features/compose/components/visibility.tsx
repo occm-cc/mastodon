@@ -185,8 +185,8 @@ const ComposeVisibilityMenu: React.FC = () => {
           keepMenuOpenOnClick
           description={
             <FormattedMessage
-              id='compose.discoverable.hint'
-              defaultMessage='Also applies to discovery feeds'
+              id='compose.discoverable.unlisted_hint'
+              defaultMessage='Unlisted posts stay out of discovery feeds. People on this server who follow you and whom you follow can still search them.'
             />
           }
         >

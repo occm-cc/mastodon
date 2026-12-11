@@ -52,6 +52,7 @@ class AccountProtectionWorker
       remove_reblogs!(statuses)
       remember_and_privatize_statuses!(statuses)
       clear_status_caches!(statuses)
+      Chewy.strategy.current.update(StatusesIndex, statuses.map(&:id)) if Chewy.enabled?
 
       statuses.each do |status|
         remove_from_non_follower_tag_feeds!(status)
@@ -87,6 +88,7 @@ class AccountProtectionWorker
         end
 
         clear_status_caches!(statuses)
+        Chewy.strategy.current.update(StatusesIndex, statuses.map(&:id)) if Chewy.enabled?
       end
   end
 
