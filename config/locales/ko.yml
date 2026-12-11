@@ -953,7 +953,6 @@ ko:
         public_timelines: 공개 타임라인
         title: 발견하기
         trends: 유행
-        wrapstodon: 랩스토돈
       domain_blocks:
         all: 모두에게
         disabled: 아무에게도 안 함
@@ -2321,6 +2320,3 @@ ko:
     not_enabled: 아직 WebAuthn을 활성화 하지 않았습니다.
     not_supported: 이 브라우저는 보안 키를 지원하지 않습니다
     registered_on: "%{date}에 등록됨"
-  wrapstodon:
-    description: "%{name} 님이 마스토돈을 어떻게 사용했는지 확인해봅시다!"
-    title: "%{name} 님의 %{year} 랩스토돈"

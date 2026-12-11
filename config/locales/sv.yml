@@ -1253,7 +1253,6 @@ sv:
         public_timelines: Offentliga tidslinjer
         title: Upptäck
         trends: Trender
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Till alla
         disabled: För ingen
@@ -2736,6 +2735,3 @@ sv:
     not_enabled: Du har inte aktiverat WebAuthn än
     not_supported: Denna webbläsare stöder inte säkerhetsnycklar
     registered_on: Registrerad den %{date}
-  wrapstodon:
-    description: Se hur %{name} använde Mastodon i år!
-    title: Wrapstodon %{year} för %{name}

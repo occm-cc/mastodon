@@ -110,7 +110,6 @@ nn:
         thumbnail_description: Ei biletskildring som hjelper svaksynte å forstå innhaldet.
         trendable_by_default: Hopp over manuell gjennomgang av populært innhald. Enkeltståande innlegg kan fjernast frå trendar i etterkant.
         trends: Trendar viser kva for nokre innlegg, emneknaggar og nyheiter som er populære på tenaren.
-        wrapstodon: Gje lokale brukarar høve til å få ei leiken oppsummering av korleis dei har brukt Mastodon gjennom året. Denne funksjonen er tilgjengeleg mellom 10. og 31. desember kvart år for brukarar som har skrive minst eitt offentleg eller stille offentleg innlegg og har brukt minst ein merkelapp i løpet av året.
       form_challenge:
         current_password: Du går inn i eit trygt område
       imports:
@@ -315,7 +314,6 @@ nn:
         thumbnail_description: Alternativ tekst for miniatyrbilete
         trendable_by_default: Tillat trendar utan gjennomgang på førehand
         trends: Aktiver trendar
-        wrapstodon: Skru på Mastodon-året
       form_email_subscriptions_confirmation:
         agreement_email_volume: Eg forstår at viss eg skrur på denne funksjonen, kan det auka talet på epostutsendingar frå denne tenaren monaleg, og at eg er ansvarleg for alle ekstra kostnader.
         agreement_privacy_and_terms: Eg har oppdatert personvernreglane og bruksvilkåra.

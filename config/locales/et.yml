@@ -1064,7 +1064,6 @@ et:
         public_timelines: Avalikud ajajooned
         title: Avastamine
         trends: Trendid
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Kõigile
         disabled: Mitte kellelegi
@@ -2503,6 +2502,3 @@ et:
     not_enabled: Veebiautentimine pole sisse lülitatud
     not_supported: See veebilehitseja ei toeta turvavõtmeid
     registered_on: Registreeritud %{date}
-  wrapstodon:
-    description: Vaata, kuidas %{name} kasutas Mastodoni see aasta!
-    title: "%{year}. aasta Mastodoni kokkuvõte: %{name}"

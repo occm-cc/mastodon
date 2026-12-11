@@ -115,7 +115,6 @@ cy:
         thumbnail_description: Disgrifiad o'r ddelwedd i helpu pobl â nam ar eu golwg i ddeall ei chynnwys.
         trendable_by_default: Hepgor adolygiad llaw o gynnwys sy'n tueddu. Gall eitemau unigol gael eu tynnu o dueddiadau o hyd ar ôl y ffaith.
         trends: Mae pynciau llosg yn dangos y postiadau, hashnodau, a newyddion sy'n denu sylw ar eich gweinydd.
-        wrapstodon: Cynigiwch i ddefnyddwyr lleol greu crynodeb chwareus o'u defnydd o Mastodon yn ystod y flwyddyn. Mae'r nodwedd hon ar gael rhwng y 10fed a'r 31ain o Ragfyr bob blwyddyn, ac mae'n cael ei gynig i ddefnyddwyr a wnaeth o leiaf un postiad Cyhoeddus neu Gyhoeddus Tawel ac sydd wedi defnyddio o leiaf un hashnod o fewn y flwyddyn.
       form_challenge:
         current_password: Rydych chi'n mynd i mewn i ardal ddiogel
       imports:
@@ -339,7 +338,6 @@ cy:
         thumbnail_description: Testun amgen llun bach
         trendable_by_default: Caniatáu pynciau llosg heb adolygiad
         trends: Galluogi pynciau llosg
-        wrapstodon: Galluogi Wrapstodon
       form_email_subscriptions_confirmation:
         agreement_email_volume: Rwy'n deall y gall galluogi'r nodwedd hon gynyddu'n sylweddol nifer yr e-byst sy'n cael eu hanfon gan y gweinydd ac mai fi yn unig sy'n gyfrifol am unrhyw gostau ychwanegol.
         agreement_privacy_and_terms: Rwyf wedi diweddaru'r Polisi Preifatrwydd a Thelerau Gwasanaeth.

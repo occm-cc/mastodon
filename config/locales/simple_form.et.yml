@@ -110,7 +110,6 @@ et:
         thumbnail_description: Pildi selgitus, mis aitab nägemispuudega inimestel aru saada pildi sisust.
         trendable_by_default: Populaarse sisu ülevaatuse vahele jätmine. Pärast seda on siiski võimalik üksikuid üksusi trendidest eemaldada.
         trends: Trendid näitavad, millised postitused, teemaviited ja uudislood koguvad sinu serveris tähelepanu.
-        wrapstodon: Paku kohalikele kasutajatele võimalust luua nende Mastodoni kasutamise aastast mänguline kokkuvõte. See võimalus on saadaval igal aastal 10. ja 31. detsembri vahel ja seda pakutakse kasutajatele, kes tegid vähemalt ühe avaliku või vaikse avaliku postituse ja kes kasutas aasta jooksul vähemalt ühte teemaviidet.
       form_challenge:
         current_password: Sisened turvalisse alasse
       imports:
@@ -322,7 +321,6 @@ et:
         thumbnail_description: Pisipildi selgitustekst
         trendable_by_default: Luba trendid eelneva ülevaatuseta
         trends: Luba trendid
-        wrapstodon: Luba Wrapstodon
       form_email_subscriptions_confirmation:
         agreement_email_volume: Ma mõistan, et selle funktsiooni aktiveerimine võib märkimisväärselt suurendada serverist saadetavate e-kirjade mahtu ning et vastutan tekkivate kulude eest täielikult ise.
         agreement_privacy_and_terms: Olen uuendanud privaatsuspoliitikat ja kasutustingimusi.

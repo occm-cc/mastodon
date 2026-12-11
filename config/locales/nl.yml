@@ -1253,7 +1253,6 @@ nl:
         public_timelines: Openbare tijdlijnen
         title: Ontdekken
         trends: Trends
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Aan iedereen
         disabled: Aan niemand
@@ -2736,6 +2735,3 @@ nl:
     not_enabled: Je hebt WebAuthn nog niet ingeschakeld
     not_supported: Deze browser ondersteunt geen beveiligingssleutels
     registered_on: Geregistreerd op %{date}
-  wrapstodon:
-    description: Bekijk hoe %{name} dit jaar Mastodon heeft gebruikt!
-    title: Wrapstodon %{year} voor %{name}

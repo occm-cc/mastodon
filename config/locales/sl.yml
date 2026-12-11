@@ -842,7 +842,6 @@ sl:
         public_timelines: Javne časovnice
         title: Razkrivanje
         trends: Trendi
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Vsem
         disabled: Nikomur
@@ -2139,6 +2138,3 @@ sl:
     not_enabled: Niste še omogočili WebAuthn
     not_supported: Ta brskalnik ne podpira varnostnih ključev
     registered_on: Datum registracije %{date}
-  wrapstodon:
-    description: Oglejte si, kako je %{name} letos uporabljal/a Mastodon!
-    title: Wrapstodon %{year} za %{name}

@@ -1276,7 +1276,6 @@ pl:
         public_timelines: Publiczne osie czasu
         title: Odkrywanie
         trends: Trendy
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Każdemu
         disabled: Nikomu
@@ -2839,6 +2838,3 @@ pl:
     not_enabled: Nie włączyłeś WebAuthn
     not_supported: Twoja przeglądarka nie obsługuje kluczy bezpieczeństwa
     registered_on: Zarejestrowano %{date}
-  wrapstodon:
-    description: Zobacz, jak %{name} korzystał(a) z Mastodona w tym roku!
-    title: Wrapstodon %{year} dla %{name}

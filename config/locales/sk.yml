@@ -1247,7 +1247,6 @@ sk:
         public_timelines: Verejné časové osi
         title: Objavovanie
         trends: Trendy
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Všetkým
         disabled: Nikomu
@@ -2801,6 +2800,3 @@ sk:
     not_enabled: WebAuthn zatiaľ nemáte zapnuté
     not_supported: Tento prehliadač nepodporuje bezpečnostné kľúče
     registered_on: 'Registrácia: %{date}'
-  wrapstodon:
-    description: Pozrite sa, ako %{name} tento rok používal Mastodon!
-    title: Wrapstodon %{year} pre %{name}

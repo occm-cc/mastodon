@@ -1151,7 +1151,6 @@ fi:
         public_timelines: Julkiset aikajanat
         title: Löydettävyys
         trends: Trendit
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Kaikille
         disabled: Ei kellekään
@@ -2602,6 +2601,3 @@ fi:
     not_enabled: Et ole vielä ottanut WebAuthn-ohjelmaa käyttöön
     not_supported: Tämä selain ei tue suojausavaimia
     registered_on: Rekisteröity %{date}
-  wrapstodon:
-    description: Katso, kuinka %{name} käytti Mastodonia tänä vuonna!
-    title: Käyttäjän %{name} Wrapstodon vuodelle %{year}

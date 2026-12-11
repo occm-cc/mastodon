@@ -1235,7 +1235,6 @@ vi:
         public_timelines: Bảng tin
         title: Khám phá
         trends: Xu hướng
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Tới mọi người
         disabled: Không ai
@@ -2678,6 +2677,3 @@ vi:
     not_enabled: Bạn chưa kích hoạt WebAuthn
     not_supported: Trình duyệt của bạn không hỗ trợ khóa bảo mật
     registered_on: Đăng ký vào %{date}
-  wrapstodon:
-    description: Xem năm nay %{name} đã dùng Mastodon như thế nào!
-    title: Wrapstodon %{year} cho %{name}

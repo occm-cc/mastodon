@@ -847,7 +847,6 @@ fo:
         public_timelines: Almennar tíðarlinjur
         title: Uppdaging
         trends: Rák
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Til øll
         disabled: Til ongan
@@ -2110,6 +2109,3 @@ fo:
     not_enabled: Tú hevur ikki gjørt WebAuthn virkið enn
     not_supported: Hesin kagin stuðlar ikki uppundir trygdarlyklar
     registered_on: Skrásett %{date}
-  wrapstodon:
-    description: Sí hvussu %{name} brúkti Mastodon í ár!
-    title: Wrapstodon %{year} fyri %{name}

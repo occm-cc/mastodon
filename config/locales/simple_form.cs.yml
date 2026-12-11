@@ -111,7 +111,6 @@ cs:
         thumbnail_description: Popis obrázku, který pomůže lidem se zrakovým postižením pochopit jeho obsah.
         trendable_by_default: Přeskočit manuální kontrolu populárního obsahu. Jednotlivé položky mohou být odstraněny z trendů později.
         trends: Trendy zobrazují, které příspěvky, hashtagy a zprávy získávají na serveru pozornost.
-        wrapstodon: Nabídněte místním uživatelům možnost vygenerovat hravé shrnutí jejich používání Mastodonu během roku. Tato funkce je dostupná od 10. do 31. prosince každého roku a je nabízena uživatelům, kteří během roku vytvořili alespoň jeden veřejný nebo tichý příspěvek a použili alespoň jeden hashtag.
       form_challenge:
         current_password: Vstupujete do zabezpečeného prostoru
       imports:
@@ -323,7 +322,6 @@ cs:
         thumbnail_description: Popisný text náhledu
         trendable_by_default: Povolit trendy bez předchozí revize
         trends: Povolit trendy
-        wrapstodon: Povolit Wrapstodon
       form_email_subscriptions_confirmation:
         agreement_email_volume: Chápu, že povolením této funkce se může výrazně zvýšit objem e-mailů odesílaných ze serveru a že jsem výhradně zodpovědný za jakékoliv vynaložené náklady.
         agreement_privacy_and_terms: Aktualizovali jsme Zásady ochrany osobních údajů a Smluvní podmínky.

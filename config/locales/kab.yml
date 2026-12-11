@@ -527,7 +527,6 @@ kab:
         profile_directory: Akaram n imaɣnuten
         title: Asnirem
         trends: Ayen mucaɛen
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: I medden akk
         disabled: Ɣef ula yiwen
@@ -1232,6 +1231,3 @@ kab:
     delete: Kkes
     nickname: Meffer isem
     registered_on: Ijerred ass n %{date}
-  wrapstodon:
-    description: Wali amek i yesseqdec %{name} Mastodon aseggas-a!
-    title: Wrapstodon %{year} i %{name}

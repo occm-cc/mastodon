@@ -1,7 +1,6 @@
 import type {
   ApiAccountRelationshipSeveranceEventJSON,
   ApiAccountWarningJSON,
-  ApiAnnualReportEventJSON,
   BaseNotificationGroupJSON,
   ApiNotificationGroupJSON,
   ApiNotificationJSON,
@@ -76,11 +75,6 @@ export interface NotificationGroupSeveredRelationships extends BaseNotification<
   event: AccountRelationshipSeveranceEvent;
 }
 
-type AnnualReportEvent = ApiAnnualReportEventJSON;
-export interface NotificationGroupAnnualReport extends BaseNotification<'annual_report'> {
-  annualReport: AnnualReportEvent;
-}
-
 interface Report extends Omit<ApiReportJSON, 'target_account'> {
   targetAccountId: string;
 }
@@ -113,7 +107,6 @@ export type NotificationGroup =
   | NotificationGroupSeveredRelationships
   | NotificationGroupAdminSignUp
   | NotificationGroupAdminReport
-  | NotificationGroupAnnualReport
   | NotificationGroupAddedToCollection
   | NotificationGroupCollectionUpdate;
 
@@ -138,12 +131,6 @@ function createAccountWarningFromJSON(
 function createAccountRelationshipSeveranceEventFromJSON(
   eventJson: ApiAccountRelationshipSeveranceEventJSON,
 ): AccountRelationshipSeveranceEvent {
-  return eventJson;
-}
-
-function createAnnualReportEventFromJSON(
-  eventJson: ApiAnnualReportEventJSON,
-): AnnualReportEvent {
   return eventJson;
 }
 
@@ -191,15 +178,6 @@ export function createNotificationGroupFromJSON(
         ...groupWithoutModerationWarning,
         partial: false,
         moderationWarning: createAccountWarningFromJSON(moderation_warning),
-        sampleAccountIds,
-      };
-    }
-    case 'annual_report': {
-      const { annual_report, ...groupWithoutAnnualReport } = group;
-      return {
-        ...groupWithoutAnnualReport,
-        partial: false,
-        annualReport: createAnnualReportEventFromJSON(annual_report),
         sampleAccountIds,
       };
     }

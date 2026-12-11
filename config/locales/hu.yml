@@ -1253,7 +1253,6 @@ hu:
         public_timelines: Nyilvános idővonalak
         title: Felfedezés
         trends: Trendek
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Mindenkinek
         disabled: Senkinek
@@ -2736,6 +2735,3 @@ hu:
     not_enabled: Még nem engedélyezted a WebAuthn-t
     not_supported: Ez a böngésző nem támogatja a biztonsági kulcsokat
     registered_on: 'Regisztráció ekkor: %{date}'
-  wrapstodon:
-    description: Nézd meg, hogy %{name} hogyan használta a Mastodont az éven!
-    title: Wrapstodon %{year} – %{name}

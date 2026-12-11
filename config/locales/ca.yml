@@ -882,7 +882,6 @@ ca:
         public_timelines: Línies de temps públiques
         title: Descobriment
         trends: Tendències
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Per a tothom
         disabled: Per a ningú
@@ -2131,6 +2130,3 @@ ca:
     not_enabled: Encara no has activat WebAuthn
     not_supported: Aquest navegador no suporta claus de seguretat
     registered_on: Registrat en %{date}
-  wrapstodon:
-    description: Mira com %{name} ha fet servir Mastodon enguany.
-    title: Wrapstodon %{year} per a %{name}

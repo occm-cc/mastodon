@@ -1235,7 +1235,6 @@ zh-CN:
         public_timelines: 公共时间线
         title: 发现
         trends: 热门
-        wrapstodon: Wrapstodon 年度回顾
       domain_blocks:
         all: 对每个人
         disabled: 不对任何人
@@ -2678,6 +2677,3 @@ zh-CN:
     not_enabled: 你尚未启用WebAuthn
     not_supported: 此浏览器不支持安全密钥
     registered_on: 注册于 %{date}
-  wrapstodon:
-    description: 来看看%{name}今年是怎么使用Mastodon的！
-    title: "%{name}的%{year}年Wrapstodon年度回顾"

@@ -118,7 +118,6 @@ pl:
         thumbnail_description: Opis obrazu, który pomoże osobom z uszkodzeniem narządu wzroku zrozumieć jego treść.
         trendable_by_default: Pomiń ręczny przegląd treści trendów. Pojedyncze elementy nadal mogą być usuwane z trendów po fakcie.
         trends: Tendencje pokazują, które posty, hasztagi i newsy zyskują popularność na Twoim serwerze.
-        wrapstodon: Zaproponuj lokalnym użytkownikom wygenerowanie żartobliwego podsumowania ich aktywności na Mastodonie w danym roku. Funkcja jest dostępna między 10 a 31 grudnia każdego roku i jest oferowana użytkownikom, którzy w ciągu roku opublikowali co najmniej jeden post publiczny lub cichy publiczny oraz użyli co najmniej jednego hasztagu.
       form_challenge:
         current_password: Wchodzisz w strefę bezpieczną
       imports:
@@ -349,7 +348,6 @@ pl:
         thumbnail_description: Tekst alternatywny miniatury
         trendable_by_default: Zezwalaj na trendy bez wcześniejszego przeglądu
         trends: Włącz trendy
-        wrapstodon: Włącz Wrapstodon
       form_email_subscriptions_confirmation:
         agreement_email_volume: Rozumiem, że włączenie tej funkcji może znacząco zwiększyć liczbę e-maili wysyłanych z serwera i że ponoszę wyłączną odpowiedzialność za wszelkie powstałe koszty.
         agreement_privacy_and_terms: Zaktualizowałem politykę prywatności oraz regulamin serwera.

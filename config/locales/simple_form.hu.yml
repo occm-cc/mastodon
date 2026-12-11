@@ -118,7 +118,6 @@ hu:
         thumbnail_description: A kép leírása a látássérültek számára, hogy jobban megértsék a tartalmát.
         trendable_by_default: Kézi felülvizsgálat kihagyása a felkapott tartalmaknál. Az egyes elemek utólag távolíthatók el a trendek közül.
         trends: A trendek azt mondják meg, hogy mely bejegyzések, hashtagek és hírbejegyzések felkapottak a kiszolgálódon.
-        wrapstodon: Kínáld fel a lehetőséget a helyi felhasználóknak, hogy egy vidám összefoglalóban összesíthessék a Mastodon használatukat az év folyamán. Ez a lehetőség minden évben december 10. és 31. között érhető el, azoknak, aki létrehoztak legalább egy nyilvános vagy csendes nyilvános bejegyzést és használtak legalább egy hashtaget az év folyamán.
       form_challenge:
         current_password: Beléptél egy biztonsági térben
       imports:
@@ -347,7 +346,6 @@ hu:
         thumbnail_description: Bélyegkép helyettesítő szövege
         trendable_by_default: Trendek engedélyezése előzetes ellenőrzés nélkül
         trends: Trendek engedélyezése
-        wrapstodon: Wrapstodon engedélyezése
       form_email_subscriptions_confirmation:
         agreement_email_volume: Megértettem, hogy a funkció bekapcsolása jelentősen növeli a kiszolgálóról küldött e-mailek mennyiségét, és a felmerülő költségekért kizárólag én vagyok a felelős.
         agreement_privacy_and_terms: Frissítettem az Adatvédelmi szabályzatot és a Felhasználási feltételeket.

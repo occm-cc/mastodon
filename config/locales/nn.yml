@@ -972,7 +972,6 @@ nn:
         public_timelines: Offentlege tidsliner
         title: Oppdaging
         trends: Populært
-        wrapstodon: Mastodon-året
       domain_blocks:
         all: Til alle
         disabled: Til ingen
@@ -2359,6 +2358,3 @@ nn:
     not_enabled: Du har ikke aktivert WebAuthn ennå
     not_supported: Denne nettleseren støtter ikke sikkerhetsnøkler
     registered_on: Registrert den %{date}
-  wrapstodon:
-    description: Sjå korleis %{name} brukte Mastodon i år!
-    title: Mastodon-året %{year} for %{name}

@@ -1100,7 +1100,6 @@ cs:
         public_timelines: Veřejné časové osy
         title: Objevování
         trends: Trendy
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Všem
         disabled: Nikomu
@@ -2573,6 +2572,3 @@ cs:
     not_enabled: Zatím jste nepovolili WebAuthn
     not_supported: Tento prohlížeč nepodporuje bezpečnostní klíče
     registered_on: Přidán %{date}
-  wrapstodon:
-    description: Podívejte se, jak %{name} používali Mastodon v tomto roce!
-    title: Wrapstodon %{year} pro %{name}

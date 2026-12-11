@@ -1271,7 +1271,6 @@ he:
         public_timelines: פידים פומביים
         title: תגליות
         trends: נושאים חמים
-        wrapstodon: סיכומודון
       domain_blocks:
         all: לכולם
         disabled: לאף אחד
@@ -2798,6 +2797,3 @@ he:
     not_enabled: לא אפשרת את WebAuthn עדיין
     not_supported: דפדפן זה לא תומך במפתחות אבטחה
     registered_on: נרשם ב %{date}
-  wrapstodon:
-    description: ראו איך %{name} השתמשו במסטודון השנה!
-    title: סיכומודון %{year} עבור %{name}

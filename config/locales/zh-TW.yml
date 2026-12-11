@@ -1239,7 +1239,6 @@ zh-TW:
         public_timelines: 公開時間軸
         title: 探索
         trends: 熱門趨勢
-        wrapstodon: Mastodon 年度回顧
       domain_blocks:
         all: 至任何人
         disabled: 至沒有人
@@ -2688,6 +2687,3 @@ zh-TW:
     not_enabled: 您尚未啟用 WebAuthn
     not_supported: 此瀏覽器並不支援安全金鑰
     registered_on: 註冊於 %{date}
-  wrapstodon:
-    description: 來瞧瞧 %{name} 今年是如何使用 Mastodon 吧！
-    title: "%{name} 的 %{year} Mastodon 年度回顧 (Wrapstodon)"

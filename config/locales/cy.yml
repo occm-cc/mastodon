@@ -1280,7 +1280,6 @@ cy:
         public_timelines: Ffrydiau cyhoeddus
         title: Darganfod
         trends: Tueddiadau
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: I bawb
         disabled: I neb
@@ -2914,6 +2913,3 @@ cy:
     not_enabled: Nid ydych wedi galluogi WebAuthn eto
     not_supported: Nid yw'r porwr hwn yn cynnal allweddi diogelwch
     registered_on: Cofrestrwyd ar %{date}
-  wrapstodon:
-    description: Gweler sut defnyddiodd %{name} Mastodon eleni!
-    title: Wrapstodon %{year} ar gyfer %{name}

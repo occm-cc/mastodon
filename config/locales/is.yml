@@ -1255,7 +1255,6 @@ is:
         public_timelines: Opinberar tímalínur
         title: Uppgötvun
         trends: Vinsælt
-        wrapstodon: Ársuppgjörið
       domain_blocks:
         all: Til allra
         disabled: Til engra
@@ -2740,6 +2739,3 @@ is:
     not_enabled: Þú hefur ennþá ekki virkjað WebAuthn
     not_supported: Þessi vafri styður ekki öryggislykla
     registered_on: Skráði sig %{date}
-  wrapstodon:
-    description: Sjáðu hvernig %{name} notaði Mastodon á árinu!
-    title: Ársuppgjörið %{year} fyrir %{name}

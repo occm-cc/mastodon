@@ -1262,7 +1262,6 @@ en:
         public_timelines: Public timelines
         title: Discovery
         trends: Trends
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: To everyone
         disabled: To no one
@@ -2784,6 +2783,3 @@ en:
     not_enabled: You haven't enabled WebAuthn yet
     not_supported: This browser doesn't support security keys
     registered_on: Registered on %{date}
-  wrapstodon:
-    description: See how %{name} used Mastodon this year!
-    title: Wrapstodon %{year} for %{name}

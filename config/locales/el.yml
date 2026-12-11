@@ -1189,7 +1189,6 @@ el:
         public_timelines: Δημόσιες ροές
         title: Ανακάλυψη
         trends: Τάσεις
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Για όλους
         disabled: Για κανέναν
@@ -2660,6 +2659,3 @@ el:
     not_enabled: Δεν έχεις ενεργοποιήσει το WebAuthn ακόμη
     not_supported: Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει κλειδιά ασφαλείας
     registered_on: Εγγραφή στις %{date}
-  wrapstodon:
-    description: Δείτε πώς ο/η %{name} χρησιμοποίησε το Mastodon φέτος!
-    title: Wrapstodon %{year} για %{name}

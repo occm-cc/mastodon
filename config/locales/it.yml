@@ -1253,7 +1253,6 @@ it:
         public_timelines: Timeline pubbliche
         title: Scopri
         trends: Tendenze
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: A tutti
         disabled: A nessuno
@@ -2736,6 +2735,3 @@ it:
     not_enabled: Non hai ancora abilitato WebAuthn
     not_supported: Questo browser non supporta le chiavi di sicurezza
     registered_on: Registrato il %{date}
-  wrapstodon:
-    description: Guarda come %{name} ha utilizzato Mastodon quest'anno!
-    title: Wrapstodon %{year} per %{name}

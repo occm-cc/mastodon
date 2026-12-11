@@ -160,8 +160,6 @@
   "alt_text_modal.change_thumbnail": "Cambiar de miniatura",
   "alt_text_modal.done": "Acabat",
   "announcement.announcement": "Anóncia",
-  "annual_report.summary.close": "Tampar",
-  "annual_report.summary.followers.new_followers": "{count, plural, one {{counter} seguidor novèl} other {{counter} seguidors novèls}}",
   "attachments_list.unprocessed": "(pas tractat)",
   "audio.hide": "Amagar àudio",
   "block_modal.show_less": "Ne veire mens",

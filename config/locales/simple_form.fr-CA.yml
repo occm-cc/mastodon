@@ -118,7 +118,6 @@ fr-CA:
         thumbnail_description: Une description de l'image pour aider les personnes ayant une déficience visuelle à comprendre son contenu.
         trendable_by_default: Ignorer l'examen manuel du contenu tendance. Des éléments individuels peuvent toujours être supprimés des tendances après coup.
         trends: Les tendances montrent quelles publications, hashtags et actualités sont en train de gagner en traction sur votre serveur.
-        wrapstodon: Offrez aux comptes locaux de générer un récapitulatif annuel de leur utilisation de Mastodon. Cette fonctionnalité est disponible chaque année du 10 au 31 décembre, et est accessible pour les comptes ayant publié au moins un message Public ou Public discret et utilisé au moins un hashtag dans l'année.
       form_challenge:
         current_password: Vous entrez une zone sécurisée
       imports:
@@ -347,7 +346,6 @@ fr-CA:
         thumbnail_description: Texte alternatif de la miniature
         trendable_by_default: Autoriser les tendances sans révision préalable
         trends: Activer les tendances
-        wrapstodon: Activer Wrapstodon
       form_email_subscriptions_confirmation:
         agreement_email_volume: Je comprends que l'activation de cette fonctionnalité peut augmenter considérablement le volume de courriels envoyés par le serveur et que je suis seul responsable des coûts encourus.
         agreement_privacy_and_terms: J'ai mis à jour la politique de confidentialité et les conditions d'utilisation.

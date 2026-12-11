@@ -1253,7 +1253,6 @@ es-AR:
         public_timelines: Cronologías públicas
         title: Descubrí
         trends: Tendencias
-        wrapstodon: MastodonAnual
       domain_blocks:
         all: A todos
         disabled: A nadie
@@ -2737,6 +2736,3 @@ es-AR:
     not_enabled: Todavía no habilitaste WebAuthn
     not_supported: Este navegador web no soporta llaves de seguridad
     registered_on: Registrado el %{date}
-  wrapstodon:
-    description: "¡Enterate cómo %{name} usó Mastodon este año!"
-    title: MastodonAnual %{year} para %{name}

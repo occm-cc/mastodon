@@ -275,7 +275,6 @@ ar:
         thumbnail: الصورة المصغرة للخادم
         trendable_by_default: السماح للوسوم بالظهور على المتداوَلة دون مراجعة مسبقة
         trends: تمكين المتداوَلة
-        wrapstodon: تمكين Wrapstodon
       interactions:
         must_be_follower: حظر الإشعارات القادمة من حسابات لا تتبعك
         must_be_following: حظر الإشعارات القادمة من الحسابات التي لا تتابعها

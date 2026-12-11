@@ -14,9 +14,6 @@ RSpec.describe 'Auth Passwords' do
     before do
       allow(Devise).to receive(:pam_authentication).and_return(false) # Avoid the "seamless external" path
 
-      # Disable wrapstodon to avoid redis calls that we don't want to stub
-      Setting.wrapstodon = false
-
       allow(redis).to receive(:publish)
     end
 

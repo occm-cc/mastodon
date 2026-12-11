@@ -1255,7 +1255,6 @@ es:
         public_timelines: Líneas de tiempo públicas
         title: Descubrimiento
         trends: Tendencias
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: A todos
         disabled: A nadie
@@ -2738,6 +2737,3 @@ es:
     not_enabled: Aún no has activado WebAuthn
     not_supported: Este navegador no soporta claves de seguridad
     registered_on: Registrado el %{date}
-  wrapstodon:
-    description: "¡Mira cómo %{name} ha usado Mastodon este año!"
-    title: Wrapstodon %{year} para %{name}

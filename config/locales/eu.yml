@@ -1217,7 +1217,6 @@ eu:
         public_timelines: Denbora-lerro publikoak
         title: Aurkitzea
         trends: Joerak
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Guztiei
         disabled: Inori ez
@@ -2691,6 +2690,3 @@ eu:
     not_enabled: Ez duzu WebAuthn gaitu oraindik
     not_supported: Nabigatzaile honek ez ditu segurtasun gakoak onartzen
     registered_on: "%{date}(e)an erregistratua"
-  wrapstodon:
-    description: Begira nola erabili duen Mastodon %{name}(e)k urte honetan!
-    title: "%{year}(e)ko Wrapstodona, %{name}(e)rentzat"

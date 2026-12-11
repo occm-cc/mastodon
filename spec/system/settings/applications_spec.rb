@@ -105,9 +105,6 @@ RSpec.describe 'Settings applications page' do
     let!(:access_token) { Fabricate(:accessible_access_token, application: application) }
 
     before do
-      # Disable wrapstodon to avoid redis calls that we don't want to stub
-      Setting.wrapstodon = false
-
       stub_redis_pipeline
     end
 

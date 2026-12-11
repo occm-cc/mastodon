@@ -1063,7 +1063,6 @@ fa:
         public_timelines: خط زمانی‌های عمومی
         title: کشف
         trends: پرطرفدارها
-        wrapstodon: خلاصهٔ ماستودون
       domain_blocks:
         all: برای همه
         disabled: برای هیچ‌کدام
@@ -2436,6 +2435,3 @@ fa:
     not_enabled: شما هنوز WebAuthn را فعال نکرده‌اید
     not_supported: این مرورگر از کلیدهای امنیتی پشتیبانی نمی‌کند
     registered_on: ثبت‌شده در %{date}
-  wrapstodon:
-    description: دیدن چگونگی استفادهٔ امسال %{name} از ماستودون
-    title: خلاصهٔ ماستودون %{year} برای %{name}

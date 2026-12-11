@@ -1253,7 +1253,6 @@ fr:
         public_timelines: Fils publics
         title: Découverte
         trends: Tendances
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: À tout le monde
         disabled: À personne
@@ -2736,6 +2735,3 @@ fr:
     not_enabled: Vous n'avez pas encore activé WebAuthn
     not_supported: Ce navigateur ne prend pas en charge les clés de sécurité
     registered_on: Inscrit le %{date}
-  wrapstodon:
-    description: Voir comment %{name} a utilisé Mastodon cette année !
-    title: Wrapstodon %{year} pour %{name}

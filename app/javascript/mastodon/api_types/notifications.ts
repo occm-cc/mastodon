@@ -22,7 +22,6 @@ export const allNotificationTypes: NotificationType[] = [
   'admin.report',
   'moderation_warning',
   'severed_relationships',
-  'annual_report',
   'added_to_collection',
   'collection_update',
 ];
@@ -45,7 +44,6 @@ export type NotificationType =
   | 'severed_relationships'
   | 'admin.sign_up'
   | 'admin.report'
-  | 'annual_report'
   | 'added_to_collection'
   | 'collection_update';
 
@@ -157,15 +155,6 @@ interface AccountRelationshipSeveranceNotificationJSON extends BaseNotificationJ
   event: ApiAccountRelationshipSeveranceEventJSON;
 }
 
-export interface ApiAnnualReportEventJSON {
-  year: string;
-}
-
-interface AnnualReportNotificationGroupJSON extends BaseNotificationGroupJSON {
-  type: 'annual_report';
-  annual_report: ApiAnnualReportEventJSON;
-}
-
 export type ApiNotificationJSON =
   | SimpleNotificationJSON
   | ReportNotificationJSON
@@ -181,7 +170,6 @@ export type ApiNotificationGroupJSON =
   | AccountRelationshipSeveranceNotificationGroupJSON
   | NotificationGroupWithStatusJSON
   | ModerationWarningNotificationGroupJSON
-  | AnnualReportNotificationGroupJSON
   | AddedToCollectionNotificationGroupJSON
   | CollectionUpdateNotificationGroupJSON;
 

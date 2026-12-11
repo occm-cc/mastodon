@@ -1253,7 +1253,6 @@ tr:
         public_timelines: Genel zaman çizelgeleri
         title: Keşfet
         trends: Öne çıkanlar
-        wrapstodon: Wrapstodon
       domain_blocks:
         all: Herkes için
         disabled: Hiç kimseye
@@ -2736,6 +2735,3 @@ tr:
     not_enabled: Henüz WebAuthn'u etkinleştirmediniz
     not_supported: Bu tarayıcı güvenlik anahtarlarını desteklemiyor
     registered_on: "%{date} tarihinde kaydoldu"
-  wrapstodon:
-    description: "%{name} kullanıcısının bu yıl Mastodon'u nasıl kullandığını görün!"
-    title: "%{name} için %{year} Wrapstodon'u"

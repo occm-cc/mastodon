@@ -277,7 +277,6 @@ sl:
         thumbnail: Sličica strežnika
         trendable_by_default: Dovoli trende brez predhodnega pregleda
         trends: Omogoči trende
-        wrapstodon: Omogoči Wrapstodon
       interactions:
         must_be_follower: Blokiraj obvestila nesledilcev
         must_be_following: Blokiraj obvestila oseb, ki jim ne sledite

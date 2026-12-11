@@ -65,14 +65,6 @@ namespace :api, format: false do
     resources :preferences, only: [:index]
     resources :donation_campaigns, only: [:index]
 
-    resources :annual_reports, only: [:index, :show] do
-      member do
-        post :read
-        post :generate
-        get :state
-      end
-    end
-
     resources :announcements, only: [:index] do
       scope module: :announcements do
         resources :reactions, only: [:update, :destroy]
