@@ -3,6 +3,8 @@
 module Status::SearchConcern
   extend ActiveSupport::Concern
 
+  LOCAL_MUTUAL_VISIBILITIES = %w(unlisted private).freeze
+
   included do
     scope :indexable, -> { without_reblogs.public_visibility.joins(:account).where(account: { indexable: true }) }
   end
@@ -32,6 +34,10 @@ module Status::SearchConcern
     ].compact.join("\n\n")
   end
 
+  def searchable_by_local_mutuals?
+    local? && LOCAL_MUTUAL_VISIBILITIES.include?(visibility)
+  end
+
   def searchable_properties
     [].tap do |properties|
       properties << 'image' if ordered_media_attachments.any?(&:image?)
@@ -44,7 +50,7 @@ module Status::SearchConcern
       properties << 'sensitive' if sensitive?
       properties << 'reply' if reply?
       properties << 'quote' if with_quote?
-      properties << 'unlisted' if local? && unlisted_visibility?
+      properties << visibility if searchable_by_local_mutuals?
     end
   end
 end
