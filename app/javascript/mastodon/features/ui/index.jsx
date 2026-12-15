@@ -148,11 +148,13 @@ class SwitchingColumnsArea extends PureComponent {
     if (!this.props.singleColumn && !preventMultiColumnAutoScroll) {
       const isRtlLayout = document.getElementsByTagName('body')[0]
         ?.classList.contains('rtl');
-  	  const modifier = isRtlLayout ? -1 : 1;
+      const modifier = isRtlLayout ? -1 : 1;
       const scroller = this.node.querySelector('main');
 
-  	  scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
-  	}
+      if (scroller) {
+        scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
+      }
+    }
   }
 
   setRef = c => {

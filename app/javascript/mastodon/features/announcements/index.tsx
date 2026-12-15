@@ -22,8 +22,8 @@ import {
   useAppSelector,
 } from '@/mastodon/store';
 
-import type { IAnnouncement } from './announcement';
 import { Announcement } from './announcement';
+import type { IAnnouncement } from './announcement';
 import { isInAnnouncementScope } from './hooks';
 
 const announcementSelector = createAppSelector(

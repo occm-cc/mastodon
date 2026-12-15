@@ -75,9 +75,7 @@
 .lockupName {
   @include mixins.type-heading-sm;
 
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include mixins.text-ellipsis;
 
   img {
     display: block;

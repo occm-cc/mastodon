@@ -62,6 +62,38 @@ RSpec.describe User do
       it { is_expected.to_not allow_value(1.second.ago).for(:registration_form_time).against(:base) }
     end
 
+    context 'when registrations are open and invite text is normally required' do
+      let(:user) { Fabricate.build(:user, email: 'alice@example.com') }
+
+      before do
+        Setting.registrations_mode = 'open'
+        Setting.require_invite_text = true
+      end
+
+      it 'accepts a blank reason and omits the invite request' do
+        user.invite_request_attributes = { text: " \t\n" }
+
+        expect(user).to be_valid
+        expect(user.invite_request).to be_nil
+      end
+
+      it 'rejects an unsolicited reason' do
+        user.invite_request_attributes = { text: 'Please review my registration' }
+
+        expect(user).to_not be_valid
+        expect(user.errors.of_kind?(:'invite_request.text', :invalid)).to be true
+      end
+
+      it 'preserves the reason for an email domain requiring approval' do
+        Fabricate(:email_domain_block, allow_with_approval: true, domain: 'example.com')
+        user.invite_request_attributes = { text: 'Please review my registration' }
+        user.save!
+
+        expect(user.reload).to_not be_approved
+        expect(user.invite_request.text).to eq 'Please review my registration'
+      end
+    end
+
     context 'when invite request is required by settings' do
       before do
         Setting.require_invite_text = true
