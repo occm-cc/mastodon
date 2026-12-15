@@ -50,7 +50,7 @@ class StatusesSearchService < BaseService
       next status if audiences.include?('library')
       next status if audiences.include?('public') && status.public_visibility? && status.account.indexable?
 
-      status if audiences.include?('local_mutual') && status.unlisted_visibility?
+      status if audiences.include?('local_mutual') && status.searchable_by_local_mutuals?
     end
   end
 

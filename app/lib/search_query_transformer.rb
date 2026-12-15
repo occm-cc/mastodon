@@ -98,7 +98,14 @@ class SearchQueryTransformer < Parslet::Transform
       return if mutual_ids.empty?
 
       authors = mutual_ids.each_slice(MAX_TERMS).map { |ids| { terms: { account_id: ids } } }
-      { bool: { _name: 'local_mutual', filter: { term: { properties: 'unlisted' } }, should: authors, minimum_should_match: 1 } }
+      {
+        bool: {
+          _name: 'local_mutual',
+          filter: { terms: { properties: Status::SearchConcern::LOCAL_MUTUAL_VISIBILITIES } },
+          should: authors,
+          minimum_should_match: 1,
+        },
+      }
     end
   end
 

@@ -30,18 +30,23 @@ RSpec.describe 'Search API' do
           response.parsed_body[:statuses].pluck(:id)
         end
 
-        it 'searches existing unlisted posts only while both local accounts follow each other' do
-          Fabricate(:status, account: author, text: post.text, visibility: :private)
+        it 'searches existing unlisted and followers-only posts only while both local accounts follow each other' do
+          followers_post = Fabricate(:status, account: author, text: post.text, visibility: :private)
           Fabricate(:status, account: author, text: post.text, visibility: :direct)
+          Fabricate(:status, account: author, text: post.text, visibility: :limited)
           user.account.follow!(author)
           expect(search_post_ids).to be_empty
 
           author.follow!(user.account)
-          expect(search_post_ids).to contain_exactly(post.id.to_s)
-          expect(search_post_ids("from:@#{author.username} 커뮤니티")).to contain_exactly(post.id.to_s)
+          expect(search_post_ids).to contain_exactly(post.id.to_s, followers_post.id.to_s)
+          expect(search_post_ids("from:@#{author.username} 커뮤니티")).to contain_exactly(post.id.to_s, followers_post.id.to_s)
           expect(search_post_ids('in:public 커뮤니티')).to be_empty
           expect(search_post_ids('in:library 커뮤니티')).to be_empty
 
+          author.unfollow!(user.account)
+          expect(search_post_ids).to be_empty
+
+          author.follow!(user.account)
           user.account.unfollow!(author)
           expect(search_post_ids).to be_empty
         end
@@ -62,9 +67,11 @@ RSpec.describe 'Search API' do
           remote.follow!(user.account)
           user.account.follow!(remote)
           remote_post = Fabricate(:status, account: remote, text: post.text, visibility: :unlisted, uri: 'https://example.org/statuses/1')
+          remote_followers_post = Fabricate(:status, account: remote, text: post.text, visibility: :private, uri: 'https://example.org/statuses/2')
           Fabricate(:bookmark, status: post, account: user.account)
           # Include the remote post in the personal index for a different local user.
           Fabricate(:bookmark, status: remote_post, account: author)
+          Fabricate(:bookmark, status: remote_followers_post, account: author)
 
           expect(search_post_ids).to contain_exactly(post.id.to_s)
           expect(search_post_ids('in:library 커뮤니티')).to contain_exactly(post.id.to_s)
@@ -75,16 +82,17 @@ RSpec.describe 'Search API' do
           author.follow!(user.account)
           expect(search_post_ids).to contain_exactly(post.id.to_s)
 
-          post.update_column(:visibility, :private)
+          post.update_column(:visibility, :direct)
           expect(search_post_ids).to be_empty
         end
 
-        it 'updates mutual search when account protection changes an existing post’s visibility' do
+        it 'keeps posts searchable by local mutuals across account protection changes' do
           user.account.follow!(author)
           author.follow!(user.account)
           author.update!(protected_account: true)
           AccountProtectionWorker.new.perform(author.id)
-          expect(search_post_ids).to be_empty
+          expect(post.reload).to be_private_visibility
+          expect(search_post_ids).to contain_exactly(post.id.to_s)
 
           author.update!(protected_account: false)
           AccountProtectionWorker.new.perform(author.id)
