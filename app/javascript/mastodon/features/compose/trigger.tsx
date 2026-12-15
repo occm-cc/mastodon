@@ -15,7 +15,6 @@ import classNames from 'classnames';
 import { useHistory, useRouteMatch } from 'react-router';
 
 import { PenNibIcon, ReadCvLogoIcon } from '@phosphor-icons/react';
-import { isIPad } from '@react-aria/utils';
 
 import type { IconButtonProps } from '@/mastodon/components/button';
 import { IconButton } from '@/mastodon/components/button';
@@ -302,11 +301,7 @@ export const ComposeButton: React.FC<{
           onClick={handleMinimizedTextClick}
         >
           {!isMinimized ? (
-            // Disable autofocus for iPad as it causes scrolling.
-            <ComposeForm
-              autoFocus={!isIPad()}
-              className={classes.composeForm}
-            />
+            <ComposeForm className={classes.composeForm} />
           ) : (
             <ComposeFormHeader />
           )}

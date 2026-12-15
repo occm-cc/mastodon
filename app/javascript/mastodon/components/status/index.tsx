@@ -11,6 +11,7 @@ import { selectMediaFilters } from '@/mastodon/selectors/filters';
 import { selectStatusLoadingState } from '@/mastodon/selectors/statuses';
 import { createAppSelector, useAppSelector } from '@/mastodon/store';
 
+import { Conceal } from '../conceal';
 import { Hotkeys } from '../hotkeys';
 import { Poll } from '../poll';
 
@@ -226,11 +227,10 @@ export const Status: React.FC<StatusProps> = ({
 
           <StatusWarning statusId={status.id} wrapperId={contentWrapperId} />
 
-          <div
+          <Conceal
+            active={isFilterHidden}
             className={classNames(
               classes.contentWrapper,
-              classes.contentWarningBlur,
-              isFilterHidden && classes.contentWarningBlurActive,
               isFilterHidden && classes.isFiltered,
               // Content warnings collapse the post body, as they did before
               // the redesign, so they still save space in timelines.
@@ -267,7 +267,7 @@ export const Status: React.FC<StatusProps> = ({
               hashtags={hashtagsInBar}
               accountId={status.account.id}
             />
-          </div>
+          </Conceal>
 
           {(variant === 'page' || (showActions && !isQuotedPost)) && (
             <footer>
