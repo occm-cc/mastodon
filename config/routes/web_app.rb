@@ -12,7 +12,6 @@
   /direct_message
   /direct_message/(*any)
   /deck/(*any)
-  /directory
   /domain_blocks
   /explore/(*any)
   /favourites
