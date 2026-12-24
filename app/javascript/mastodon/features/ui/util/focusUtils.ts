@@ -95,16 +95,16 @@ export function focusFirstVisibleItemInColumn(columnIndex: number) {
  * Focus is placed on the topmost visible item, or the column title.
  */
 export function focusColumn(index = 1) {
-  const idToFocus =
-    index === 1 ? getNavigationSkipLinkId() : getColumnSkipLinkId(index - 1);
-  const title = document.querySelector<HTMLElement>(`#${idToFocus}`);
+  const title =
+    document.getElementById(getColumnSkipLinkId(index - 1)) ??
+    (index === 1 ? document.getElementById(getNavigationSkipLinkId()) : null);
 
   if (!title) {
     return false;
   }
 
   title.focus();
-  title.closest('[data-column-root')?.scrollIntoView();
+  title.closest('[data-column-root]')?.scrollIntoView();
 
   // Add a class to show a visible focus ring around the column title,
   // and remove it on the next focus event

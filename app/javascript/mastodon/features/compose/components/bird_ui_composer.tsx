@@ -5,7 +5,6 @@ import { useIntl } from 'react-intl';
 import classNames from 'classnames';
 
 import { Avatar } from '@/mastodon/components/avatar';
-import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
 import { useAccount } from '@/mastodon/hooks/useAccount';
 import { useIdentity } from '@/mastodon/identity_context';
 import { useAppSelector } from '@/mastodon/store';
@@ -24,7 +23,6 @@ export const BirdUiComposer: React.FC<{ placement?: 'top' | 'sidebar' }> = ({
   const intl = useIntl();
   const { accountId, signedIn } = useIdentity();
   const account = useAccount(accountId);
-  const isMobile = useBreakpoint('openable');
   const activePlacement = useComposerPlacement();
   const rootRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useAppSelector((state) => state.composer.pendingFocus);
@@ -36,14 +34,14 @@ export const BirdUiComposer: React.FC<{ placement?: 'top' | 'sidebar' }> = ({
   );
 
   useEffect(() => {
-    if (pendingFocus && !isMobile) {
+    if (pendingFocus) {
       rootRef.current?.scrollIntoView({
         block: placement === 'sidebar' ? 'nearest' : 'start',
       });
     }
-  }, [pendingFocus, isMobile, placement]);
+  }, [pendingFocus, placement]);
 
-  if (!signedIn || isMobile || activePlacement !== placement) return null;
+  if (!signedIn || activePlacement !== placement) return null;
 
   return (
     <div

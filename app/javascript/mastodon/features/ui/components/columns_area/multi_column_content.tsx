@@ -5,11 +5,10 @@ import { useRouteMatch } from 'react-router-dom';
 import type { List, Record } from 'immutable';
 
 import { ColumnIndexContext } from '@/mastodon/components/column/context';
-import MultiColumnPlaceholderColumn from '@/mastodon/features/multi_column_placeholder';
+import { NavigationPanel } from '@/mastodon/features/navigation_panel';
 import { useAppSelector } from '@/mastodon/store';
 
 import {
-  Compose,
   Notifications,
   HomeTimeline,
   CommunityTimeline,
@@ -24,10 +23,12 @@ import {
 import Bundle from '../bundle';
 import { BundleColumnError } from '../bundle_column_error';
 import { ColumnLoading } from '../column_loading';
-import DrawerLoading from '../drawer_loading';
+import { getColumnSkipLinkId } from '../skip_links';
+
+import { ComposeDrawer } from './compose_drawer';
+import classes from './styles_multi_column.module.scss';
 
 const componentMap = {
-  COMPOSE: Compose,
   HOME: HomeTimeline,
   NOTIFICATIONS: Notifications,
   PUBLIC: PublicTimeline,
@@ -43,7 +44,7 @@ const componentMap = {
 
 interface Column {
   uuid: string;
-  id: keyof typeof componentMap;
+  id: 'COMPOSE' | keyof typeof componentMap;
   params?: null | Record<{ other?: unknown }>;
 }
 
@@ -57,52 +58,44 @@ const ErrorComponent = (props: { onRetry: () => void }) => (
   <BundleColumnError multiColumn errorType='network' {...props} />
 );
 
-const renderLoading = (columnId: string) => {
-  const LoadingComponent =
-    columnId === 'COMPOSE' ? <DrawerLoading /> : <ColumnLoading />;
-  return () => LoadingComponent;
-};
-
 export const MultiColumnContent: React.FC<{
   children: React.ReactElement | React.ReactElement[];
 }> = ({ children }) => {
   const columns = useAppSelector(
     (state) => state.settings.get('columns') as List<Record<Column>>,
   );
-  const isHomepagePinned = columns.some(
-    (column) => column.get('id') === 'HOME',
-  );
-  const isBaseRoute = !!useRouteMatch({
-    path: '/deck',
+  // Older settings include a movable COMPOSE entry. Keep one drawer at
+  // the start, regardless of where (or whether) that entry was saved.
+  const pinned = columns.flatMap((column) => {
+    const id = column.get('id');
+    if (id === 'COMPOSE') return [];
+
+    return [
+      {
+        id,
+        uuid: column.get('uuid'),
+        params: column.get('params')?.toJS() ?? null,
+      },
+    ];
+  });
+  const pinnedIds = new Set(pinned.map(({ id }) => id));
+  const isMenuRoute = !!useRouteMatch({
+    path: ['/deck', '/deck/getting-started'],
     exact: true,
   });
-  const isHomeRoute = !!useRouteMatch({
-    path: ['/deck/home', '/deck'],
-    exact: true,
-  });
-  const shouldShowPlaceholder =
-    isBaseRoute || (isHomepagePinned && isHomeRoute);
+  const isHomeRoute = !!useRouteMatch({ path: '/deck/home', exact: true });
+  const showMenu = isMenuRoute || (isHomeRoute && pinnedIds.has('HOME'));
 
   return (
     <>
-      {columns.map((column, index) => {
-        const params = column.get('params')
-          ? column.get('params')?.toJS()
-          : null;
+      <ComposeDrawer pinnedIds={pinnedIds} />
+      {pinned.map(({ id, uuid, params }, index) => {
         const other = params?.other ?? {};
-        const uuid = column.get('uuid');
-        const id = column.get('id');
-
-        if (id === 'COMPOSE') {
-          return null;
-        }
-
         return (
-          <ColumnIndexContext.Provider value={index} key={uuid}>
+          <ColumnIndexContext.Provider value={index + 1} key={uuid}>
             <Bundle
-              key={uuid}
               fetchComponent={componentMap[id]}
-              loading={renderLoading(id)}
+              loading={ColumnLoading}
               error={ErrorComponent}
             >
               {(SpecificComponent: FetchedComponent) => (
@@ -118,17 +111,23 @@ export const MultiColumnContent: React.FC<{
         );
       })}
 
-      <ColumnIndexContext.Provider value={columns.size}>
-        {Children.map(children, (child) => {
-          if (shouldShowPlaceholder) {
-            return <MultiColumnPlaceholderColumn />;
-          }
-          if (isValidElement<{ multiColumn?: boolean }>(child)) {
-            return cloneElement(child, { multiColumn: true });
-          } else {
-            return child;
-          }
-        })}
+      <ColumnIndexContext.Provider value={pinned.size + 1}>
+        {showMenu ? (
+          <div
+            className={classes.navigationWrapper}
+            data-column-root
+            id={getColumnSkipLinkId(pinned.size + 1)}
+            tabIndex={-1}
+          >
+            <NavigationPanel multiColumn />
+          </div>
+        ) : (
+          Children.map(children, (child) =>
+            isValidElement<{ multiColumn?: boolean }>(child)
+              ? cloneElement(child, { multiColumn: true })
+              : child,
+          )
+        )}
       </ColumnIndexContext.Provider>
     </>
   );
