@@ -5,7 +5,6 @@ import classNames from 'classnames';
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
 import { NavigationPanel } from '@/mastodon/features/navigation_panel';
 import { MobileNavigation } from '@/mastodon/features/navigation_panel/mobile_nav';
-import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useStorageState } from '@/mastodon/hooks/useStorage';
 import { useIdentity } from '@/mastodon/identity_context';
 import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
@@ -30,8 +29,8 @@ export const ColumnsArea: React.FC<{
   const { accountId, signedIn } = useIdentity();
   const shouldFocusToggleButtonRef = useRef(false);
   const [savedCollapsed, setIsSidebarCollapsed] = useStorageState<boolean>(
-    `navigation-sidebar-collapsed${singleColumn ? '' : '-multi-column'}`,
-    !singleColumn && !birdUi,
+    'navigation-sidebar-collapsed',
+    false,
     { prefix: accountId },
   );
   const isSidebarCollapsed = signedIn && savedCollapsed;
@@ -39,8 +38,6 @@ export const ColumnsArea: React.FC<{
     shouldFocusToggleButtonRef.current = true;
     setIsSidebarCollapsed(!isSidebarCollapsed);
   }, [isSidebarCollapsed, setIsSidebarCollapsed]);
-
-  const multiColScrollSensor = useScrollSensor();
 
   if (minimalShell) {
     return (
@@ -79,25 +76,9 @@ export const ColumnsArea: React.FC<{
   }
 
   return (
-    <div
-      ref={ref}
-      className={multiColClasses.root}
-      data-collapsed={isSidebarCollapsed}
-    >
-      <div
-        className={multiColClasses.navigationWrapper}
-        data-is-scrolled={!multiColScrollSensor.isInViewport}
-      >
-        <NavigationPanel
-          multiColumn
-          collapsed={isSidebarCollapsed}
-          onToggleCollapsed={toggleIsCollapsed}
-          shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
-        />
-      </div>
+    <div ref={ref} className={multiColClasses.root}>
       <ComposeButton />
       <main className={multiColClasses.main}>
-        {multiColScrollSensor.sensor}
         <MultiColumnContent>{children}</MultiColumnContent>
       </main>
     </div>

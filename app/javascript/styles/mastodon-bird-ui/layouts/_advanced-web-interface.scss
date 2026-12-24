@@ -4,11 +4,6 @@
   // Column width variable (different from single-column's --width-compose-panel)
   --width-column: 380px;
 
-  // Hide the elephant mascot in drawer
-  .drawer__inner__mastodon {
-    display: none;
-  }
-
   // Slimmer drawer selections in 4.6.0+
   .drawer__tab {
     padding: 0;
@@ -26,11 +21,6 @@
 
   .columns-area__panels__pane--start.columns-area__panels__pane--navigational {
     order: 1;
-  }
-
-  // Drawer ordering (compose panel at end)
-  .drawer {
-    order: 999999;
   }
 
   // Column container

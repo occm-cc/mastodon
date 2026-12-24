@@ -1,6 +1,13 @@
+import { useCallback } from 'react';
+
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
+  AtIcon,
+  CalendarIcon,
+  CirclesFourIcon,
+  HashIcon,
+  HeartIcon,
   HouseIcon,
   BellIcon,
   ChatCircleDotsIcon,
@@ -18,9 +25,11 @@ import {
   UserPlusIcon,
 } from '@phosphor-icons/react';
 
+import { openModal } from '@/mastodon/actions/modal';
 import { Button } from '@/mastodon/components/button';
 import { Callout } from '@/mastodon/components/callout/redesign';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
+import { useAccount } from '@/mastodon/hooks/useAccount';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useIdentity } from '@/mastodon/identity_context';
 import { disabledAccountId, trendsEnabled } from '@/mastodon/initial_state';
@@ -29,6 +38,7 @@ import {
   canManageReports,
   canViewAdminDashboard,
 } from '@/mastodon/permissions';
+import { useAppDispatch } from '@/mastodon/store';
 import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
 import { invokeVirtualIosKeyboard } from '@/mastodon/utils/invoke_virtual_ios_keyboard';
 
@@ -148,7 +158,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
   ) : null;
 
   const publicFeedsLink = usePublicFeedsLink();
-  const publicFeeds = !birdUi && publicFeedsLink && (
+  const publicFeeds = (!birdUi || multiColumn) && publicFeedsLink && (
     <NavigationLink
       to={publicFeedsLink.link}
       icon={publicFeedsLink.icon}
@@ -180,37 +190,40 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
         <>
           {transientSingleColumn && <TransientSingleColumnCallout />}
           <ul className={classes.list}>
-            {birdUi && (
+            {(birdUi || multiColumn) && (
               <NavigationLink to='/home' icon={HouseIcon}>
                 <FormattedMessage id='tabs_bar.home' defaultMessage='Home' />
               </NavigationLink>
             )}
             {explore}
             {publicFeeds}
-            {birdUi && <BirdNotificationsLink />}
+            {(birdUi || multiColumn) && <NotificationsLink />}
+            {multiColumn && <MultiColumnLinks />}
             <NavigationLink to='/pending-mentions' icon={ChatCircleIcon}>
               <FormattedMessage
                 id='navigation_bar.pending_mentions'
                 defaultMessage='Awaiting reply'
               />
             </NavigationLink>
-            {birdUi && <BirdChatLink />}
-            <NavigationLink to='/bookmarks' icon={BookmarkSimpleIcon}>
-              {birdUi ? (
-                <FormattedMessage
-                  id='navigation_bar.bookmarks'
-                  defaultMessage='Bookmarks'
-                />
-              ) : (
-                <FormattedMessage
-                  id='navigation_bar.saved_posts'
-                  defaultMessage='Saved Posts'
-                />
-              )}
-            </NavigationLink>
+            {(birdUi || multiColumn) && <ChatLink />}
+            {!multiColumn && (
+              <NavigationLink to='/bookmarks' icon={BookmarkSimpleIcon}>
+                {birdUi ? (
+                  <FormattedMessage
+                    id='navigation_bar.bookmarks'
+                    defaultMessage='Bookmarks'
+                  />
+                ) : (
+                  <FormattedMessage
+                    id='navigation_bar.saved_posts'
+                    defaultMessage='Saved Posts'
+                  />
+                )}
+              </NavigationLink>
+            )}
 
             <AccountSwitcher renderTrigger={renderAccountSwitchLink} />
-            {birdUi && composerPlacement !== 'sidebar' && (
+            {birdUi && !multiColumn && composerPlacement !== 'sidebar' && (
               <li>
                 <Button
                   leadingIcon={PenNibIcon}
@@ -322,7 +335,9 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
           </ul>
 
           <footer className={classes.footer}>
-            {birdUi && mode === 'static' && <NavigationAccountCardAndMenu />}
+            {birdUi && !multiColumn && mode === 'static' && (
+              <NavigationAccountCardAndMenu />
+            )}
             <FooterLinks multiColumn={multiColumn} />
           </footer>
         </>
@@ -367,6 +382,71 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
       />
       {bottomSensor}
     </nav>
+  );
+};
+
+const MultiColumnLinks: React.FC = () => {
+  const { accountId } = useIdentity();
+  const account = useAccount(accountId);
+  const dispatch = useAppDispatch();
+  const openScheduledPosts = useCallback(() => {
+    dispatch(openModal({ modalType: 'SCHEDULED_STATUSES', modalProps: {} }));
+  }, [dispatch]);
+
+  return (
+    <>
+      <NavigationLink to='/lists' icon={StackIcon} withDivider>
+        <FormattedMessage
+          id='tabs_bar.custom_feeds'
+          defaultMessage='Custom Feeds'
+        />
+      </NavigationLink>
+      <NavigationLink to='/followed_tags' icon={HashIcon}>
+        <FormattedMessage
+          id='tabs_bar.followed_hashtags'
+          defaultMessage='Followed Hashtags'
+        />
+      </NavigationLink>
+      <NavigationLink to='/favourites' icon={HeartIcon}>
+        <FormattedMessage
+          id='navigation_bar.liked_posts'
+          defaultMessage='Liked Posts'
+        />
+      </NavigationLink>
+      <NavigationLink to='/bookmarks' icon={BookmarkSimpleIcon}>
+        <FormattedMessage
+          id='navigation_bar.bookmarks'
+          defaultMessage='Bookmarks'
+        />
+      </NavigationLink>
+      {account && (
+        <NavigationLink
+          to={`/@${account.acct}/collections`}
+          icon={CirclesFourIcon}
+        >
+          <FormattedMessage
+            id='navigation_bar.collections'
+            defaultMessage='Collections'
+          />
+        </NavigationLink>
+      )}
+      <NavigationLink
+        as='button'
+        icon={CalendarIcon}
+        onClick={openScheduledPosts}
+      >
+        <FormattedMessage
+          id='scheduled_statuses.open'
+          defaultMessage='Scheduled posts'
+        />
+      </NavigationLink>
+      <NavigationLink to='/conversations' icon={AtIcon}>
+        <FormattedMessage
+          id='navigation_bar.direct'
+          defaultMessage='Private mentions'
+        />
+      </NavigationLink>
+    </>
   );
 };
 
@@ -423,7 +503,7 @@ const renderAccountSwitchLink = ({
   </NavigationLink>
 );
 
-const BirdNotificationsLink: React.FC = () => {
+const NotificationsLink: React.FC = () => {
   const count = useNotificationsCount();
   return (
     <NavigationLink to='/notifications' icon={BellIcon} badgeCount={count}>
@@ -435,7 +515,7 @@ const BirdNotificationsLink: React.FC = () => {
   );
 };
 
-const BirdChatLink: React.FC = () => {
+const ChatLink: React.FC = () => {
   const count = useDmUnreadCount();
   return (
     <NavigationLink

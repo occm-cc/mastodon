@@ -55,7 +55,7 @@ export const NavigationHeader: React.FC<{
     <header className={classes.root} data-stuck={isStuck}>
       <div className={classes.logoLockupWrapper}>
         <LogoLockup siteName={siteName} />
-        {signedIn && mode === 'static' && (
+        {signedIn && mode === 'static' && onToggleCollapsed && (
           <IconButton
             icon={multiColumn ? CaretLineLeftIcon : CaretLineRightIcon}
             size='sm'
@@ -72,7 +72,7 @@ export const NavigationHeader: React.FC<{
         )}
       </div>
 
-      {signedIn && !birdUi && (
+      {signedIn && !birdUi && !multiColumn && (
         <>
           {mode === 'static' && <MiniNav />}
 

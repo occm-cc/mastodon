@@ -1,49 +1,25 @@
-@use '@/styles/mastodon/variables' as *;
-@use '@/styles/mastodon/mixins';
-
 .root {
-  --sidebar-width: var(--main-navigation-width);
-
-  &[data-collapsed='true'] {
-    --sidebar-width: var(--main-navigation-width-collapsed);
-  }
-
+  width: 100%;
+  min-width: 0;
   position: relative;
   height: 100%;
-}
-
-.navigationWrapper {
-  position: fixed;
-  inset-inline-start: 0;
-  inset-block: 0;
-  z-index: 20;
-  width: var(--sidebar-width);
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--color-bg-desktop);
-
-  @media screen and (width >= $custom-background-breakpoint) {
-    :global(body.custom-background) & {
-      background: transparent;
-    }
-  }
-
-  &[data-is-scrolled='true'] {
-    box-shadow:
-      0 0 var(--space-half) 0 var(--color-border-primary),
-      var(--space-1) 0 var(--space-2) 0 var(--color-bg-highlight);
-  }
 }
 
 .main {
-  --multi-column-gap: var(--space-1);
+  --multi-column-gap: 10px;
+  --drawer-width: 285px;
+  --column-width: clamp(
+    320px,
+    (100% - var(--drawer-width)) / 3 - var(--multi-column-gap),
+    480px
+  );
 
   position: relative;
   display: flex;
+  box-sizing: border-box;
   height: 100%;
-  flex: 1 1 auto;
   gap: var(--multi-column-gap);
-  padding-inline-end: var(--multi-column-gap);
-  margin-inline-start: var(--sidebar-width);
+  padding: var(--multi-column-gap);
   overflow-x: auto;
 
   &:focus-visible {
@@ -54,4 +30,42 @@
     border: var(--outline-focus-default);
     border-radius: var(--radius-2);
   }
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--drawer-width);
+  min-width: 0;
+  gap: var(--multi-column-gap);
+
+  :global(.search) {
+    margin: 0;
+  }
+}
+
+.shortcuts {
+  display: flex;
+  padding: var(--space-1);
+  border: var(--border-default);
+  border-radius: var(--radius-3);
+  background: var(--color-bg-primary);
+}
+
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-2);
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.navigationWrapper {
+  flex: 0 0 var(--column-width);
+  min-width: 0;
 }

@@ -2,6 +2,7 @@ import { useRouteMatch } from 'react-router';
 
 import { useAppSelector } from '@/mastodon/store';
 import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
+import { includeMultiColumnPaths } from '@/mastodon/utils/react_router';
 
 import { useBreakpoint } from '../ui/hooks/useBreakpoint';
 import { useColumnsContext } from '../ui/util/columns_context';
@@ -17,13 +18,14 @@ export function useComposerPlacement(): ComposerPlacement {
   const isNarrow = useBreakpoint('sidebar');
   const { multiColumn } = useColumnsContext();
   const isStandalone = !!useRouteMatch({
-    path: ['/publish', '/statuses/new'],
+    path: includeMultiColumnPaths(['/publish', '/statuses/new']),
     exact: true,
   });
   const isMessages = !!useRouteMatch('/direct_message');
 
   if (isStandalone) return 'standalone';
-  if (isMobile || multiColumn || !isBirdUiEnabled()) return 'popup';
+  if (multiColumn) return 'sidebar';
+  if (isMobile || !isBirdUiEnabled()) return 'popup';
   if (setting === 'popup') return 'popup';
   if (setting !== 'top' && !isNarrow && !isMessages) return 'sidebar';
   return 'top';

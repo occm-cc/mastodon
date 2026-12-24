@@ -17,14 +17,7 @@
 
   :global(.layout-multiple-columns) & {
     flex: 0 0 auto;
-
-    --available-width: calc(100% - var(--multi-column-gap));
-
-    width: clamp(
-      360px,
-      (var(--available-width) / 4 - var(--multi-column-gap)),
-      400px
-    );
+    width: var(--column-width);
     background: var(--color-bg-primary);
     border-inline: var(--border-column);
   }
