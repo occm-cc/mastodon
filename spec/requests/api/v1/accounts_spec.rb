@@ -104,6 +104,16 @@ RSpec.describe '/api/v1/accounts' do
     let(:agreement) { nil }
     let(:date_of_birth) { nil }
 
+    it 'rejects a Vietnamese interface locale before creating an account' do
+      Setting.registrations_mode = 'open'
+
+      expect do
+        post '/api/v1/accounts', headers: headers, params: { username: 'test', password: '12345678', email: 'hello@world.tld', agreement: 'true', locale: 'vi' }
+      end.to not_change(User, :count).and not_change(Account, :count)
+
+      expect(response).to have_http_status(403)
+    end
+
     context 'when not using client credentials token' do
       let(:token) { Fabricate(:accessible_access_token, application: client_app, scopes: 'read write', resource_owner_id: user.id) }
 

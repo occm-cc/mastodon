@@ -27,6 +27,15 @@ RSpec.describe AppSignUpService do
       end
     end
 
+    it 'rejects a regional Vietnamese locale even with a valid invite' do
+      invite = Fabricate(:invite)
+      invite.user.approve!
+
+      expect { subject.call(app, remote_ip, good_params.merge(locale: 'vi-VN', invite_code: invite.code)) }
+        .to raise_error(Mastodon::NotPermittedError)
+        .and(not_change { invite.reload.uses })
+    end
+
     context 'when the email address requires approval' do
       before do
         Setting.registrations_mode = 'open'

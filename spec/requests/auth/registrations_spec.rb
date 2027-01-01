@@ -38,6 +38,13 @@ RSpec.describe 'Auth Registrations' do
     subject { get new_user_registration_path }
 
     it_behaves_like 'registration mode based responses'
+
+    it 'redirects to sign-in when the selected interface is Vietnamese' do
+      Setting.registrations_mode = 'open'
+      get new_user_registration_path(lang: 'vi')
+
+      expect(response).to redirect_to(new_user_session_path)
+    end
   end
 
   describe 'PUT #update' do
@@ -122,6 +129,18 @@ RSpec.describe 'Auth Registrations' do
     end
 
     it_behaves_like 'registration mode based responses'
+
+    it 'rejects direct sign-up submissions when the interface resolves to Vietnamese' do
+      Setting.registrations_mode = 'open'
+
+      expect do
+        post user_registration_path,
+             params: { user: { account_attributes: { username: 'test' }, email: 'test@example.com', password: '12345678', password_confirmation: '12345678', agreement: 'true' } },
+             headers: { 'Accept-Language' => 'vi-VN,vi;q=0.9,en;q=0.8' }
+      end.to not_change(User, :count).and not_change(Account, :count)
+
+      expect(response).to redirect_to(new_user_session_path)
+    end
 
     context 'when user has not agreed to terms of service' do
       subject do

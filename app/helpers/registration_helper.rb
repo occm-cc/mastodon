@@ -3,7 +3,10 @@
 module RegistrationHelper
   extend ActiveSupport::Concern
 
-  def allowed_registration?(remote_ip, invite)
+  def allowed_registration?(remote_ip, invite, locale: nil)
+    # Apps may supply a regional locale before User normalizes it.
+    return false if (locale.presence || I18n.locale).to_s.strip.match?(/\Avi(?:[-_]|\z)/i)
+
     !Rails.configuration.x.single_user_mode && !omniauth_only? && (registrations_open? || invite&.valid_for_use?) && !ip_blocked?(remote_ip)
   end
 
