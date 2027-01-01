@@ -734,6 +734,7 @@
   "dm.list.empty": "아직 대화가 없습니다. 먼저 말을 걸어 보세요.",
   "dm.list.no_results": "일치하는 대화가 없습니다.",
   "dm.list.nothing_unread": "안 읽은 대화가 없습니다.",
+  "dm.message_item.open_image": "{number}번째 이미지 원본 보기",
   "dm.message_item.read": "읽음",
   "dm.message_item.retry": "전송 실패. 탭하여 재시도",
   "dm.migration.complete": "메시지 마이그레이션이 완료되었습니다",

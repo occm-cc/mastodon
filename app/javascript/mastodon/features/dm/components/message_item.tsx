@@ -1,12 +1,20 @@
 import type React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { defineMessages, useIntl } from 'react-intl';
 
+import { fromJS } from 'immutable';
+
+import { openModal } from 'mastodon/actions/modal';
 import { EmojiHTML } from 'mastodon/components/emoji/html';
 import type { DmChatRoomParticipant, DmMessage } from 'mastodon/reducers/dm';
+import { useAppDispatch } from 'mastodon/store';
 
 const messages = defineMessages({
+  openImage: {
+    id: 'dm.message_item.open_image',
+    defaultMessage: 'Open full-size image {number}',
+  },
   retry: {
     id: 'dm.message_item.retry',
     defaultMessage: 'Failed to send. Tap to retry',
@@ -96,23 +104,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           className={`dm-message-bubble ${isOwn ? 'dm-message-bubble--own' : 'dm-message-bubble--other'}`}
         >
           {message.attachments.length > 0 && (
-            <div className='dm-message-bubble__attachments'>
-              {(
-                message.attachments as {
-                  id: string;
-                  preview_url?: string;
-                  url?: string;
-                  type?: string;
-                }[]
-              ).map((attachment) => (
-                <img
-                  key={attachment.id}
-                  className='dm-message-bubble__attachment-img'
-                  src={firstNonBlank(attachment.preview_url, attachment.url)}
-                  alt=''
-                />
-              ))}
-            </div>
+            <MessageAttachments message={message} />
           )}
           {message.content && (
             <EmojiHTML
@@ -155,6 +147,68 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           </time>
         </div>
       )}
+    </div>
+  );
+};
+
+const MessageAttachments: React.FC<{ message: DmMessage }> = ({ message }) => {
+  const intl = useIntl();
+  const dispatch = useAppDispatch();
+  const images = useMemo(
+    () =>
+      message.attachments.filter(
+        ({ type, url }) =>
+          (type === 'image' || type === 'gifv') && firstNonBlank(url),
+      ),
+    [message.attachments],
+  );
+
+  const handleOpenImage = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      dispatch(
+        openModal({
+          modalType: 'MEDIA',
+          modalProps: {
+            media: fromJS(images),
+            index: Number(event.currentTarget.value),
+            lang: message.language ?? undefined,
+          },
+        }),
+      );
+    },
+    [dispatch, images, message.language],
+  );
+
+  return (
+    <div className='dm-message-bubble__attachments'>
+      {message.attachments.map((attachment) => {
+        const index = images.indexOf(attachment);
+        const preview = (
+          <img
+            key={attachment.id}
+            className='dm-message-bubble__attachment-img'
+            src={firstNonBlank(attachment.preview_url, attachment.url)}
+            alt={attachment.description ?? ''}
+          />
+        );
+
+        if (index < 0) return preview;
+
+        return (
+          <button
+            key={attachment.id}
+            type='button'
+            className='dm-message-bubble__open-image'
+            title={intl.formatMessage(messages.openImage, {
+              number: index + 1,
+            })}
+            value={index}
+            onClick={handleOpenImage}
+          >
+            {preview}
+          </button>
+        );
+      })}
     </div>
   );
 };

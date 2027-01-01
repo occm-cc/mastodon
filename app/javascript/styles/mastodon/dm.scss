@@ -581,6 +581,20 @@ body.app-body:has(.dm-page) {
   overflow: hidden;
 }
 
+.dm-message-bubble__open-image {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
 .dm-message-bubble__attachment-img {
   max-width: 100%;
   max-height: 300px;

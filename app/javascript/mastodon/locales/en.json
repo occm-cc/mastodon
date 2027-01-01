@@ -716,6 +716,7 @@
   "dm.list.empty": "You have no conversations yet. Send someone a message to start one.",
   "dm.list.no_results": "No conversation matches.",
   "dm.list.nothing_unread": "Nothing unread.",
+  "dm.message_item.open_image": "Open full-size image {number}",
   "dm.message_item.read": "Read",
   "dm.message_item.retry": "Failed to send. Tap to retry",
   "dm.new_chat_modal.close": "Close",

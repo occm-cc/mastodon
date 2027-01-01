@@ -61,7 +61,7 @@ export interface DmMessage {
   content: string;
   content_plain: string;
   in_reply_to_id: string | null;
-  attachments: unknown[];
+  attachments: ApiDmMessageJSON['attachments'];
   emojis: ApiCustomEmojiJSON[];
   created_at: string;
   language: string | null;
